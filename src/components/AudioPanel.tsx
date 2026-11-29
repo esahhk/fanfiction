@@ -25,15 +25,15 @@ export function AudioPanel({
   const currentTrack = LOFI_TRACKS[trackId];
 
   const surfaceClass = isDarkTheme
-    ? 'bg-[#1F1D26] border-[#332F40] text-[#E3DFD6]'
-    : 'bg-white/95 border-[#DFDBD2] text-[#1C1B18]';
+    ? 'bg-[#191714]/95 border-[#332E27] text-[#E4DFD5]'
+    : 'bg-[#F8F5EE]/95 border-[#CEC5B3] text-[#1D1B18]';
 
-  const mutedClass = isDarkTheme ? 'text-[#9B94A8]' : 'text-[#66635B]';
+  const mutedClass = isDarkTheme ? 'text-[#969086]' : 'text-[#6B655B]';
 
   return (
     <aside
       aria-label="轻音乐播放器"
-      className={`fixed bottom-4 right-4 z-30 rounded-lg border shadow-sm backdrop-blur-sm transition-colors duration-200 ${surfaceClass}`}
+      className={`fixed bottom-4 right-4 z-30 rounded-[2px] border shadow-xs backdrop-blur-xs transition-colors duration-200 ${surfaceClass}`}
     >
       {expanded && (
         <div className="w-72 border-b border-inherit p-4 space-y-3">
@@ -42,7 +42,7 @@ export function AudioPanel({
             <span className="font-code tabular-nums">{currentTrack.bpm} BPM</span>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             {(Object.keys(LOFI_TRACKS) as LofiTrackId[]).map((id) => {
               const track = LOFI_TRACKS[id];
               const selected = id === trackId;
@@ -51,11 +51,11 @@ export function AudioPanel({
                   key={id}
                   type="button"
                   onClick={() => onSelectTrack(id)}
-                  className={`w-full text-left rounded-md px-3 py-2 text-xs cursor-pointer transition-colors ${
+                  className={`w-full text-left rounded-[2px] px-3 py-2 text-xs cursor-pointer transition-colors ${
                     selected
                       ? isDarkTheme
-                        ? 'bg-[#2E2A3B] text-[#E3DFD6] font-medium'
-                        : 'bg-[#F0EDE6] text-[#1C1B18] font-medium'
+                        ? 'bg-[#292520] text-[#E4DFD5] font-medium'
+                        : 'bg-[#EAE2D3] text-[#1D1B18] font-medium'
                       : `${mutedClass} hover:bg-black/5 dark:hover:bg-white/5`
                   }`}
                 >
@@ -96,7 +96,7 @@ export function AudioPanel({
           type="button"
           onClick={onTogglePlay}
           aria-label={isPlaying ? '暂停背景音乐' : '播放背景音乐'}
-          className="flex h-7 w-7 items-center justify-center rounded-md border border-inherit cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors shrink-0"
+          className="flex h-7 w-7 items-center justify-center rounded-[2px] border border-inherit cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors shrink-0"
         >
           {isPlaying ? (
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />

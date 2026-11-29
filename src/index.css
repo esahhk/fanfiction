@@ -17,8 +17,19 @@
 
   body {
     margin: 0;
-    background-color: #f8f7f4;
-    color: #1c1b18;
+    background-color: #f4efe6;
+    color: #1d1b18;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: #141311;
+    color: #e4dfd5;
+  }
+
+  ::selection {
+    background-color: #5c496e28;
+    color: inherit;
   }
 }
 

@@ -1,10 +1,7 @@
 import {
   ArrowLeft,
-  BarChart2,
   ChevronLeft,
   ChevronRight,
-  FileEdit,
-  FolderOpen,
   List,
   Mic,
   Moon,
@@ -69,54 +66,53 @@ export function CollectionReader({
   const isAi = collection === 'ai';
   const dark = isNightTheme;
 
-  // Distinct thematic styles per collection (both light and night modes)
   const rootTheme = isAi
     ? dark
-      ? 'bg-[#14161B] text-[#E4E7EE]'
-      : 'bg-[#F8F9FA] text-[#181A1F]'
+      ? 'bg-[#13151A] text-[#E4E7EE]'
+      : 'bg-[#F3F5F7] text-[#181B20]'
     : dark
-      ? 'bg-[#16151B] text-[#E3DFD6]'
-      : 'bg-[#F6F2EA] text-[#231F26]';
+      ? 'bg-[#141311] text-[#E4DFD5]'
+      : 'bg-[#F4EFE6] text-[#1D1B18]';
 
   const subBarTheme = isAi
     ? dark
-      ? 'bg-[#191C24] border-[#272B36]'
-      : 'bg-[#F1F3F6] border-[#E1E5EC]'
+      ? 'bg-[#171A21] border-[#262A34]'
+      : 'bg-[#ECEFF3] border-[#D8DEE6]'
     : dark
-      ? 'bg-[#1C1A23] border-[#2C2838]'
-      : 'bg-[#EFE9DD] border-[#E2DACB]';
+      ? 'bg-[#181613] border-[#2B2823]'
+      : 'bg-[#EDE6D9] border-[#D8CFC0]';
 
   const mutedText = isAi
     ? dark
-      ? 'text-[#929AB0]'
+      ? 'text-[#9098AC]'
       : 'text-[#5A6270]'
     : dark
-      ? 'text-[#9B94A8]'
-      : 'text-[#6A6170]';
+      ? 'text-[#979086]'
+      : 'text-[#6A6359]';
 
   const accentText = isAi
     ? dark
-      ? 'text-[#8FB0E0]'
+      ? 'text-[#8AAAE0]'
       : 'text-[#2B4C7E]'
     : dark
-      ? 'text-[#B8A9CE]'
-      : 'text-[#5C496E]';
+      ? 'text-[#D4A79E]'
+      : 'text-[#8F3D38]';
 
   const borderColor = isAi
     ? dark
-      ? 'border-[#272B36]'
-      : 'border-[#E2E5EA]'
+      ? 'border-[#262A34]'
+      : 'border-[#D8DEE6]'
     : dark
-      ? 'border-[#2C2838]'
-      : 'border-[#E2DACB]';
+      ? 'border-[#2D2A24]'
+      : 'border-[#D5CCB9]';
 
   const progressFill = isAi
     ? dark
-      ? 'bg-[#7EA2D6]'
+      ? 'bg-[#8AAAE0]'
       : 'bg-[#2B4C7E]'
     : dark
-      ? 'bg-[#9B8BB4]'
-      : 'bg-[#5C496E]';
+      ? 'bg-[#C88E83]'
+      : 'bg-[#8F3D38]';
 
   const proseSizeClass =
     fontScale === 'sm'
@@ -125,24 +121,28 @@ export function CollectionReader({
         ? 'text-[19px] leading-[1.95]'
         : 'text-[17px] leading-[1.9]';
 
-  const noteBoxTheme = isAi
+  const insertSurface = isAi
     ? dark
-      ? 'bg-[#1A1D26] border-[#2B3140] text-[#CFD5E2]'
-      : 'bg-[#F1F4F8] border-[#D6DCE6] text-[#2C3340]'
+      ? 'bg-[#181B22] border-[#2A2F3B] text-[#D3D8E4]'
+      : 'bg-[#EAEFF4] border-[#CDD5E0] text-[#222730]'
     : dark
-      ? 'bg-[#1E1C26] border-[#312C3F] text-[#CFC9D8]'
-      : 'bg-[#FBF9F4] border-[#DFD7C6] text-[#3B3442]';
+      ? 'bg-[#1A1815] border-[#2F2B25] text-[#DCD6CA]'
+      : 'bg-[#EFE8DA] border-[#D5CCB9] text-[#26221D]';
 
-  const chatBoxTheme = dark
-    ? 'bg-[#1B1922] border-[#2D293A]'
-    : 'bg-[#FBF9F5] border-[#E0D8C8]';
+  const noteRuledSurface = isAi
+    ? dark
+      ? 'border-[#2A303D] bg-[#171A22]/70 text-[#CFD5E2]'
+      : 'border-[#C8D1DF] bg-[#ECF0F5]/80 text-[#28303D]'
+    : dark
+      ? 'border-[#332E27] bg-[#191714]/80 text-[#DDD6C9]'
+      : 'border-[#CFC5B2] bg-[#ECE4D5]/70 text-[#2B2620]';
 
   return (
-    <div className={`min-h-[calc(100vh-4rem)] transition-colors duration-200 ${rootTheme}`}>
-      {/* Thin hairline reading progress */}
+    <div className={`min-h-[calc(100vh-3.5rem)] transition-colors duration-200 ${rootTheme}`}>
+      {/* Hairline reading progress */}
       <div
         className={`h-[2px] w-full ${
-          isAi ? (dark ? 'bg-[#222630]' : 'bg-[#E5E8EE]') : dark ? 'bg-[#24212E]' : 'bg-[#E6DFD2]'
+          isAi ? (dark ? 'bg-[#21242E]' : 'bg-[#DFE4EC]') : dark ? 'bg-[#23201C]' : 'bg-[#E2D9C9]'
         }`}
       >
         <div
@@ -151,37 +151,24 @@ export function CollectionReader({
         />
       </div>
 
-      {/* Collection Secondary Utility Bar */}
+      {/* Clean Editorial Story Switcher Bar (Underlined Tabs, Zero Nested Pill Containers) */}
       <div className={`border-b ${subBarTheme}`}>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <button
               type="button"
               onClick={onBackToPortal}
               className={`inline-flex items-center gap-1 text-xs cursor-pointer hover:underline underline-offset-4 whitespace-nowrap ${mutedText}`}
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>重选专辑</span>
+              <span>封面</span>
             </button>
 
-            <span className={mutedText} aria-hidden="true">
+            <span className={`opacity-35 ${mutedText}`} aria-hidden="true">
               /
             </span>
 
-            {/* Story tabs inside active collection */}
-            <div
-              role="tablist"
-              aria-label="切换篇目"
-              className={`inline-flex flex-wrap items-center gap-1 rounded-md p-1 ${
-                isAi
-                  ? dark
-                    ? 'bg-[#232733]'
-                    : 'bg-[#E4E8EF]'
-                  : dark
-                    ? 'bg-[#252230]'
-                    : 'bg-[#E5DEC9]'
-              }`}
-            >
+            <div role="tablist" aria-label="切换篇目" className="flex flex-wrap items-center gap-x-4 gap-y-1">
               {stories.map((item) => {
                 const isActive = item.id === story.id;
                 return (
@@ -191,32 +178,26 @@ export function CollectionReader({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onSelectStoryChapter(item.id, item.chapters[0].id)}
-                    className={`rounded px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
+                    className={`py-1 text-xs cursor-pointer transition-colors whitespace-nowrap border-b-2 ${
                       isActive
-                        ? isAi
-                          ? dark
-                            ? 'bg-[#2B4C7E] text-white'
-                            : 'bg-white text-[#181A1F] shadow-xs'
-                          : dark
-                            ? 'bg-[#383349] text-[#E3DFD6]'
-                            : 'bg-[#FCFBF8] text-[#231F26] shadow-xs'
-                        : `${mutedText} hover:text-current`
+                        ? `border-current font-semibold ${accentText}`
+                        : `border-transparent ${mutedText} hover:text-current`
                     }`}
                   >
-                    {item.orderLabel}：{item.title}
+                    {item.orderLabel}·{item.title}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Reading controls */}
-          <div className="flex items-center gap-2.5">
+          {/* Minimal Reading Controls */}
+          <div className="flex items-center gap-2 shrink-0">
             {!isAi && (
               <button
                 type="button"
                 onClick={onOpenCharacters}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
+                className={`inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
               >
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>成员录</span>
@@ -227,7 +208,7 @@ export function CollectionReader({
               type="button"
               onClick={onToggleNightTheme}
               aria-label={dark ? '切换至日间模式' : '切换至夜间模式'}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
+              className={`inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
             >
               {dark ? (
                 <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -239,7 +220,7 @@ export function CollectionReader({
 
             <div
               aria-label="字号调节"
-              className={`inline-flex items-center rounded-md border p-0.5 text-xs ${borderColor}`}
+              className={`inline-flex items-center rounded-[2px] border text-xs ${borderColor}`}
             >
               {(
                 [
@@ -252,15 +233,15 @@ export function CollectionReader({
                   key={opt.id}
                   type="button"
                   onClick={() => setFontScale(opt.id)}
-                  className={`rounded px-2 py-1 cursor-pointer transition-colors ${
+                  className={`px-2 py-1 cursor-pointer transition-colors ${
                     fontScale === opt.id
                       ? isAi
                         ? dark
-                          ? 'bg-[#7EA2D6] text-[#14161B] font-medium'
-                          : 'bg-[#181A1F] text-white'
+                          ? 'bg-[#8AAAE0] text-[#13151A] font-medium'
+                          : 'bg-[#181B20] text-white'
                         : dark
-                          ? 'bg-[#9B8BB4] text-[#16151B] font-medium'
-                          : 'bg-[#5C496E] text-white'
+                          ? 'bg-[#C88E83] text-[#141311] font-medium'
+                          : 'bg-[#8F3D38] text-[#F4EFE6]'
                       : mutedText
                   }`}
                 >
@@ -273,7 +254,7 @@ export function CollectionReader({
               type="button"
               onClick={() => setMobileTocOpen((v) => !v)}
               aria-expanded={mobileTocOpen}
-              className={`inline-flex lg:hidden items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs cursor-pointer whitespace-nowrap ${borderColor}`}
+              className={`inline-flex lg:hidden items-center gap-1 rounded-[2px] border px-2.5 py-1 text-xs cursor-pointer whitespace-nowrap ${borderColor}`}
             >
               <List className="h-3.5 w-3.5" aria-hidden="true" />
               <span>章节</span>
@@ -282,26 +263,27 @@ export function CollectionReader({
         </div>
       </div>
 
-      {/* Main Content Layout: Desktop Sidebar TOC + Editorial Prose Column */}
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[268px_1fr] lg:gap-14 lg:px-8 lg:py-14">
-        {/* Chapter Outline Rail */}
+      {/* Main Content Layout: Desktop Book Margin TOC + Reading Column */}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[248px_1fr] lg:gap-14 lg:px-8 lg:py-14">
         <aside className={`${mobileTocOpen ? 'block' : 'hidden'} lg:block`}>
-          <div className="lg:sticky lg:top-24 space-y-6">
+          <div className="lg:sticky lg:top-20 space-y-5">
             <div>
-              <p className={`text-xs ${mutedText}`}>
-                {isAi ? '第一辑 · 档案室冷调版式' : '第二辑 · 深夜群聊手记'}
+              <p className={`font-code text-[11px] uppercase tracking-wider ${mutedText}`}>
+                {isAi ? 'VOL.01 / 档案室冷调' : 'VOL.02 / 深夜纸本手记'}
               </p>
-              <h2 className="mt-1.5 font-editorial text-lg font-semibold">{story.title}</h2>
+              <h2 className="mt-1.5 font-editorial text-lg font-semibold leading-snug">
+                {story.title}
+              </h2>
               <p className={`mt-1 text-xs leading-relaxed ${mutedText}`}>{story.subtitle}</p>
-              <p className={`mt-2 text-xs tabular-nums ${mutedText}`}>
+              <p className={`mt-2.5 font-code text-[11px] tabular-nums ${mutedText}`}>
                 全篇约 {(storyCharCount / 1000).toFixed(1)} 千字 · {estimateReadingMinutes(storyCharCount)} 分钟
               </p>
-              <p className={`mt-1 font-code text-[11px] tabular-nums ${mutedText}`}>
-                更新于 {story.updatedAt}
+              <p className={`mt-0.5 font-code text-[11px] tabular-nums ${mutedText}`}>
+                更新 {story.updatedAt}
               </p>
             </div>
 
-            <nav aria-label="章节目录" className={`border-t pt-4 space-y-1 ${borderColor}`}>
+            <nav aria-label="章节目录" className={`border-t pt-4 space-y-0.5 ${borderColor}`}>
               {story.chapters.map((ch) => {
                 const active = ch.id === chapter.id;
                 return (
@@ -312,13 +294,15 @@ export function CollectionReader({
                       onSelectStoryChapter(story.id, ch.id);
                       setMobileTocOpen(false);
                     }}
-                    className={`flex w-full items-baseline gap-2.5 ${isAi ? 'rounded-sm' : 'rounded-md'} px-2.5 py-2 text-left text-sm cursor-pointer transition-colors ${
+                    className={`flex w-full items-baseline gap-2.5 px-2 py-2 text-left text-[13px] cursor-pointer transition-colors ${
                       active
-                        ? `${accentText} font-semibold bg-current/5`
-                        : `${mutedText} hover:text-current hover:bg-current/5`
+                        ? `${accentText} font-semibold underline underline-offset-4`
+                        : `${mutedText} hover:text-current`
                     }`}
                   >
-                    <span className="font-code text-xs tabular-nums opacity-75 shrink-0">{ch.indexLabel}</span>
+                    <span className="font-code text-[11px] tabular-nums opacity-70 shrink-0">
+                      {ch.indexLabel}
+                    </span>
                     <span className="leading-snug">{ch.title}</span>
                   </button>
                 );
@@ -331,28 +315,27 @@ export function CollectionReader({
                 onClick={() => onSwitchCollection(isAi ? 'kodomoshu' : 'ai')}
                 className={`text-xs underline underline-offset-4 cursor-pointer ${mutedText} hover:text-current`}
               >
-                {isAi ? '去读《子供集》长篇辑 →' : '去读《五个 AI》中篇辑 →'}
+                {isAi ? '前往第二辑《子供集》 →' : '前往第一辑《五个 AI》 →'}
               </button>
             </div>
           </div>
         </aside>
 
-        {/* Centered Prose Canvas */}
-        <article className="mx-auto w-full max-w-[68ch] pb-20">
-          {/* Chapter Header */}
+        {/* Reading Prose Column */}
+        <article className="mx-auto w-full max-w-[65ch] pb-20">
           <header className={`border-b pb-7 ${borderColor}`}>
-            <div className={`flex flex-wrap items-center gap-2 text-xs tabular-nums ${mutedText}`}>
+            <div className={`flex flex-wrap items-center gap-2 font-code text-[11px] tabular-nums ${mutedText}`}>
               <span>{story.orderLabel}</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true">/</span>
               <span>第 {chapter.indexLabel} 章</span>
               {chapter.subtitle && (
                 <>
-                  <span aria-hidden="true">·</span>
-                  <span>{chapter.subtitle}</span>
+                  <span aria-hidden="true">/</span>
+                  <span className="font-ui">{chapter.subtitle}</span>
                 </>
               )}
-              <span aria-hidden="true">·</span>
-              <span>本章约 {chapterCharCount} 字</span>
+              <span aria-hidden="true">/</span>
+              <span className="font-ui">约 {chapterCharCount} 字</span>
             </div>
 
             <h1 className="mt-3 font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -366,7 +349,7 @@ export function CollectionReader({
             )}
           </header>
 
-          {/* Prose & Transcript Blocks */}
+          {/* Prose & Tactile Print Inserts */}
           <div className={`mt-8 space-y-6 font-editorial ${proseSizeClass}`}>
             {chapter.blocks.map((block, idx) => {
               if (block.type === 'break') {
@@ -381,12 +364,12 @@ export function CollectionReader({
                 return (
                   <aside
                     key={idx}
-                    className={`my-7 rounded-lg border p-5 sm:p-6 font-ui ${noteBoxTheme}`}
+                    className={`my-8 border-y px-4 py-4 sm:px-5 font-ui ${noteRuledSurface}`}
                   >
-                    <p className={`text-xs font-medium tracking-wider ${accentText}`}>
+                    <p className={`font-code text-[11px] font-medium uppercase tracking-wider ${accentText}`}>
                       {block.label}
                     </p>
-                    <p className="mt-2.5 text-sm leading-relaxed">{block.text}</p>
+                    <p className="mt-2 text-sm leading-[1.8]">{block.text}</p>
                   </aside>
                 );
               }
@@ -396,9 +379,9 @@ export function CollectionReader({
                   <section
                     key={idx}
                     aria-label={block.header}
-                    className={`my-7 rounded-lg border p-4 sm:p-5 font-ui ${chatBoxTheme}`}
+                    className={`my-8 rounded-[2px] border p-4 sm:p-5 font-ui ${insertSurface}`}
                   >
-                    <div className={`border-b pb-2.5 text-xs font-medium ${borderColor} ${mutedText}`}>
+                    <div className={`border-b pb-2 font-code text-[11px] ${borderColor} ${mutedText}`}>
                       {block.header}
                     </div>
                     <div className="mt-3 space-y-2.5">
@@ -407,7 +390,7 @@ export function CollectionReader({
                           key={lIdx}
                           className="grid grid-cols-[44px_1fr] gap-2.5 text-sm leading-relaxed"
                         >
-                          <span className={`font-code text-xs pt-0.5 tabular-nums ${mutedText}`}>
+                          <span className={`font-code text-[11px] pt-1 tabular-nums ${mutedText}`}>
                             {line.time}
                           </span>
                           <div>
@@ -431,7 +414,7 @@ export function CollectionReader({
                   <aside
                     key={idx}
                     aria-label={`${block.sender} 的语音记录`}
-                    className={`my-7 rounded-lg border p-4 sm:p-5 font-ui ${noteBoxTheme}`}
+                    className={`my-8 rounded-[2px] border p-4 sm:p-5 font-ui ${insertSurface}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-xs font-medium">
@@ -451,10 +434,10 @@ export function CollectionReader({
                     </div>
 
                     <div className="mt-3 flex items-center gap-1" aria-hidden="true">
-                      {[10, 18, 12, 22, 14, 24, 16, 11, 20, 15, 22, 13, 17, 10].map((h, bIdx) => (
+                      {[8, 16, 11, 20, 13, 22, 15, 10, 18, 14, 21, 12, 16, 9].map((h, bIdx) => (
                         <span
                           key={bIdx}
-                          className={`inline-block w-1 rounded-full opacity-55 ${progressFill}`}
+                          className={`inline-block w-[3px] opacity-60 ${progressFill}`}
                           style={{ height: `${h}px` }}
                         />
                       ))}
@@ -477,24 +460,22 @@ export function CollectionReader({
                   <aside
                     key={idx}
                     aria-label={block.header}
-                    className={`my-7 rounded-lg border p-5 sm:p-6 font-ui ${noteBoxTheme}`}
+                    className={`my-8 rounded-[2px] border p-5 sm:p-6 font-ui ${insertSurface}`}
                   >
                     <div className={`flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 text-xs ${borderColor}`}>
-                      <span className={`inline-flex items-center gap-1.5 font-medium ${accentText}`}>
-                        <FileEdit className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{block.header}</span>
-                      </span>
-                      <span className={mutedText}>批注与修订 · {block.author}</span>
+                      <span className={`font-medium ${accentText}`}>校样稿 · {block.header}</span>
+                      <span className={`font-code text-[11px] ${mutedText}`}>{block.author}</span>
                     </div>
-                    <div className="mt-3.5 space-y-3 font-editorial text-sm leading-[1.85]">
+                    <div className="mt-4 space-y-3.5 font-editorial text-sm leading-[1.85]">
                       {block.lines.map((dLine, dIdx) => (
-                        <div key={dIdx} className="space-y-1">
+                        <div key={dIdx} className="space-y-1.5">
                           <p className={dLine.deleted ? `line-through opacity-55 ${mutedText}` : ''}>
                             {dLine.text}
                           </p>
                           {dLine.comment && (
-                            <p className={`pl-3 border-l-2 text-xs font-ui leading-relaxed ${borderColor} ${accentText}`}>
-                              批注：{dLine.comment}
+                            <p className={`text-xs font-ui leading-relaxed pl-2 ${mutedText}`}>
+                              <span className={`font-medium mr-1.5 ${accentText}`}>[批注]</span>
+                              {dLine.comment}
                             </p>
                           )}
                         </div>
@@ -510,16 +491,15 @@ export function CollectionReader({
                   <aside
                     key={idx}
                     aria-label={block.title}
-                    className={`my-7 rounded-lg border p-5 font-ui ${chatBoxTheme}`}
+                    className={`my-8 rounded-[2px] border p-5 font-ui ${insertSurface}`}
                   >
-                    <div className={`flex items-center gap-2 text-xs font-medium ${accentText}`}>
-                      <BarChart2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>群投票 / 统计 · {block.title}</span>
+                    <div className={`text-xs font-medium ${accentText}`}>
+                      群投票 · {block.title}
                     </div>
                     {block.subtitle && (
                       <p className={`mt-1 text-xs ${mutedText}`}>{block.subtitle}</p>
                     )}
-                    <div className="mt-3.5 space-y-2.5">
+                    <div className="mt-3.5 space-y-3">
                       {block.options.map((opt, oIdx) => {
                         const pct = Math.round((opt.votes / maxVotes) * 100);
                         return (
@@ -530,11 +510,8 @@ export function CollectionReader({
                                 {opt.votes} 票
                               </span>
                             </div>
-                            <div className={`h-1.5 w-full overflow-hidden rounded-full ${dark ? 'bg-[#292634]' : 'bg-[#E6DFD2]'}`}>
-                              <div
-                                className={`h-full rounded-full ${progressFill}`}
-                                style={{ width: `${pct}%` }}
-                              />
+                            <div className={`h-1.5 w-full overflow-hidden ${dark ? 'bg-[#292622]' : 'bg-[#DDD4C4]'}`}>
+                              <div className={`h-full ${progressFill}`} style={{ width: `${pct}%` }} />
                             </div>
                             {opt.votersNote && (
                               <p className={`text-[11px] ${mutedText}`}>{opt.votersNote}</p>
@@ -552,22 +529,19 @@ export function CollectionReader({
                   <aside
                     key={idx}
                     aria-label={block.title}
-                    className={`my-7 rounded-lg border p-5 sm:p-6 font-ui ${noteBoxTheme}`}
+                    className={`my-8 rounded-[2px] border p-5 sm:p-6 font-ui ${insertSurface}`}
                   >
                     <div className={`flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 ${borderColor}`}>
-                      <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${accentText}`}>
-                        <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{block.title}</span>
-                      </span>
+                      <span className={`text-xs font-medium ${accentText}`}>{block.title}</span>
                       {block.subtitle && (
-                        <span className={`text-xs ${mutedText}`}>{block.subtitle}</span>
+                        <span className={`font-code text-[11px] ${mutedText}`}>{block.subtitle}</span>
                       )}
                     </div>
-                    <dl className="mt-3.5 divide-y divide-current/10 text-sm">
+                    <dl className="mt-3 divide-y divide-current/10 text-sm">
                       {block.entries.map((entry, eIdx) => (
                         <div
                           key={eIdx}
-                          className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[120px_1fr] sm:gap-3"
+                          className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[124px_1fr] sm:gap-3"
                         >
                           <dt className={`font-code text-xs pt-0.5 ${accentText}`}>{entry.label}</dt>
                           <dd className="leading-relaxed opacity-90">{entry.content}</dd>
@@ -588,14 +562,14 @@ export function CollectionReader({
 
           {/* Chapter Navigation Footer */}
           <footer
-            className={`mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-8 ${borderColor}`}
+            className={`mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-7 ${borderColor}`}
           >
             <div>
               {prevTarget ? (
                 <button
                   type="button"
                   onClick={() => onSelectStoryChapter(prevTarget.storyId, prevTarget.chapterId)}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-xs font-medium cursor-pointer transition-colors hover:bg-current/5 whitespace-nowrap ${borderColor}`}
+                  className={`inline-flex items-center gap-1.5 rounded-[2px] border px-4 py-2 text-xs font-medium cursor-pointer transition-colors hover:bg-current/5 whitespace-nowrap ${borderColor}`}
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   <span>上一章</span>
@@ -614,12 +588,14 @@ export function CollectionReader({
                 <button
                   type="button"
                   onClick={() => onSelectStoryChapter(nextTarget.storyId, nextTarget.chapterId)}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-5 py-2 text-xs font-medium text-white cursor-pointer transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 rounded-[2px] px-5 py-2 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                     isAi
-                      ? 'bg-[#181A1F] hover:bg-[#2B4C7E]'
+                      ? dark
+                        ? 'bg-[#2B4C7E] text-white hover:bg-[#365D98]'
+                        : 'bg-[#181B20] text-white hover:bg-[#2B4C7E]'
                       : dark
-                        ? 'bg-[#9B8BB4] text-[#16151B] hover:bg-[#B2A3C9]'
-                        : 'bg-[#5C496E] hover:bg-[#493859]'
+                        ? 'bg-[#C88E83] text-[#141311] hover:bg-[#D9A79D]'
+                        : 'bg-[#8F3D38] text-[#F4EFE6] hover:bg-[#732F2B]'
                   }`}
                 >
                   <span>下一章</span>
@@ -629,7 +605,7 @@ export function CollectionReader({
                 <button
                   type="button"
                   onClick={() => onSwitchCollection(isAi ? 'kodomoshu' : 'ai')}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-xs font-medium cursor-pointer transition-colors hover:bg-current/5 whitespace-nowrap ${borderColor}`}
+                  className={`inline-flex items-center gap-1.5 rounded-[2px] border px-4 py-2 text-xs font-medium cursor-pointer transition-colors hover:bg-current/5 whitespace-nowrap ${borderColor}`}
                 >
                   <span>{isAi ? '读完本辑 · 前往子供集' : '读完本辑 · 前往五个 AI 辑'}</span>
                 </button>

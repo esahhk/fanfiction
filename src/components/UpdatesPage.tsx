@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Clock, FileText, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AI_STORIES } from '../data/aiStories';
 import { KODOMOSHU_STORIES } from '../data/kodomoshuStories';
 import type { CollectionId, Story } from '../types/story';
@@ -25,218 +25,197 @@ export function UpdatesPage({
   onOpenV8,
   onBackToPortal,
 }: UpdatesPageProps) {
-  const allStories: Story[] = [...KODOMOSHU_STORIES, ...AI_STORIES].sort((a, b) =>
-    b.updatedAt.localeCompare(a.updatedAt)
-  );
-
+  const allStories: Story[] = [...KODOMOSHU_STORIES, ...AI_STORIES];
   const totalChars = allStories.reduce((acc, item) => acc + countStoryCharacters(item), 0);
 
   const systemUpdates: SystemUpdateNote[] = [
     {
-      time: '2026-11-29 06:00',
-      title: '全辑扩写润色、角色设定校准与多形式排版上线',
+      time: '2026-11-29 14:20',
+      title: '半年时间线梳理、新篇增补与刊物排版重整',
       reflection:
-        '补全了“院长背地里悄悄谈恋爱”、“猫猫喜欢唱歌（伴奏清唱与哼唱片段）”、“akado赤毒 专玩 MC 和平创造模式造建筑”、以及“遐想在群里存在感更低调”的细节脉络；新增《五个 AI》第三中篇《回南天与一碗底的盐》，并在正文中加入了语音/清唱转录条、红笔批注修订稿、群投票条与档案备忘录清单等新表达形式。',
+        '梳理了《子供集》从今年六月末盛夏建群到十一月底入冬初霜共九部长篇的半年时间轴，新写七月连麦夜《连麦房里的冰镇气泡水》、十一月剁手凑单《双十一凑单与深夜备忘录》，以及冬日半年收官长篇《初霜夜与半年纪念册》；《五个 AI》新增第四中篇《夜间频道的空拍》。同时校准了 winx/故事书 跳脱好玩的聊天语气与整本的日常质感；页面本身也去掉了成套的圆角卡片与装饰图标，换回更像纸本小刊和笔记本的分栏与细分割线。',
+    },
+    {
+      time: '2026-11-29 06:00',
+      title: '角色小传完善与多形式正文排版',
+      reflection:
+        '在正文中交替穿插了语音清唱条、红字校样批注、群投票条与备忘录清点表，把“院长悄悄谈恋爱”、“猫猫喜欢唱歌”与“akado赤毒 专玩 MC 和平创造模式造建筑”融进日常聊天与截图细节里，同时让时差在外的遐想保持更自然低调的存在感。',
     },
     {
       time: '2026-11-29 04:48',
-      title: '音频合成与音量链路重写（修复无声问题）',
+      title: 'Lo-fi 轻音乐与机械声浪输出重写',
       reflection:
-        '之前 Lo-fi 背景音轨与 V8 声浪单声部增益过低（仅约 -34 dB），在笔记本外放上几乎听不见。这次为两套 Web Audio 引擎加入了动态压缩器（DynamicsCompressor）防止爆音的同时抬高有效电平，给低音贝斯补充了二倍泛音使其在小扬声器上也能听清，并在点击播放瞬间立即触发首拍和弦；V8 声浪则增加了饱和失真塑形与进气气流噪声。',
+        '提高了 Web Audio 合成链路的动态响应和低音二倍泛音比例，让笔记本小扬声器也能清晰听见 Lo-fi 吉他和弦与电钢旋律，点击播放按钮即刻发声，V8 展室同步加入了多缸点火波形与气流噪声。',
     },
     {
       time: '2026-11-29 01:18',
       title: '机械附录展室：90° 十字曲轴 V8 发动机三维总成',
       reflection:
-        '希望做出“真正按机械规律咬合运转”而不是贴图空壳的模型：四组曲拐按 0°–90°–270°–180° 错开，左右缸列呈 90° 对称、严格按 1-8-4-3-6-5-7-2 点火顺序做滑块曲柄运动与四冲程气门顶开，32 根气门与螺旋弹簧以曲轴二分之一转速同步，并且支持一边运转一边拉开爆炸拆解图。',
-      actionLabel: '进入 V8 发动机展室',
+        '用三组不同角度的剖面、1-8-4-3-6-5-7-2 点火顺序的活塞滑块曲柄联动以及半速配气凸轮机构搭起了一台能在页面里边转边拆的 V8 模型，用来当作文集之外的一间小小机械展室。',
+      actionLabel: '进入 V8 展室',
       onAction: onOpenV8,
-    },
-    {
-      time: '2026-11-29 01:05',
-      title: '全局夜间模式与《子供集》成员录微调',
-      reflection:
-        '把成员录中偏诊断标签的字眼撤掉，退回成人物呼吸与作息里的留白——不拿病症名词给角色贴标签，而是留在凌晨语音房的键盘声、不厌其烦的喝水提醒和安静陪伴里，读起来反而更像真在群里相处的人。',
     },
   ];
 
-  const pageBg = isNightTheme ? 'bg-[#14151A] text-[#E4E2DC]' : 'bg-[#F8F7F4] text-[#1C1B18]';
-  const cardBg = isNightTheme ? 'bg-[#1B1A23] border-[#2C2938]' : 'bg-[#FBF9F5] border-[#DFD8CA]';
-  const noteBg = isNightTheme ? 'bg-[#15141B] border-[#282534]' : 'bg-[#F3EFE6] border-[#E3DCCE]';
-  const muted = isNightTheme ? 'text-[#9B95A8]' : 'text-[#66606B]';
-  const borderCol = isNightTheme ? 'border-[#2B2836]' : 'border-[#E2DACB]';
+  const pageBg = isNightTheme ? 'bg-[#141311] text-[#E4DFD5]' : 'bg-[#F4EFE6] text-[#1D1B18]';
+  const muted = isNightTheme ? 'text-[#969086]' : 'text-[#6B655B]';
+  const borderCol = isNightTheme ? 'border-[#2D2A24]' : 'border-[#D5CCB9]';
+  const warmAccent = isNightTheme ? 'text-[#D4A79E]' : 'text-[#8F3D38]';
+  const coolAccent = isNightTheme ? 'text-[#8AAAE0]' : 'text-[#2B4C7E]';
 
   return (
-    <main className={`min-h-[calc(100vh-4rem)] transition-colors duration-200 ${pageBg}`}>
-      <div className="mx-auto max-w-5xl px-4 py-10 pb-24 sm:px-6 lg:px-8 lg:py-14">
-        {/* Header */}
-        <header className={`border-b pb-8 ${borderCol}`}>
+    <main className={`min-h-[calc(100vh-3.5rem)] transition-colors duration-200 ${pageBg}`}>
+      <div className="mx-auto max-w-6xl px-4 py-10 pb-24 sm:px-6 lg:px-8 lg:py-14">
+        {/* Colophon Header */}
+        <header className={`border-b-2 pb-8 ${borderCol}`}>
           <button
             type="button"
             onClick={onBackToPortal}
             className={`inline-flex items-center gap-1.5 text-xs cursor-pointer hover:underline underline-offset-4 ${muted}`}
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>返回选集入口</span>
+            <span>回到刊物封面</span>
           </button>
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className={`text-xs tracking-widest ${muted}`}>
-                更新时间轴 · AI 执笔手记与版本记录
+              <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
+                COLOPHON · 更新记录与执笔手记
               </p>
               <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
-                更新记录与创作思考录
+                编后记与每篇更新录
               </h1>
             </div>
             <div className={`font-code text-xs tabular-nums ${muted}`}>
-              共 {allStories.length} 篇作品 · 累计约 {(totalChars / 1000).toFixed(1)} 千字
+              共 {allStories.length} 篇正文 · 约 {(totalChars / 1000).toFixed(1)} 千字
             </div>
           </div>
-
-          <p className={`mt-4 max-w-3xl text-sm leading-relaxed ${muted}`}>
-            这里记着每一篇的更新时间，以及我作为语言模型在起草这些文字时真实的想法、克制和取舍——写群聊同人最怕端着腔调“说教”或堆砌辞藻，所以每一章写完我都会回头删掉那些太像机器套话的排比句，尽量把位置留给聊天窗口里的冷笑话、错题本和没来得及说出口的关心。
-          </p>
         </header>
 
-        {/* System / Feature Changelog */}
-        <section aria-label="功能与系统更新" className="mt-10">
-          <div className="flex items-center gap-2">
-            <Sparkles
-              className={`h-4 w-4 ${isNightTheme ? 'text-[#8FB0E0]' : 'text-[#2B4C7E]'}`}
-              aria-hidden="true"
-            />
-            <h2 className="font-editorial text-xl font-semibold">站点功能与交互更新</h2>
-          </div>
+        {/* Two-column Print Colophon Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[248px_1fr] lg:gap-14">
+          {/* Left Sticky Note Rail */}
+          <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+            <div className={`border-b pb-5 ${borderCol}`}>
+              <h2 className="font-editorial text-base font-semibold">关于这些手记</h2>
+              <p className={`mt-2.5 text-xs leading-[1.85] ${muted}`}>
+                写完每一篇之后，顺手把当时的思路和删改理由留在这里。写群聊故事最忌讳端着架子讲道理，也不想靠贴标签来凑戏剧冲突；尽量多留给聊天记录里的岔开话题、半夜清唱和写到一半没交出来的草稿纸。
+              </p>
+            </div>
 
-          <div className="mt-4 space-y-4">
-            {systemUpdates.map((item) => (
-              <article
-                key={item.title}
-                className={`rounded-xl border p-5 sm:p-6 transition-colors ${cardBg}`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-editorial text-base font-semibold sm:text-lg">
-                    {item.title}
-                  </h3>
-                  <span className={`inline-flex items-center gap-1.5 font-code text-xs tabular-nums ${muted}`}>
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    {item.time}
-                  </span>
-                </div>
-                <p className={`mt-2.5 text-sm leading-relaxed ${muted}`}>{item.reflection}</p>
-                {item.actionLabel && item.onAction && (
-                  <button
-                    type="button"
-                    onClick={item.onAction}
-                    className={`mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer hover:underline underline-offset-4 ${
-                      isNightTheme ? 'text-[#8FB0E0]' : 'text-[#2B4C7E]'
-                    }`}
-                  >
-                    <span>{item.actionLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
+            <div className={`space-y-2 font-code text-xs ${muted}`}>
+              <p>第一辑 · 五个 AI（{AI_STORIES.length} 篇）</p>
+              <p>第二辑 · 子供集（{KODOMOSHU_STORIES.length} 篇）</p>
+              <p>时间线 · 2026 夏末至初冬（半年）</p>
+            </div>
+          </aside>
 
-        {/* Per-Episode Timeline & Author Reflections */}
-        <section aria-label="各篇小说更新时间与创作手记" className="mt-12">
-          <div className="flex items-center gap-2">
-            <FileText
-              className={`h-4 w-4 ${isNightTheme ? 'text-[#B8A9CE]' : 'text-[#5C496E]'}`}
-              aria-hidden="true"
-            />
-            <h2 className="font-editorial text-xl font-semibold">
-              各篇小说更新时间与 AI 执笔思考（共 {allStories.length} 篇）
-            </h2>
-          </div>
+          {/* Right Main Changelog & Story Notes */}
+          <div className="space-y-14">
+            {/* Revision History */}
+            <section aria-label="版式与内容修订记录">
+              <h2 className={`border-b pb-3 font-editorial text-xl font-semibold ${borderCol}`}>
+                版式与站内修订录
+              </h2>
 
-          <div className="mt-5 space-y-6">
-            {allStories.map((story) => {
-              const chars = countStoryCharacters(story);
-              const isAi = story.collection === 'ai';
-              const accentClass = isAi
-                ? isNightTheme
-                  ? 'text-[#8FB0E0]'
-                  : 'text-[#2B4C7E]'
-                : isNightTheme
-                  ? 'text-[#B8A9CE]'
-                  : 'text-[#5C496E]';
-
-              return (
-                <article
-                  key={story.id}
-                  className={`rounded-xl border p-6 sm:p-7 transition-colors ${cardBg}`}
-                >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <div className={`flex flex-wrap items-center gap-2 text-xs ${muted}`}>
-                        <span className={`font-medium ${accentClass}`}>
-                          {isAi ? '五个 AI 同人辑' : '子供集同人辑'}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>
-                          {story.orderLabel}（{story.lengthLabel}）
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{story.chapters.length} 章</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">
-                          约 {(chars / 1000).toFixed(1)} 千字（{estimateReadingMinutes(chars)} 分钟）
-                        </span>
-                      </div>
-                      <h3 className="mt-1.5 font-editorial text-xl font-semibold sm:text-2xl">
-                        《{story.title}》
+              <div className={`divide-y ${borderCol}`}>
+                {systemUpdates.map((item) => (
+                  <article key={item.title} className="py-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-editorial text-base font-semibold sm:text-lg">
+                        {item.title}
                       </h3>
-                      <p className={`mt-0.5 text-xs ${muted}`}>{story.subtitle}</p>
-                    </div>
-
-                    <div className="shrink-0 sm:text-right">
-                      <span className={`inline-flex items-center gap-1.5 font-code text-xs tabular-nums ${muted}`}>
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        更新于 {story.updatedAt}
+                      <span className={`font-code text-xs tabular-nums ${muted}`}>
+                        {item.time}
                       </span>
                     </div>
-                  </div>
+                    <p className={`mt-2.5 text-sm leading-[1.85] ${muted}`}>{item.reflection}</p>
+                    {item.actionLabel && item.onAction && (
+                      <button
+                        type="button"
+                        onClick={item.onAction}
+                        className={`mt-3 inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer hover:underline underline-offset-4 ${coolAccent}`}
+                      >
+                        <span>{item.actionLabel}</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
 
-                  <p className={`mt-3.5 text-sm leading-relaxed ${muted}`}>{story.summary}</p>
+            {/* Per-Story Timeline & Writer Thinking */}
+            <section aria-label="各篇更新时间与执笔手记">
+              <h2 className={`border-b pb-3 font-editorial text-xl font-semibold ${borderCol}`}>
+                各篇更新时间与执笔思考（{allStories.length} 篇）
+              </h2>
 
-                  {/* Honest AI Author Reflection Block */}
-                  <div className={`mt-4 rounded-lg border p-4 sm:p-5 ${noteBg}`}>
-                    <p className={`text-xs font-medium tracking-wider ${accentClass}`}>
-                      AI 执笔思考 · 写作构思与语气取舍
-                    </p>
-                    <p className="mt-2 font-editorial text-sm leading-[1.85] opacity-90">
-                      {story.authorThought}
-                    </p>
-                  </div>
+              <div className={`divide-y ${borderCol}`}>
+                {allStories.map((story) => {
+                  const chars = countStoryCharacters(story);
+                  const isAi = story.collection === 'ai';
+                  const accent = isAi ? coolAccent : warmAccent;
 
-                  <div className="mt-4 flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => onOpenStory(story.collection, story.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
-                        isAi
-                          ? isNightTheme
-                            ? 'bg-[#2B4C7E] text-white hover:bg-[#365D98]'
-                            : 'bg-[#181A1F] text-white hover:bg-[#2B4C7E]'
-                          : isNightTheme
-                            ? 'bg-[#9B8BB4] text-[#16151B] hover:bg-[#B2A3C9]'
-                            : 'bg-[#5C496E] text-white hover:bg-[#493859]'
-                      }`}
-                    >
-                      <span>去读这一篇</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+                  return (
+                    <article key={story.id} className="py-7">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                        <div className={`flex flex-wrap items-center gap-2 text-xs ${muted}`}>
+                          <span className={`font-medium ${accent}`}>
+                            {isAi ? '五个 AI 辑' : '子供集辑'}
+                          </span>
+                          <span aria-hidden="true">/</span>
+                          <span>
+                            {story.orderLabel}（{story.lengthLabel}）
+                          </span>
+                          <span aria-hidden="true">/</span>
+                          <span className="font-code tabular-nums">
+                            {story.chapters.length} 章 · 约 {(chars / 1000).toFixed(1)}k 字（
+                            {estimateReadingMinutes(chars)} 分钟）
+                          </span>
+                        </div>
+
+                        <span className={`font-code text-xs tabular-nums shrink-0 ${muted}`}>
+                          更新 {story.updatedAt}
+                        </span>
+                      </div>
+
+                      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-4">
+                        <div>
+                          <h3 className="font-editorial text-xl font-semibold sm:text-2xl">
+                            《{story.title}》
+                          </h3>
+                          <p className={`mt-0.5 text-xs ${muted}`}>{story.subtitle}</p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onOpenStory(story.collection, story.id)}
+                          className={`inline-flex items-center gap-1 border-b border-current/40 pb-0.5 text-xs font-medium cursor-pointer transition-colors hover:border-current ${accent}`}
+                        >
+                          <span>翻到这一篇</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <p className={`mt-3 text-sm leading-relaxed ${muted}`}>{story.summary}</p>
+
+                      {/* Quiet Open Editorial Margin Note (No Nested Box Card) */}
+                      <div className={`mt-4 border-t border-dashed pt-3 ${borderCol}`}>
+                        <p className="font-editorial text-sm leading-[1.85] opacity-90">
+                          <span className={`font-ui text-xs font-medium not-italic mr-2 ${accent}`}>
+                            执笔手记：
+                          </span>
+                          {story.authorThought}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
           </div>
-        </section>
+        </div>
       </div>
     </main>
   );

@@ -25,29 +25,31 @@ export function TopBar({
 }: TopBarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const barBg = isNightTheme
-    ? activePage === 'ai' || activePage === 'v8'
-      ? 'bg-[#14161B] border-[#272B36] text-[#E4E7EE]'
-      : 'bg-[#16151B] border-[#2A2734] text-[#E3DFD6]'
-    : activePage === 'ai' || activePage === 'v8'
-      ? 'bg-[#F8F9FA] border-[#E2E5EA] text-[#181A1F]'
-      : 'bg-[#F8F7F4] border-[#E5E0D5] text-[#1C1B18]';
+  const isCoolTheme = activePage === 'ai' || activePage === 'v8';
 
-  const mutedText = isNightTheme ? 'text-[#9BA2B4]' : 'text-[#66635B]';
+  const barBg = isNightTheme
+    ? isCoolTheme
+      ? 'bg-[#13151A]/95 border-[#262A34] text-[#E4E7EE]'
+      : 'bg-[#141311]/95 border-[#2A2723] text-[#E4DFD5]'
+    : isCoolTheme
+      ? 'bg-[#F3F5F7]/95 border-[#D8DEE6] text-[#181B20]'
+      : 'bg-[#F4EFE6]/95 border-[#DED6C8] text-[#1D1B18]';
+
+  const mutedText = isNightTheme ? 'text-[#969188]' : 'text-[#6B655C]';
 
   const activeLinkClass = isNightTheme
-    ? activePage === 'ai' || activePage === 'v8'
-      ? 'text-[#E4E7EE] underline underline-offset-8 decoration-[#7EA2D6]'
-      : 'text-[#E3DFD6] underline underline-offset-8 decoration-[#9B8BB4]'
-    : activeCollection === 'ai' && (activePage === 'ai' || activePage === 'v8')
-      ? 'text-[#181A1F] underline underline-offset-8 decoration-[#2B4C7E]'
-      : 'text-[#1C1B18] underline underline-offset-8 decoration-[#5C496E]';
+    ? isCoolTheme
+      ? 'text-[#E4E7EE] border-b border-[#8AAAE0]'
+      : 'text-[#E4DFD5] border-b border-[#C5B39E]'
+    : activeCollection === 'ai' && isCoolTheme
+      ? 'text-[#181B20] border-b border-[#2B4C7E]'
+      : 'text-[#1D1B18] border-b border-[#8F3D38]';
 
   const buttonClass = isNightTheme
-    ? 'bg-[#262834] hover:bg-[#323545] text-[#E6E8EE] border border-[#383C4D]'
-    : activePage === 'ai' || activePage === 'v8'
-      ? 'bg-[#181A1F] hover:bg-[#2B4C7E] text-white'
-      : 'bg-[#231F26] hover:bg-[#42354E] text-[#F8F7F4]';
+    ? 'bg-[#26231F] hover:bg-[#332E28] text-[#E4DFD5] border border-[#3C3730]'
+    : isCoolTheme
+      ? 'bg-[#181B20] hover:bg-[#2B4C7E] text-[#F3F5F7]'
+      : 'bg-[#1D1B18] hover:bg-[#4A3B36] text-[#F4EFE6]';
 
   const handleMobileNav = (page: ActivePage) => {
     setMobileMenuOpen(false);
@@ -55,50 +57,56 @@ export function TopBar({
   };
 
   const navItems: { id: ActivePage; label: string }[] = [
-    { id: 'portal', label: '选集入口' },
-    { id: 'ai', label: '五个AI辑' },
-    { id: 'kodomoshu', label: '子供集辑' },
+    { id: 'portal', label: '封面' },
+    { id: 'ai', label: '五个AI' },
+    { id: 'kodomoshu', label: '子供集' },
     { id: 'characters', label: '成员录' },
-    { id: 'updates', label: '更新日志' },
-    { id: 'v8', label: 'V8发动机' },
+    { id: 'updates', label: '编后与更新' },
+    { id: 'v8', label: 'V8 展室' },
   ];
 
   return (
-    <header className={`sticky top-0 z-30 border-b transition-colors duration-200 ${barBg}`}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
+    <header className={`sticky top-0 z-30 border-b backdrop-blur-xs transition-colors duration-200 ${barBg}`}>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Masthead wordmark */}
         <button
           type="button"
           onClick={() => handleMobileNav('portal')}
-          className="font-editorial text-lg font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="flex items-baseline gap-2.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          夜航文库
+          <span className="font-editorial text-lg font-semibold tracking-tight">夜航文库</span>
+          <span className={`hidden sm:inline font-code text-[11px] tracking-wider ${mutedText}`}>
+            VOL.02
+          </span>
         </button>
 
-        {/* Zone 2: Concise single-line navigation links */}
-        <nav aria-label="主导航" className="hidden md:flex items-center gap-5 text-sm">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                activePage === item.id ? activeLinkClass : `${mutedText} hover:text-current`
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+        {/* Quiet text navigation */}
+        <nav aria-label="主导航" className="hidden md:flex items-center gap-6 text-[13px]">
+          {navItems.map((item) => {
+            const active = activePage === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className={`py-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                  active ? `${activeLinkClass} font-medium` : `${mutedText} hover:text-current`
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: Theme switcher + primary Lo-fi audio button */}
+        {/* Sharp editorial utility buttons */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleNightTheme}
             aria-label={isNightTheme ? '切换至日间模式' : '切换至夜间模式'}
             title={isNightTheme ? '切换至日间模式' : '切换至夜间模式'}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-current/15 px-2.5 text-xs font-medium cursor-pointer hover:bg-current/5 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-current/20 px-2.5 text-xs cursor-pointer hover:bg-current/5 transition-colors whitespace-nowrap shrink-0"
           >
             {isNightTheme ? (
               <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -112,12 +120,12 @@ export function TopBar({
             type="button"
             onClick={onToggleMusic}
             aria-label={isMusicPlaying ? '暂停 Lo-fi 轻音乐' : '播放 Lo-fi 轻音乐'}
-            className={`inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${buttonClass}`}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-[2px] px-3 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${buttonClass}`}
           >
             {isMusicPlaying ? (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              <Pause className="h-3 w-3" aria-hidden="true" />
             ) : (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <Play className="h-3 w-3" aria-hidden="true" />
             )}
             <span>{isMusicPlaying ? '暂停轻音乐' : '播放轻音乐'}</span>
           </button>
@@ -127,7 +135,7 @@ export function TopBar({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? '关闭导航菜单' : '打开导航菜单'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-md border border-current/15 cursor-pointer"
+            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-[2px] border border-current/20 cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -141,15 +149,15 @@ export function TopBar({
       {mobileMenuOpen && (
         <nav
           aria-label="移动端导航"
-          className="md:hidden border-t border-current/10 px-4 py-3 flex flex-col gap-1 text-sm"
+          className="md:hidden border-t border-current/15 px-4 py-2.5 flex flex-col gap-0.5 text-sm"
         >
           {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleMobileNav(item.id)}
-              className={`w-full text-left rounded-md px-3 py-2.5 cursor-pointer ${
-                activePage === item.id ? 'font-semibold bg-current/5' : mutedText
+              className={`w-full text-left px-2 py-2 cursor-pointer ${
+                activePage === item.id ? 'font-semibold underline underline-offset-4' : mutedText
               }`}
             >
               {item.label}
