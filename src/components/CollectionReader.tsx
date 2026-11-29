@@ -1,4 +1,17 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, List, Moon, Sun, Users } from 'lucide-react';
+import {
+  ArrowLeft,
+  BarChart2,
+  ChevronLeft,
+  ChevronRight,
+  FileEdit,
+  FolderOpen,
+  List,
+  Mic,
+  Moon,
+  Music,
+  Sun,
+  Users,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { CollectionId, Story } from '../types/story';
 import {
@@ -410,6 +423,158 @@ export function CollectionReader({
                       ))}
                     </div>
                   </section>
+                );
+              }
+
+              if (block.type === 'voice') {
+                return (
+                  <aside
+                    key={idx}
+                    aria-label={`${block.sender} 的语音记录`}
+                    className={`my-7 rounded-lg border p-4 sm:p-5 font-ui ${noteBoxTheme}`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-medium">
+                        {block.isSinging ? (
+                          <Music className={`h-3.5 w-3.5 ${accentText}`} aria-hidden="true" />
+                        ) : (
+                          <Mic className={`h-3.5 w-3.5 ${accentText}`} aria-hidden="true" />
+                        )}
+                        <span className={accentText}>{block.sender}</span>
+                        <span className={mutedText}>
+                          {block.isSinging ? '清唱 / 语音片段' : '语音消息'}
+                        </span>
+                      </div>
+                      <span className={`font-code text-xs tabular-nums ${mutedText}`}>
+                        {block.duration}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-center gap-1" aria-hidden="true">
+                      {[10, 18, 12, 22, 14, 24, 16, 11, 20, 15, 22, 13, 17, 10].map((h, bIdx) => (
+                        <span
+                          key={bIdx}
+                          className={`inline-block w-1 rounded-full opacity-55 ${progressFill}`}
+                          style={{ height: `${h}px` }}
+                        />
+                      ))}
+                    </div>
+
+                    <p className="mt-3 font-editorial text-sm leading-[1.85]">
+                      “{block.transcript}”
+                    </p>
+                    {block.ambience && (
+                      <p className={`mt-2 text-xs italic ${mutedText}`}>
+                        背景音：{block.ambience}
+                      </p>
+                    )}
+                  </aside>
+                );
+              }
+
+              if (block.type === 'draft') {
+                return (
+                  <aside
+                    key={idx}
+                    aria-label={block.header}
+                    className={`my-7 rounded-lg border p-5 sm:p-6 font-ui ${noteBoxTheme}`}
+                  >
+                    <div className={`flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 text-xs ${borderColor}`}>
+                      <span className={`inline-flex items-center gap-1.5 font-medium ${accentText}`}>
+                        <FileEdit className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{block.header}</span>
+                      </span>
+                      <span className={mutedText}>批注与修订 · {block.author}</span>
+                    </div>
+                    <div className="mt-3.5 space-y-3 font-editorial text-sm leading-[1.85]">
+                      {block.lines.map((dLine, dIdx) => (
+                        <div key={dIdx} className="space-y-1">
+                          <p className={dLine.deleted ? `line-through opacity-55 ${mutedText}` : ''}>
+                            {dLine.text}
+                          </p>
+                          {dLine.comment && (
+                            <p className={`pl-3 border-l-2 text-xs font-ui leading-relaxed ${borderColor} ${accentText}`}>
+                              批注：{dLine.comment}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </aside>
+                );
+              }
+
+              if (block.type === 'poll') {
+                const maxVotes = Math.max(1, ...block.options.map((o) => o.votes));
+                return (
+                  <aside
+                    key={idx}
+                    aria-label={block.title}
+                    className={`my-7 rounded-lg border p-5 font-ui ${chatBoxTheme}`}
+                  >
+                    <div className={`flex items-center gap-2 text-xs font-medium ${accentText}`}>
+                      <BarChart2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>群投票 / 统计 · {block.title}</span>
+                    </div>
+                    {block.subtitle && (
+                      <p className={`mt-1 text-xs ${mutedText}`}>{block.subtitle}</p>
+                    )}
+                    <div className="mt-3.5 space-y-2.5">
+                      {block.options.map((opt, oIdx) => {
+                        const pct = Math.round((opt.votes / maxVotes) * 100);
+                        return (
+                          <div key={oIdx} className="space-y-1">
+                            <div className="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
+                              <span className="font-medium">{opt.label}</span>
+                              <span className={`font-code text-xs tabular-nums shrink-0 ${mutedText}`}>
+                                {opt.votes} 票
+                              </span>
+                            </div>
+                            <div className={`h-1.5 w-full overflow-hidden rounded-full ${dark ? 'bg-[#292634]' : 'bg-[#E6DFD2]'}`}>
+                              <div
+                                className={`h-full rounded-full ${progressFill}`}
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                            {opt.votersNote && (
+                              <p className={`text-[11px] ${mutedText}`}>{opt.votersNote}</p>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </aside>
+                );
+              }
+
+              if (block.type === 'archive') {
+                return (
+                  <aside
+                    key={idx}
+                    aria-label={block.title}
+                    className={`my-7 rounded-lg border p-5 sm:p-6 font-ui ${noteBoxTheme}`}
+                  >
+                    <div className={`flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 ${borderColor}`}>
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${accentText}`}>
+                        <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{block.title}</span>
+                      </span>
+                      {block.subtitle && (
+                        <span className={`text-xs ${mutedText}`}>{block.subtitle}</span>
+                      )}
+                    </div>
+                    <dl className="mt-3.5 divide-y divide-current/10 text-sm">
+                      {block.entries.map((entry, eIdx) => (
+                        <div
+                          key={eIdx}
+                          className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[120px_1fr] sm:gap-3"
+                        >
+                          <dt className={`font-code text-xs pt-0.5 ${accentText}`}>{entry.label}</dt>
+                          <dd className="leading-relaxed opacity-90">{entry.content}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </aside>
                 );
               }
 

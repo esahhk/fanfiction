@@ -22,7 +22,7 @@ export function CharacterRosterView({
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-current/10 pb-8">
           <div className="max-w-2xl">
-            <p className={`text-xs tracking-widest ${mutedText}`}>子供集群像档案 · 十四位成员</p>
+            <p className={`text-xs tracking-widest ${mutedText}`}>子供集群像档案 · 十五位成员</p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
               子供集成员录
             </h1>

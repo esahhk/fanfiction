@@ -10,6 +10,27 @@ export function countReadableCharacters(chapter: Chapter): number {
         count += line.sender.replace(/\s+/g, '').length;
         count += line.text.replace(/\s+/g, '').length;
       }
+    } else if (block.type === 'voice') {
+      count += block.sender.replace(/\s+/g, '').length;
+      count += block.transcript.replace(/\s+/g, '').length;
+    } else if (block.type === 'draft') {
+      for (const line of block.lines) {
+        count += line.text.replace(/\s+/g, '').length;
+        if (line.comment) {
+          count += line.comment.replace(/\s+/g, '').length;
+        }
+      }
+    } else if (block.type === 'poll') {
+      count += block.title.replace(/\s+/g, '').length;
+      for (const opt of block.options) {
+        count += opt.label.replace(/\s+/g, '').length;
+      }
+    } else if (block.type === 'archive') {
+      count += block.title.replace(/\s+/g, '').length;
+      for (const entry of block.entries) {
+        count += entry.label.replace(/\s+/g, '').length;
+        count += entry.content.replace(/\s+/g, '').length;
+      }
     }
   }
   return count;

@@ -73,6 +73,35 @@ test('countReadableCharacters excludes whitespace and sums prose and chat lines'
   assert.equal(count, 13);
 });
 
+test('countReadableCharacters counts voice, draft, poll, and archive blocks', () => {
+  const count = countReadableCharacters({
+    id: 'expr-ch',
+    indexLabel: '01',
+    title: '新形式测试',
+    blocks: [
+      { type: 'voice', sender: '猫猫', duration: '0:12', transcript: '啦啦啦。', isSinging: true },
+      {
+        type: 'draft',
+        header: '草稿',
+        author: '血魔',
+        lines: [{ text: '旧句子', deleted: true, comment: '删掉' }],
+      },
+      {
+        type: 'poll',
+        title: '投票',
+        options: [{ label: '选项甲', votes: 3 }],
+      },
+      {
+        type: 'archive',
+        title: '清单',
+        entries: [{ label: '项一', content: '内容' }],
+      },
+    ],
+  });
+  // 猫猫(2)+啦啦啦。(4) + 旧句子(3)+删掉(2) + 投票(2)+选项甲(3) + 清单(2)+项一(2)+内容(2) = 22
+  assert.equal(count, 22);
+});
+
 test('countStoryCharacters sums across all chapters', () => {
   const count = countStoryCharacters(sampleStories[0]);
   // 13 + "晚上开始下雨。" (7) = 20

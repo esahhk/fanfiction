@@ -7,11 +7,54 @@ export interface ChatLine {
   action?: string;
 }
 
+export interface DraftLine {
+  text: string;
+  deleted?: boolean;
+  comment?: string;
+}
+
+export interface PollOption {
+  label: string;
+  votes: number;
+  votersNote?: string;
+}
+
+export interface ArchiveEntry {
+  label: string;
+  content: string;
+}
+
 export type StoryBlock =
   | { type: 'prose'; text: string }
   | { type: 'break' }
   | { type: 'note'; label: string; text: string }
-  | { type: 'chatlog'; header: string; lines: ChatLine[] };
+  | { type: 'chatlog'; header: string; lines: ChatLine[] }
+  | {
+      type: 'voice';
+      sender: string;
+      duration: string;
+      transcript: string;
+      ambience?: string;
+      isSinging?: boolean;
+    }
+  | {
+      type: 'draft';
+      header: string;
+      author: string;
+      lines: DraftLine[];
+    }
+  | {
+      type: 'poll';
+      title: string;
+      subtitle?: string;
+      options: PollOption[];
+    }
+  | {
+      type: 'archive';
+      title: string;
+      subtitle?: string;
+      entries: ArchiveEntry[];
+    };
 
 export interface Chapter {
   id: string;

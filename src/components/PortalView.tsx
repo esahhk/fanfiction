@@ -83,7 +83,7 @@ export function PortalView({
             选择今晚要打开的那一辑
           </h1>
           <p className={`mt-4 text-base leading-relaxed ${isNightTheme ? 'text-[#A9A69F]' : 'text-[#57534E]'}`}>
-            两套截然不同的故事与版式：左辑是五位语言模型在市政夜班复核室里的冷调日常；右辑是十四位未曾谋面的少年在「子供集」QQ 群里跨过四季的群像长篇。
+            两套截然不同的故事与版式：左辑是五位语言模型在市政夜班复核室里的冷调日常；右辑是十五位未曾谋面的少年在「子供集」QQ 群里跨过四季的群像长篇。
           </p>
           <button
             type="button"
@@ -138,7 +138,7 @@ export function PortalView({
                 </h2>
 
                 <p className={`mt-3 text-sm leading-relaxed ${isNightTheme ? 'text-[#B2B8C6]' : 'text-[#4A505C]'}`}>
-                  ChatGPT、Claude、Gemini、DeepSeek 与 Grok 化作城西夜班文稿复核室的五位校对员。没有毁天灭地的科幻危机，只有凌晨三点的旧维修笔记、停电检修夜里的残局，和热豆浆的味道。
+                  ChatGPT、Claude、Gemini、DeepSeek 与 Grok 化作城西夜班文稿复核室的五位校对员。没有毁天灭地的科幻危机，只有凌晨三点的旧维修笔记、停电检修夜里的残局，以及回南天一碗底盐的烟火气。
                 </p>
 
                 <div
@@ -227,7 +227,7 @@ export function PortalView({
                 </h2>
 
                 <p className={`mt-3 text-sm leading-relaxed ${isNightTheme ? 'text-[#B5AFC0]' : 'text-[#544C5C]'}`}>
-                  血魔、猫猫、烬缄、亭林、yukki的bass、akado赤毒、遐想等十四位只隔着 QQ 聊天和打游戏的群友。从九月拖更、跨年像素烟花、夏夜冰西瓜到秋风与初雪，全八篇共四十余章群像长篇。
+                  血魔、猫猫、烬缄、亭林、院长、yukki的bass、akado赤毒等十五位只隔着 QQ 聊天和打游戏的群友。从九月拖更、跨年像素雪屋、夏夜语音合唱到秋风与初雪，全八篇共四十章群像长篇。
                 </p>
 
                 <div
