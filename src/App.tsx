@@ -6,6 +6,7 @@ import { CharacterRosterView } from './components/CharacterRosterView';
 import { CollectionReader } from './components/CollectionReader';
 import { PortalView } from './components/PortalView';
 import { TopBar, type ActivePage } from './components/TopBar';
+import { V8EnginePage } from './components/V8EnginePage';
 import { AI_STORIES } from './data/aiStories';
 import { KODOMOSHU_STORIES } from './data/kodomoshuStories';
 import type { CollectionId } from './types/story';
@@ -16,6 +17,7 @@ import {
 } from './utils/readerUtils';
 
 const STORAGE_KEY = 'yehang_reading_position_v1';
+const NIGHT_MODE_KEY = 'yehang_night_mode_v1';
 
 export default function App() {
   const initialRoute = parseInitialRoute(
@@ -24,9 +26,14 @@ export default function App() {
     KODOMOSHU_STORIES[0]
   );
 
-  const [activePage, setActivePage] = useState<ActivePage>(() =>
-    initialRoute.view === 'reader' ? initialRoute.collection : 'portal'
-  );
+  const [activePage, setActivePage] = useState<ActivePage>(() => {
+    if (typeof window !== 'undefined') {
+      const pageParam = new URLSearchParams(window.location.search).get('page');
+      if (pageParam === 'v8') return 'v8';
+    }
+    return initialRoute.view === 'reader' ? initialRoute.collection : 'portal';
+  });
+
   const [activeCollection, setActiveCollection] = useState<CollectionId>(initialRoute.collection);
 
   const [aiPosition, setAiPosition] = useState<{ storyId: string; chapterId: string }>({
@@ -39,7 +46,11 @@ export default function App() {
     chapterId: KODOMOSHU_STORIES[0].chapters[0].id,
   });
 
-  const [isNightTheme, setIsNightTheme] = useState(false);
+  const [isNightTheme, setIsNightTheme] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.localStorage.getItem(NIGHT_MODE_KEY) === '1';
+  });
+
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [trackId, setTrackId] = useState<LofiTrackId>(
     initialRoute.collection === 'kodomoshu' ? 'midnight_room' : 'rainy_desk'
@@ -47,10 +58,20 @@ export default function App() {
   const [volume, setVolume] = useState(0.45);
   const [hasUserPausedMusic, setHasUserPausedMusic] = useState(false);
 
+  // Sync global Tailwind `.dark` class on <html>
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isNightTheme);
+    try {
+      window.localStorage.setItem(NIGHT_MODE_KEY, isNightTheme ? '1' : '0');
+    } catch {
+      // ignore storage errors
+    }
+  }, [isNightTheme]);
+
   // Restore saved reading position on first mount if no query parameter overrode it
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.has('collection') || params.has('autostart')) return;
+    if (params.has('collection') || params.has('autostart') || params.has('page')) return;
 
     const saved = deserializeReadingPosition(window.localStorage.getItem(STORAGE_KEY));
     if (!saved) return;
@@ -96,7 +117,7 @@ export default function App() {
           await lofiEngine.play(recommendedTrack);
           setIsMusicPlaying(true);
         } catch {
-          // autoplay might be blocked without gesture in rare cases
+          // autoplay might be blocked without gesture
         }
       }
     },
@@ -165,8 +186,8 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (page: ActivePage) => {
-      if (page === 'portal') {
-        setActivePage('portal');
+      if (page === 'portal' || page === 'v8') {
+        setActivePage(page);
         return;
       }
       if (page === 'characters') {
@@ -192,8 +213,9 @@ export default function App() {
     [activeCollection, persistPosition]
   );
 
-  const isDarkUi =
-    (activePage === 'kodomoshu' || activePage === 'characters') && isNightTheme;
+  const handleToggleNightTheme = useCallback(() => {
+    setIsNightTheme((prev) => !prev);
+  }, []);
 
   return (
     <div className="min-h-screen">
@@ -203,13 +225,16 @@ export default function App() {
         isNightTheme={isNightTheme}
         isMusicPlaying={isMusicPlaying}
         onNavigate={handleNavigate}
+        onToggleNightTheme={handleToggleNightTheme}
         onToggleMusic={() => void handleToggleMusic()}
       />
 
       {activePage === 'portal' && (
         <PortalView
+          isNightTheme={isNightTheme}
           onSelectCollection={handleEnterCollection}
           onOpenCharacters={() => handleNavigate('characters')}
+          onOpenV8={() => handleNavigate('v8')}
         />
       )}
 
@@ -219,8 +244,8 @@ export default function App() {
           stories={AI_STORIES}
           activeStoryId={aiPosition.storyId}
           activeChapterId={aiPosition.chapterId}
-          isNightTheme={false}
-          onToggleNightTheme={() => {}}
+          isNightTheme={isNightTheme}
+          onToggleNightTheme={handleToggleNightTheme}
           onSelectStoryChapter={handleSelectStoryChapter}
           onSwitchCollection={(col) => handleEnterCollection(col)}
           onBackToPortal={() => setActivePage('portal')}
@@ -235,7 +260,7 @@ export default function App() {
           activeStoryId={kodoPosition.storyId}
           activeChapterId={kodoPosition.chapterId}
           isNightTheme={isNightTheme}
-          onToggleNightTheme={() => setIsNightTheme((prev) => !prev)}
+          onToggleNightTheme={handleToggleNightTheme}
           onSelectStoryChapter={handleSelectStoryChapter}
           onSwitchCollection={(col) => handleEnterCollection(col)}
           onBackToPortal={() => setActivePage('portal')}
@@ -251,15 +276,19 @@ export default function App() {
         />
       )}
 
-      <AudioPanel
-        isPlaying={isMusicPlaying}
-        trackId={trackId}
-        volume={volume}
-        isDarkTheme={isDarkUi}
-        onTogglePlay={() => void handleToggleMusic()}
-        onSelectTrack={(id) => void handleSelectTrack(id)}
-        onChangeVolume={handleChangeVolume}
-      />
+      {activePage === 'v8' && <V8EnginePage isNightTheme={isNightTheme} />}
+
+      {activePage !== 'v8' && (
+        <AudioPanel
+          isPlaying={isMusicPlaying}
+          trackId={trackId}
+          volume={volume}
+          isDarkTheme={isNightTheme}
+          onTogglePlay={() => void handleToggleMusic()}
+          onSelectTrack={(id) => void handleSelectTrack(id)}
+          onChangeVolume={handleChangeVolume}
+        />
+      )}
     </div>
   );
 }

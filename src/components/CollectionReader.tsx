@@ -54,25 +54,56 @@ export function CollectionReader({
   }, [story.id, chapter.id]);
 
   const isAi = collection === 'ai';
-  const dark = !isAi && isNightTheme;
+  const dark = isNightTheme;
 
-  // Distinct thematic styles per collection
+  // Distinct thematic styles per collection (both light and night modes)
   const rootTheme = isAi
-    ? 'bg-[#F8F9FA] text-[#181A1F]'
+    ? dark
+      ? 'bg-[#14161B] text-[#E4E7EE]'
+      : 'bg-[#F8F9FA] text-[#181A1F]'
     : dark
       ? 'bg-[#16151B] text-[#E3DFD6]'
       : 'bg-[#F6F2EA] text-[#231F26]';
 
   const subBarTheme = isAi
-    ? 'bg-[#F1F3F6] border-[#E1E5EC]'
+    ? dark
+      ? 'bg-[#191C24] border-[#272B36]'
+      : 'bg-[#F1F3F6] border-[#E1E5EC]'
     : dark
       ? 'bg-[#1C1A23] border-[#2C2838]'
       : 'bg-[#EFE9DD] border-[#E2DACB]';
 
-  const mutedText = isAi ? 'text-[#5A6270]' : dark ? 'text-[#9B94A8]' : 'text-[#6A6170]';
-  const accentText = isAi ? 'text-[#2B4C7E]' : dark ? 'text-[#B8A9CE]' : 'text-[#5C496E]';
-  const borderColor = isAi ? 'border-[#E2E5EA]' : dark ? 'border-[#2C2838]' : 'border-[#E2DACB]';
-  const progressFill = isAi ? 'bg-[#2B4C7E]' : dark ? 'bg-[#9B8BB4]' : 'bg-[#5C496E]';
+  const mutedText = isAi
+    ? dark
+      ? 'text-[#929AB0]'
+      : 'text-[#5A6270]'
+    : dark
+      ? 'text-[#9B94A8]'
+      : 'text-[#6A6170]';
+
+  const accentText = isAi
+    ? dark
+      ? 'text-[#8FB0E0]'
+      : 'text-[#2B4C7E]'
+    : dark
+      ? 'text-[#B8A9CE]'
+      : 'text-[#5C496E]';
+
+  const borderColor = isAi
+    ? dark
+      ? 'border-[#272B36]'
+      : 'border-[#E2E5EA]'
+    : dark
+      ? 'border-[#2C2838]'
+      : 'border-[#E2DACB]';
+
+  const progressFill = isAi
+    ? dark
+      ? 'bg-[#7EA2D6]'
+      : 'bg-[#2B4C7E]'
+    : dark
+      ? 'bg-[#9B8BB4]'
+      : 'bg-[#5C496E]';
 
   const proseSizeClass =
     fontScale === 'sm'
@@ -82,7 +113,9 @@ export function CollectionReader({
         : 'text-[17px] leading-[1.9]';
 
   const noteBoxTheme = isAi
-    ? 'bg-[#F1F4F8] border-[#D6DCE6] text-[#2C3340]'
+    ? dark
+      ? 'bg-[#1A1D26] border-[#2B3140] text-[#CFD5E2]'
+      : 'bg-[#F1F4F8] border-[#D6DCE6] text-[#2C3340]'
     : dark
       ? 'bg-[#1E1C26] border-[#312C3F] text-[#CFC9D8]'
       : 'bg-[#FBF9F4] border-[#DFD7C6] text-[#3B3442]';
@@ -94,7 +127,11 @@ export function CollectionReader({
   return (
     <div className={`min-h-[calc(100vh-4rem)] transition-colors duration-200 ${rootTheme}`}>
       {/* Thin hairline reading progress */}
-      <div className={`h-[2px] w-full ${isAi ? 'bg-[#E5E8EE]' : dark ? 'bg-[#24212E]' : 'bg-[#E6DFD2]'}`}>
+      <div
+        className={`h-[2px] w-full ${
+          isAi ? (dark ? 'bg-[#222630]' : 'bg-[#E5E8EE]') : dark ? 'bg-[#24212E]' : 'bg-[#E6DFD2]'
+        }`}
+      >
         <div
           className={`h-full transition-all duration-300 ${progressFill}`}
           style={{ width: `${progressPercent}%` }}
@@ -122,8 +159,14 @@ export function CollectionReader({
             <div
               role="tablist"
               aria-label="切换篇目"
-              className={`inline-flex items-center gap-1 rounded-md p-0.5 ${
-                isAi ? 'bg-[#E4E8EF]' : dark ? 'bg-[#252230]' : 'bg-[#E5DEC9]'
+              className={`inline-flex flex-wrap items-center gap-1 rounded-md p-0.5 ${
+                isAi
+                  ? dark
+                    ? 'bg-[#232733]'
+                    : 'bg-[#E4E8EF]'
+                  : dark
+                    ? 'bg-[#252230]'
+                    : 'bg-[#E5DEC9]'
               }`}
             >
               {stories.map((item) => {
@@ -138,7 +181,9 @@ export function CollectionReader({
                     className={`rounded px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                       isActive
                         ? isAi
-                          ? 'bg-white text-[#181A1F] shadow-xs'
+                          ? dark
+                            ? 'bg-[#2B4C7E] text-white'
+                            : 'bg-white text-[#181A1F] shadow-xs'
                           : dark
                             ? 'bg-[#383349] text-[#E3DFD6]'
                             : 'bg-[#FCFBF8] text-[#231F26] shadow-xs'
@@ -155,31 +200,29 @@ export function CollectionReader({
           {/* Reading controls */}
           <div className="flex items-center gap-2.5">
             {!isAi && (
-              <>
-                <button
-                  type="button"
-                  onClick={onOpenCharacters}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
-                >
-                  <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>成员录</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onToggleNightTheme}
-                  aria-label={dark ? '切换至日间纸面模式' : '切换至深夜阅读模式'}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
-                >
-                  {dark ? (
-                    <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                  <span>{dark ? '纸面' : '深夜'}</span>
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={onOpenCharacters}
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
+              >
+                <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>成员录</span>
+              </button>
             )}
+
+            <button
+              type="button"
+              onClick={onToggleNightTheme}
+              aria-label={dark ? '切换至日间模式' : '切换至夜间模式'}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
+            >
+              {dark ? (
+                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>{dark ? '日间' : '夜间'}</span>
+            </button>
 
             <div
               aria-label="字号调节"
@@ -199,7 +242,9 @@ export function CollectionReader({
                   className={`rounded px-2 py-1 cursor-pointer transition-colors ${
                     fontScale === opt.id
                       ? isAi
-                        ? 'bg-[#181A1F] text-white'
+                        ? dark
+                          ? 'bg-[#7EA2D6] text-[#14161B] font-medium'
+                          : 'bg-[#181A1F] text-white'
                         : dark
                           ? 'bg-[#9B8BB4] text-[#16151B] font-medium'
                           : 'bg-[#5C496E] text-white'

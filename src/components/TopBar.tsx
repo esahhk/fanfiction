@@ -1,8 +1,8 @@
-import { Menu, Pause, Play, X } from 'lucide-react';
+import { Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import type { CollectionId } from '../types/story';
 
-export type ActivePage = 'portal' | 'ai' | 'kodomoshu' | 'characters';
+export type ActivePage = 'portal' | 'ai' | 'kodomoshu' | 'characters' | 'v8';
 
 interface TopBarProps {
   activePage: ActivePage;
@@ -10,6 +10,7 @@ interface TopBarProps {
   isNightTheme: boolean;
   isMusicPlaying: boolean;
   onNavigate: (page: ActivePage) => void;
+  onToggleNightTheme: () => void;
   onToggleMusic: () => void;
 }
 
@@ -19,27 +20,32 @@ export function TopBar({
   isNightTheme,
   isMusicPlaying,
   onNavigate,
+  onToggleNightTheme,
   onToggleMusic,
 }: TopBarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isDarkReader = (activePage === 'kodomoshu' || activePage === 'characters') && isNightTheme;
 
-  const barBg = isDarkReader
-    ? 'bg-[#16151B]/95 border-[#2A2734] text-[#E3DFD6]'
-    : activePage === 'ai'
-      ? 'bg-[#F8F9FA]/95 border-[#E2E5EA] text-[#181A1F]'
-      : 'bg-[#F8F7F4]/95 border-[#E5E0D5] text-[#1C1B18]';
+  const barBg = isNightTheme
+    ? activePage === 'ai' || activePage === 'v8'
+      ? 'bg-[#14161B] border-[#272B36] text-[#E4E7EE]'
+      : 'bg-[#16151B] border-[#2A2734] text-[#E3DFD6]'
+    : activePage === 'ai' || activePage === 'v8'
+      ? 'bg-[#F8F9FA] border-[#E2E5EA] text-[#181A1F]'
+      : 'bg-[#F8F7F4] border-[#E5E0D5] text-[#1C1B18]';
 
-  const mutedText = isDarkReader ? 'text-[#9B94A8]' : 'text-[#66635B]';
-  const activeLinkClass = isDarkReader
-    ? 'text-[#E3DFD6] underline underline-offset-8 decoration-[#9B8BB4]'
-    : activeCollection === 'ai' && activePage === 'ai'
+  const mutedText = isNightTheme ? 'text-[#9BA2B4]' : 'text-[#66635B]';
+
+  const activeLinkClass = isNightTheme
+    ? activePage === 'ai' || activePage === 'v8'
+      ? 'text-[#E4E7EE] underline underline-offset-8 decoration-[#7EA2D6]'
+      : 'text-[#E3DFD6] underline underline-offset-8 decoration-[#9B8BB4]'
+    : activeCollection === 'ai' && (activePage === 'ai' || activePage === 'v8')
       ? 'text-[#181A1F] underline underline-offset-8 decoration-[#2B4C7E]'
       : 'text-[#1C1B18] underline underline-offset-8 decoration-[#5C496E]';
 
-  const buttonClass = isDarkReader
-    ? 'bg-[#252230] hover:bg-[#2F2B3D] text-[#E3DFD6] border border-[#383347]'
-    : activePage === 'ai'
+  const buttonClass = isNightTheme
+    ? 'bg-[#262834] hover:bg-[#323545] text-[#E6E8EE] border border-[#383C4D]'
+    : activePage === 'ai' || activePage === 'v8'
       ? 'bg-[#181A1F] hover:bg-[#2B4C7E] text-white'
       : 'bg-[#231F26] hover:bg-[#42354E] text-[#F8F7F4]';
 
@@ -48,8 +54,16 @@ export function TopBar({
     onNavigate(page);
   };
 
+  const navItems: { id: ActivePage; label: string }[] = [
+    { id: 'portal', label: '选集入口' },
+    { id: 'ai', label: '五个AI辑' },
+    { id: 'kodomoshu', label: '子供集辑' },
+    { id: 'characters', label: '成员录' },
+    { id: 'v8', label: 'V8发动机' },
+  ];
+
   return (
-    <header className={`sticky top-0 z-30 border-b backdrop-blur-sm transition-colors duration-200 ${barBg}`}>
+    <header className={`sticky top-0 z-30 border-b transition-colors duration-200 ${barBg}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
@@ -61,52 +75,43 @@ export function TopBar({
         </button>
 
         {/* Zone 2: Concise single-line navigation links */}
-        <nav aria-label="主导航" className="hidden md:flex items-center gap-7 text-sm">
-          <button
-            type="button"
-            onClick={() => onNavigate('portal')}
-            className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-              activePage === 'portal' ? activeLinkClass : `${mutedText} hover:text-current`
-            }`}
-          >
-            选集入口
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('ai')}
-            className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-              activePage === 'ai' ? activeLinkClass : `${mutedText} hover:text-current`
-            }`}
-          >
-            五个AI辑
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('kodomoshu')}
-            className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-              activePage === 'kodomoshu' ? activeLinkClass : `${mutedText} hover:text-current`
-            }`}
-          >
-            子供集辑
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('characters')}
-            className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-              activePage === 'characters' ? activeLinkClass : `${mutedText} hover:text-current`
-            }`}
-          >
-            子供集人物录
-          </button>
+        <nav aria-label="主导航" className="hidden md:flex items-center gap-6 text-sm">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onNavigate(item.id)}
+              className={`cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                activePage === item.id ? activeLinkClass : `${mutedText} hover:text-current`
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
-        {/* Zone 3: Single primary action (Lo-fi music toggle) + mobile menu icon */}
+        {/* Zone 3: Theme switcher + primary Lo-fi audio button */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleNightTheme}
+            aria-label={isNightTheme ? '切换至日间模式' : '切换至夜间模式'}
+            title={isNightTheme ? '切换至日间模式' : '切换至夜间模式'}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-current/15 px-2.5 text-xs font-medium cursor-pointer hover:bg-current/5 transition-colors whitespace-nowrap shrink-0"
+          >
+            {isNightTheme ? (
+              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">{isNightTheme ? '日间' : '夜间'}</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleMusic}
             aria-label={isMusicPlaying ? '暂停 Lo-fi 轻音乐' : '播放 Lo-fi 轻音乐'}
-            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${buttonClass}`}
+            className={`inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${buttonClass}`}
           >
             {isMusicPlaying ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -137,14 +142,7 @@ export function TopBar({
           aria-label="移动端导航"
           className="md:hidden border-t border-current/10 px-4 py-3 flex flex-col gap-1 text-sm"
         >
-          {(
-            [
-              { id: 'portal', label: '选集入口' },
-              { id: 'ai', label: '五个AI辑' },
-              { id: 'kodomoshu', label: '子供集辑' },
-              { id: 'characters', label: '子供集人物录' },
-            ] as const
-          ).map((item) => (
+          {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
