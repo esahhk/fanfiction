@@ -20,6 +20,8 @@ const sampleStories: Story[] = [
     title: '样本一',
     subtitle: '副标题一',
     lengthLabel: '中篇',
+    updatedAt: '2026-11-28 20:00',
+    authorThought: '测试构思一',
     summary: '摘要一',
     chapters: [
       {
@@ -51,6 +53,8 @@ const sampleStories: Story[] = [
     title: '样本二',
     subtitle: '副标题二',
     lengthLabel: '中篇',
+    updatedAt: '2026-11-28 21:00',
+    authorThought: '测试构思二',
     summary: '摘要二',
     chapters: [
       {

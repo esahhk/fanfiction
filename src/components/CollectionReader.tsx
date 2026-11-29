@@ -159,7 +159,7 @@ export function CollectionReader({
             <div
               role="tablist"
               aria-label="切换篇目"
-              className={`inline-flex flex-wrap items-center gap-1 rounded-md p-0.5 ${
+              className={`inline-flex flex-wrap items-center gap-1 rounded-md p-1 ${
                 isAi
                   ? dark
                     ? 'bg-[#232733]'
@@ -178,7 +178,7 @@ export function CollectionReader({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onSelectStoryChapter(item.id, item.chapters[0].id)}
-                    className={`rounded px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
+                    className={`rounded px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                       isActive
                         ? isAi
                           ? dark
@@ -282,6 +282,9 @@ export function CollectionReader({
               <p className={`mt-1 text-xs leading-relaxed ${mutedText}`}>{story.subtitle}</p>
               <p className={`mt-2 text-xs tabular-nums ${mutedText}`}>
                 全篇约 {(storyCharCount / 1000).toFixed(1)} 千字 · {estimateReadingMinutes(storyCharCount)} 分钟
+              </p>
+              <p className={`mt-1 font-code text-[11px] tabular-nums ${mutedText}`}>
+                更新于 {story.updatedAt}
               </p>
             </div>
 

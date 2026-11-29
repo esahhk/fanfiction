@@ -9,6 +9,7 @@ interface PortalViewProps {
   isNightTheme: boolean;
   onSelectCollection: (collection: CollectionId, storyId?: string) => void;
   onOpenCharacters: () => void;
+  onOpenUpdates: () => void;
   onOpenV8: () => void;
 }
 
@@ -57,6 +58,7 @@ export function PortalView({
   isNightTheme,
   onSelectCollection,
   onOpenCharacters,
+  onOpenUpdates,
   onOpenV8,
 }: PortalViewProps) {
   const aiTotalChars = AI_STORIES.reduce((sum, s) => sum + countStoryCharacters(s), 0);
@@ -83,6 +85,16 @@ export function PortalView({
           <p className={`mt-4 text-base leading-relaxed ${isNightTheme ? 'text-[#A9A69F]' : 'text-[#57534E]'}`}>
             两套截然不同的故事与版式：左辑是五位语言模型在市政夜班复核室里的冷调日常；右辑是十四位未曾谋面的少年在「子供集」QQ 群里跨过四季的群像长篇。
           </p>
+          <button
+            type="button"
+            onClick={onOpenUpdates}
+            className={`mt-4 inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer underline underline-offset-4 transition-colors ${
+              isNightTheme ? 'text-[#B8A9CE] hover:text-white' : 'text-[#5C496E] hover:text-[#1C1B18]'
+            }`}
+          >
+            <span>查看每篇更新时间与 AI 创作思考手记</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         </section>
 
         {/* Two Distinct Folio Cards */}
@@ -215,11 +227,11 @@ export function PortalView({
                 </h2>
 
                 <p className={`mt-3 text-sm leading-relaxed ${isNightTheme ? 'text-[#B5AFC0]' : 'text-[#544C5C]'}`}>
-                  血魔、猫猫、烬缄、亭林、yukki的bass、akado赤毒、遐想等十四位只隔着 QQ 聊天和打游戏的群友。从九月拖更、共享文档接龙到跨年夜像素烟花与四月停电夜。
+                  血魔、猫猫、烬缄、亭林、yukki的bass、akado赤毒、遐想等十四位只隔着 QQ 聊天和打游戏的群友。从九月拖更、跨年像素烟花、夏夜冰西瓜到秋风与初雪，全八篇共四十余章群像长篇。
                 </p>
 
                 <div
-                  className={`mt-6 space-y-2 border-t pt-5 ${
+                  className={`mt-6 grid grid-cols-1 gap-x-5 gap-y-2 border-t pt-5 sm:grid-cols-2 ${
                     isNightTheme ? 'border-[#2E293A]' : 'border-[#E2DACB]'
                   }`}
                 >
@@ -228,7 +240,7 @@ export function PortalView({
                       key={story.id}
                       type="button"
                       onClick={() => onSelectCollection('kodomoshu', story.id)}
-                      className={`flex w-full items-baseline justify-between gap-4 text-left text-sm cursor-pointer transition-colors ${
+                      className={`flex w-full items-baseline justify-between gap-2 text-left text-[13px] cursor-pointer transition-colors ${
                         isNightTheme ? 'hover:text-[#B8A9CE]' : 'hover:text-[#5C496E]'
                       }`}
                     >
@@ -236,11 +248,11 @@ export function PortalView({
                         {story.orderLabel} · {story.title}
                       </span>
                       <span
-                        className={`text-xs shrink-0 tabular-nums ${
+                        className={`text-[11px] shrink-0 tabular-nums ${
                           isNightTheme ? 'text-[#8F879D]' : 'text-[#73697A]'
                         }`}
                       >
-                        {story.chapters.length} 章
+                        {story.chapters.length}章
                       </span>
                     </button>
                   ))}

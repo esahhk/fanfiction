@@ -2,7 +2,7 @@ import { Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import type { CollectionId } from '../types/story';
 
-export type ActivePage = 'portal' | 'ai' | 'kodomoshu' | 'characters' | 'v8';
+export type ActivePage = 'portal' | 'ai' | 'kodomoshu' | 'characters' | 'updates' | 'v8';
 
 interface TopBarProps {
   activePage: ActivePage;
@@ -59,12 +59,13 @@ export function TopBar({
     { id: 'ai', label: '五个AI辑' },
     { id: 'kodomoshu', label: '子供集辑' },
     { id: 'characters', label: '成员录' },
+    { id: 'updates', label: '更新日志' },
     { id: 'v8', label: 'V8发动机' },
   ];
 
   return (
     <header className={`sticky top-0 z-30 border-b transition-colors duration-200 ${barBg}`}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
@@ -75,7 +76,7 @@ export function TopBar({
         </button>
 
         {/* Zone 2: Concise single-line navigation links */}
-        <nav aria-label="主导航" className="hidden md:flex items-center gap-6 text-sm">
+        <nav aria-label="主导航" className="hidden md:flex items-center gap-5 text-sm">
           {navItems.map((item) => (
             <button
               key={item.id}

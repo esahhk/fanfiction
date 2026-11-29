@@ -6,6 +6,7 @@ import { CharacterRosterView } from './components/CharacterRosterView';
 import { CollectionReader } from './components/CollectionReader';
 import { PortalView } from './components/PortalView';
 import { TopBar, type ActivePage } from './components/TopBar';
+import { UpdatesPage } from './components/UpdatesPage';
 import { V8EnginePage } from './components/V8EnginePage';
 import { AI_STORIES } from './data/aiStories';
 import { KODOMOSHU_STORIES } from './data/kodomoshuStories';
@@ -30,6 +31,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const pageParam = new URLSearchParams(window.location.search).get('page');
       if (pageParam === 'v8') return 'v8';
+      if (pageParam === 'updates') return 'updates';
     }
     return initialRoute.view === 'reader' ? initialRoute.collection : 'portal';
   });
@@ -55,7 +57,7 @@ export default function App() {
   const [trackId, setTrackId] = useState<LofiTrackId>(
     initialRoute.collection === 'kodomoshu' ? 'midnight_room' : 'rainy_desk'
   );
-  const [volume, setVolume] = useState(0.45);
+  const [volume, setVolume] = useState(0.68);
   const [hasUserPausedMusic, setHasUserPausedMusic] = useState(false);
 
   // Sync global Tailwind `.dark` class on <html>
@@ -186,7 +188,7 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (page: ActivePage) => {
-      if (page === 'portal' || page === 'v8') {
+      if (page === 'portal' || page === 'v8' || page === 'updates') {
         setActivePage(page);
         return;
       }
@@ -234,6 +236,7 @@ export default function App() {
           isNightTheme={isNightTheme}
           onSelectCollection={handleEnterCollection}
           onOpenCharacters={() => handleNavigate('characters')}
+          onOpenUpdates={() => handleNavigate('updates')}
           onOpenV8={() => handleNavigate('v8')}
         />
       )}
@@ -272,6 +275,15 @@ export default function App() {
         <CharacterRosterView
           isDarkTheme={isNightTheme}
           onBackToStories={() => handleEnterCollection('kodomoshu')}
+          onBackToPortal={() => setActivePage('portal')}
+        />
+      )}
+
+      {activePage === 'updates' && (
+        <UpdatesPage
+          isNightTheme={isNightTheme}
+          onOpenStory={(col, id) => handleEnterCollection(col, id)}
+          onOpenV8={() => handleNavigate('v8')}
           onBackToPortal={() => setActivePage('portal')}
         />
       )}

@@ -28,6 +28,8 @@ export interface Story {
   title: string;
   subtitle: string;
   lengthLabel: '中篇' | '长篇';
+  updatedAt: string;
+  authorThought: string;
   summary: string;
   epigraph?: string;
   chapters: Chapter[];
