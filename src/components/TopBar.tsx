@@ -2,7 +2,16 @@ import { Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import type { CollectionId } from '../types/story';
 
-export type ActivePage = 'portal' | 'ai' | 'kodomoshu' | 'characters' | 'updates' | 'v8';
+export type ActivePage =
+  | 'portal'
+  | 'ai'
+  | 'kodomoshu'
+  | 'characters'
+  | 'maomao-singing'
+  | 'akado-mc'
+  | 'memos'
+  | 'updates'
+  | 'v8';
 
 interface TopBarProps {
   activePage: ActivePage;
@@ -61,8 +70,11 @@ export function TopBar({
     { id: 'ai', label: '五个AI' },
     { id: 'kodomoshu', label: '子供集' },
     { id: 'characters', label: '成员录' },
-    { id: 'updates', label: '编后与更新' },
-    { id: 'v8', label: 'V8 展室' },
+    { id: 'maomao-singing', label: '猫猫歌房' },
+    { id: 'akado-mc', label: 'MC修仙' },
+    { id: 'memos', label: '备忘录' },
+    { id: 'updates', label: '更新录' },
+    { id: 'v8', label: 'V8展室' },
   ];
 
   return (
@@ -75,13 +87,13 @@ export function TopBar({
           className="flex items-baseline gap-2.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <span className="font-editorial text-lg font-semibold tracking-tight">夜航文库</span>
-          <span className={`hidden sm:inline font-code text-[11px] tracking-wider ${mutedText}`}>
+          <span className={`hidden xl:inline font-code text-[11px] tracking-wider ${mutedText}`}>
             VOL.02
           </span>
         </button>
 
         {/* Quiet text navigation */}
-        <nav aria-label="主导航" className="hidden md:flex items-center gap-6 text-[13px]">
+        <nav aria-label="主导航" className="hidden lg:flex items-center gap-4 xl:gap-5 text-[12.5px] xl:text-[13px]">
           {navItems.map((item) => {
             const active = activePage === item.id;
             return (
@@ -135,7 +147,7 @@ export function TopBar({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? '关闭导航菜单' : '打开导航菜单'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-[2px] border border-current/20 cursor-pointer"
+            className="inline-flex lg:hidden h-8 w-8 items-center justify-center rounded-[2px] border border-current/20 cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -149,7 +161,7 @@ export function TopBar({
       {mobileMenuOpen && (
         <nav
           aria-label="移动端导航"
-          className="md:hidden border-t border-current/15 px-4 py-2.5 flex flex-col gap-0.5 text-sm"
+          className="lg:hidden border-t border-current/15 px-4 py-2.5 flex flex-col gap-0.5 text-sm"
         >
           {navItems.map((item) => (
             <button

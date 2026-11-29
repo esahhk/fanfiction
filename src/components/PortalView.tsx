@@ -9,6 +9,9 @@ interface PortalViewProps {
   isNightTheme: boolean;
   onSelectCollection: (collection: CollectionId, storyId?: string) => void;
   onOpenCharacters: () => void;
+  onOpenMaomaoSinging: () => void;
+  onOpenAkadoMc: () => void;
+  onOpenMemos: () => void;
   onOpenUpdates: () => void;
   onOpenV8: () => void;
 }
@@ -70,6 +73,9 @@ export function PortalView({
   isNightTheme,
   onSelectCollection,
   onOpenCharacters,
+  onOpenMaomaoSinging,
+  onOpenAkadoMc,
+  onOpenMemos,
   onOpenUpdates,
   onOpenV8,
 }: PortalViewProps) {
@@ -207,7 +213,7 @@ export function PortalView({
               </h2>
 
               <p className={`mt-3 text-sm leading-[1.85] ${muted}`}>
-                血魔、猫猫、烬缄、亭林、院长、yukki的bass、akado赤毒等十五位因为 25 时同人聚在 QQ 群「子供集」里的家伙。从今年夏天刚建群时一起熬夜改稿、创造模式搭花房、冰镇气泡水与西瓜合唱，一直走到初冬落霜，共九篇四十五章群像日常。
+                血魔、猫猫、烬缄、亭林、院长、yukki的bass、akado赤毒等十五位因为 25 时同人聚在 QQ 群「子供集」里的家伙。从今年夏天刚建群时一起熬夜改稿、MC 修仙宗门搭花房、冰镇气泡水与西瓜合唱，一直走到初冬落霜与“67”刷屏，共 {KODOMOSHU_STORIES.length} 篇长篇群像日常。
               </p>
 
               {/* 2-Column Editorial Table of Contents */}
@@ -285,10 +291,82 @@ export function PortalView({
           </article>
         </section>
 
+        {/* Three Special Exhibits Strip */}
+        <section
+          aria-label="子供集特别专栏"
+          className={`mt-14 border-t-2 pt-7 grid grid-cols-1 gap-8 md:grid-cols-3 ${ruleColor}`}
+        >
+          <article className={`md:border-r md:pr-6 flex flex-col justify-between ${ruleColor}`}>
+            <div>
+              <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
+                SPECIAL 01 · VOICE LOG
+              </p>
+              <h2 className="mt-1.5 font-editorial text-lg font-semibold">
+                猫猫歌房与 6:00 语音条
+              </h2>
+              <p className={`mt-2 text-xs leading-[1.8] ${muted}`}>
+                附 LV35 头号猫猫在清晨六点整发进群的 7″ 与 36″ 原始 QQ 语音条截图，可试听清唱旋律、翻看群友起哄与“67”洗脑小调。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenMaomaoSinging}
+              className={`mt-4 inline-flex items-center gap-1.5 self-start border-b border-current/40 pb-0.5 text-xs font-medium cursor-pointer hover:border-current ${warmAccent}`}
+            >
+              <span>去听猫猫唱歌</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </article>
+
+          <article className={`md:border-r md:pr-6 flex flex-col justify-between ${ruleColor}`}>
+            <div>
+              <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
+                SPECIAL 02 · XIUXIAN MOD
+              </p>
+              <h2 className="mt-1.5 font-editorial text-lg font-semibold">
+                akado赤毒 的 MC 修仙宗门
+              </h2>
+              <p className={`mt-2 text-xs leading-[1.8] ${muted}`}>
+                当和平建筑党把修仙模组玩成宗门度假村：交互式《子供宗》山门建筑施工图、67 级剑坪台阶与每日宗门趣事抽签机。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenAkadoMc}
+              className={`mt-4 inline-flex items-center gap-1.5 self-start border-b border-current/40 pb-0.5 text-xs font-medium cursor-pointer hover:border-current ${warmAccent}`}
+            >
+              <span>进山逛逛建筑</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </article>
+
+          <article className="flex flex-col justify-between">
+            <div>
+              <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
+                SPECIAL 03 · MEMO ARCHIVE
+              </p>
+              <h2 className="mt-1.5 font-editorial text-lg font-semibold">
+                血魔 / 亭林 / 遐想 备忘录原稿
+              </h2>
+              <p className={`mt-2 text-xs leading-[1.8] ${muted}`}>
+                原图对照：二十八行连环“砰” vivo 便签、十点二十《小孩瓢虫雷迪pa》情绪怪兽刀、以及骗哭全群的《温馨小剧情 🫰》。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenMemos}
+              className={`mt-4 inline-flex items-center gap-1.5 self-start border-b border-current/40 pb-0.5 text-xs font-medium cursor-pointer hover:border-current ${warmAccent}`}
+            >
+              <span>翻看三人备忘录</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </article>
+        </section>
+
         {/* Quiet Colophon Annex Strip (Hairline Divided, Zero Card Chrome) */}
         <footer
           aria-label="机械附录展室"
-          className={`mt-14 border-t-2 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${ruleColor}`}
+          className={`mt-12 border-t pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${ruleColor}`}
         >
           <div className="space-y-1">
             <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>

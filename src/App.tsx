@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { lofiEngine } from './audio/lofiEngine';
 import type { LofiTrackId } from './audio/musicTheory';
+import { AkadoMcPage } from './components/AkadoMcPage';
 import { AudioPanel } from './components/AudioPanel';
 import { CharacterRosterView } from './components/CharacterRosterView';
 import { CollectionReader } from './components/CollectionReader';
+import { MaomaoSingingPage } from './components/MaomaoSingingPage';
+import { MemosArchivePage } from './components/MemosArchivePage';
 import { PortalView } from './components/PortalView';
 import { TopBar, type ActivePage } from './components/TopBar';
 import { UpdatesPage } from './components/UpdatesPage';
@@ -32,6 +35,10 @@ export default function App() {
       const pageParam = new URLSearchParams(window.location.search).get('page');
       if (pageParam === 'v8') return 'v8';
       if (pageParam === 'updates') return 'updates';
+      if (pageParam === 'maomao-singing') return 'maomao-singing';
+      if (pageParam === 'akado-mc') return 'akado-mc';
+      if (pageParam === 'memos') return 'memos';
+      if (pageParam === 'characters') return 'characters';
     }
     return initialRoute.view === 'reader' ? initialRoute.collection : 'portal';
   });
@@ -69,6 +76,13 @@ export default function App() {
       // ignore storage errors
     }
   }, [isNightTheme]);
+
+  // Reset scroll offset when navigating between top-level views
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [activePage]);
 
   // Restore saved reading position on first mount if no query parameter overrode it
   useEffect(() => {
@@ -188,7 +202,14 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (page: ActivePage) => {
-      if (page === 'portal' || page === 'v8' || page === 'updates') {
+      if (
+        page === 'portal' ||
+        page === 'v8' ||
+        page === 'updates' ||
+        page === 'maomao-singing' ||
+        page === 'akado-mc' ||
+        page === 'memos'
+      ) {
         setActivePage(page);
         return;
       }
@@ -236,6 +257,9 @@ export default function App() {
           isNightTheme={isNightTheme}
           onSelectCollection={handleEnterCollection}
           onOpenCharacters={() => handleNavigate('characters')}
+          onOpenMaomaoSinging={() => handleNavigate('maomao-singing')}
+          onOpenAkadoMc={() => handleNavigate('akado-mc')}
+          onOpenMemos={() => handleNavigate('memos')}
           onOpenUpdates={() => handleNavigate('updates')}
           onOpenV8={() => handleNavigate('v8')}
         />
@@ -276,6 +300,30 @@ export default function App() {
           isDarkTheme={isNightTheme}
           onBackToStories={() => handleEnterCollection('kodomoshu')}
           onBackToPortal={() => setActivePage('portal')}
+        />
+      )}
+
+      {activePage === 'maomao-singing' && (
+        <MaomaoSingingPage
+          isNightTheme={isNightTheme}
+          onBackToPortal={() => setActivePage('portal')}
+          onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-11')}
+        />
+      )}
+
+      {activePage === 'akado-mc' && (
+        <AkadoMcPage
+          isNightTheme={isNightTheme}
+          onBackToPortal={() => setActivePage('portal')}
+          onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-12')}
+        />
+      )}
+
+      {activePage === 'memos' && (
+        <MemosArchivePage
+          isNightTheme={isNightTheme}
+          onBackToPortal={() => setActivePage('portal')}
+          onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-10')}
         />
       )}
 
