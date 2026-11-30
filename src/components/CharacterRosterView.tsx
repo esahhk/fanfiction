@@ -23,13 +23,13 @@ export function CharacterRosterView({
         <header className={`flex flex-wrap items-end justify-between gap-6 border-b-2 pb-8 ${borderCol}`}>
           <div className="max-w-2xl">
             <p className={`font-code text-[11px] uppercase tracking-widest ${mutedText}`}>
-              ROSTER · 十五位群成员档案
+              ROSTER · 十四位群成员档案
             </p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
               子供集成员录
             </h1>
             <p className={`mt-3 text-sm leading-relaxed ${mutedText}`}>
-              今年夏天因为血魔写的 25 时同人慢慢聚拢到一起的 QQ 小群。群友散在各自的城市念书、打工或赶课，平时在聊天栏里互催草稿、打 PJSK 协力、凑创造模式建筑，也各自搭着一把。
+              今年夏天因为血魔写的 25 时同人慢慢聚拢到一起的 QQ 小群。十四个人散在各自的城市念书或赶课，平时在聊天栏里互催草稿、打 PJSK 协力、凑创造模式建筑，也在深夜耳机那头替彼此撑过几场不好睡的夜。
             </p>
           </div>
 
@@ -71,7 +71,12 @@ export function CharacterRosterView({
                 <span className="font-ui">{member.gradeOrStage}</span>
               </div>
 
-              <h2 className="mt-2 font-editorial text-xl font-semibold">{member.name}</h2>
+              <div className="mt-2 flex items-baseline justify-between gap-3">
+                <h2 className="font-editorial text-xl font-semibold">{member.name}</h2>
+                <span className={`font-code text-xs shrink-0 ${mutedText}`}>
+                  {member.temperamentTag}
+                </span>
+              </div>
 
               <p className={`mt-1.5 text-xs font-medium ${accentText}`}>{member.traits}</p>
 

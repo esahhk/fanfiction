@@ -72,7 +72,7 @@ const CLIP_DETAILS: ClipDetails[] = [
     comments: [
       { sender: 'yukki的bass', text: '这辈子没想到我那把二手琴还能被人配出主唱感。' },
       { sender: 'winx/故事书', text: '把后面那声拍桌子大笑剪掉直接拿去参加校广播站海选算了，绝对 67 分以上（不是，绝对第一）' },
-      { sender: '院长', text: '已存进群精华，以后团建就拿这首开场。' },
+      { sender: '血魔', text: '已存进群精华，以后团建就拿这首开场（本群主盖章通过！）。' },
     ],
   },
   {
@@ -176,7 +176,7 @@ export function MaomaoSingingPage({
                 猫猫歌房与六点整语音条存档
               </h1>
               <p className={`mt-2.5 max-w-2xl text-sm leading-relaxed ${muted}`}>
-                “头号猫猫”平时爱吐槽也爱唱歌，高兴了哼两句，考完试哼两句，早上六点醒了也往群里丢两条一短一长的语音。点开任意一条语音条，就能听见她的旋律试唱合成与底下群友的实时拆台。
+                “头号猫猫”平时爱吐槽也爱唱歌，高兴了哼两句，偷喝完两口青梅果酒也哼两句，早上六点拿备用机醒了也往群里丢两条一短一长的语音。点开任意一条语音条，就能听见她的旋律试唱合成与底下群友的实时拆台。
               </p>
             </div>
 
@@ -267,9 +267,8 @@ export function MaomaoSingingPage({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className={`font-code px-1.5 py-0.5 border text-[10px] ${borderCol} ${accent}`}>
-                            {clip.tag}
-                          </span>
+                          <span className={`font-medium ${accent}`}>{clip.tag}</span>
+                          <span className={muted} aria-hidden="true">·</span>
                           <span className={`font-code text-[11px] ${muted}`}>{clip.timeStamp}</span>
                         </div>
                         <span className={`font-code text-xs tabular-nums ${muted}`}>{clip.durationLabel}</span>

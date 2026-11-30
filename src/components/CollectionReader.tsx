@@ -1,15 +1,14 @@
 import {
   ArrowLeft,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   List,
   Mic,
-  Moon,
   Music,
-  Sun,
   Users,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CollectionId, Story } from '../types/story';
 import {
   computeChapterProgressPercent,
@@ -48,9 +47,15 @@ export function CollectionReader({
 }: CollectionReaderProps) {
   const [fontScale, setFontScale] = useState<FontScale>('md');
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
+  const [storyMenuOpen, setStoryMenuOpen] = useState(false);
+  const storyMenuRef = useRef<HTMLDivElement | null>(null);
 
-  const story = stories.find((s) => s.id === activeStoryId) ?? stories[0];
+  const storyIndex = Math.max(0, stories.findIndex((s) => s.id === activeStoryId));
+  const story = stories[storyIndex] ?? stories[0];
   const chapter = story.chapters.find((c) => c.id === activeChapterId) ?? story.chapters[0];
+
+  const prevStory = storyIndex > 0 ? stories[storyIndex - 1] : null;
+  const nextStory = storyIndex < stories.length - 1 ? stories[storyIndex + 1] : null;
 
   const prevTarget = getAdjacentChapter(stories, story.id, chapter.id, 'prev');
   const nextTarget = getAdjacentChapter(stories, story.id, chapter.id, 'next');
@@ -62,6 +67,23 @@ export function CollectionReader({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [story.id, chapter.id]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (storyMenuRef.current && !storyMenuRef.current.contains(e.target as Node)) {
+        setStoryMenuOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStoryMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, []);
 
   const isAi = collection === 'ai';
   const dark = isNightTheme;
@@ -81,6 +103,14 @@ export function CollectionReader({
     : dark
       ? 'bg-[#181613] border-[#2B2823]'
       : 'bg-[#EDE6D9] border-[#D8CFC0]';
+
+  const popoverSurface = isAi
+    ? dark
+      ? 'bg-[#181B22] border-[#2C313D] text-[#E4E7EE]'
+      : 'bg-[#F7F9FC] border-[#CDD5E0] text-[#181B20]'
+    : dark
+      ? 'bg-[#1A1815] border-[#332E27] text-[#E4DFD5]'
+      : 'bg-[#FAF7F0] border-[#CEC5B3] text-[#1D1B18]';
 
   const mutedText = isAi
     ? dark
@@ -138,7 +168,7 @@ export function CollectionReader({
       : 'border-[#CFC5B2] bg-[#ECE4D5]/70 text-[#2B2620]';
 
   return (
-    <div className={`min-h-[calc(100vh-3.5rem)] transition-colors duration-200 ${rootTheme}`}>
+    <div className={`min-h-[calc(100vh-3.5rem)] overflow-x-hidden transition-colors duration-200 ${rootTheme}`}>
       {/* Hairline reading progress */}
       <div
         className={`h-[2px] w-full ${
@@ -151,72 +181,127 @@ export function CollectionReader({
         />
       </div>
 
-      {/* Clean Editorial Story Switcher Bar (Underlined Tabs, Zero Nested Pill Containers) */}
+      {/* Single-Row Issue Switcher Bar (Clean Collapsible Picker instead of 16-tab wrap wall) */}
       <div className={`border-b ${subBarTheme}`}>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onBackToPortal}
-              className={`inline-flex items-center gap-1 text-xs cursor-pointer hover:underline underline-offset-4 whitespace-nowrap ${mutedText}`}
+              className={`inline-flex items-center gap-1 text-xs cursor-pointer hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${mutedText}`}
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>封面</span>
             </button>
 
-            <span className={`opacity-35 ${mutedText}`} aria-hidden="true">
+            <span className={`opacity-35 shrink-0 ${mutedText}`} aria-hidden="true">
               /
             </span>
 
-            <div role="tablist" aria-label="切换篇目" className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              {stories.map((item) => {
-                const isActive = item.id === story.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => onSelectStoryChapter(item.id, item.chapters[0].id)}
-                    className={`py-1 text-xs cursor-pointer transition-colors whitespace-nowrap border-b-2 ${
-                      isActive
-                        ? `border-current font-semibold ${accentText}`
-                        : `border-transparent ${mutedText} hover:text-current`
-                    }`}
-                  >
-                    {item.orderLabel}·{item.title}
-                  </button>
-                );
-              })}
+            {/* Current Issue Dropdown Button */}
+            <div ref={storyMenuRef} className="relative min-w-0">
+              <button
+                type="button"
+                onClick={() => setStoryMenuOpen((v) => !v)}
+                aria-expanded={storyMenuOpen}
+                aria-haspopup="listbox"
+                className={`inline-flex max-w-full items-center gap-1.5 rounded-[2px] border px-2.5 py-1 text-xs cursor-pointer transition-colors hover:bg-current/5 ${borderColor}`}
+              >
+                <span className={`font-code shrink-0 ${accentText}`}>{story.orderLabel}</span>
+                <span className="truncate font-medium max-w-[160px] sm:max-w-[260px]">
+                  {story.title}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 ${
+                    storyMenuOpen ? 'rotate-180' : ''
+                  } ${mutedText}`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {storyMenuOpen && (
+                <div
+                  role="listbox"
+                  aria-label="选择篇目"
+                  className={`absolute left-0 top-full z-20 mt-2 w-[310px] sm:w-[440px] max-w-[calc(100vw-2rem)] rounded-[2px] border p-2 shadow-sm ${popoverSurface}`}
+                >
+                  <div className={`flex items-center justify-between px-2 pb-2 border-b text-[11px] font-code ${borderColor} ${mutedText}`}>
+                    <span>{isAi ? '五个 AI · 篇目索引' : `子供集 · 全部 ${stories.length} 篇`}</span>
+                    <span>共 {stories.length} 篇</span>
+                  </div>
+                  <div className="mt-1.5 max-h-80 overflow-y-auto grid grid-cols-1 gap-0.5 sm:grid-cols-2">
+                    {stories.map((item) => {
+                      const active = item.id === story.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onClick={() => {
+                            onSelectStoryChapter(item.id, item.chapters[0].id);
+                            setStoryMenuOpen(false);
+                          }}
+                          className={`flex w-full items-baseline justify-between gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs cursor-pointer transition-colors ${
+                            active
+                              ? `bg-current/10 font-semibold ${accentText}`
+                              : 'hover:bg-current/5'
+                          }`}
+                        >
+                          <span className="min-w-0 truncate">
+                            <span className={`font-code mr-1.5 text-[11px] ${mutedText}`}>
+                              {item.orderLabel}
+                            </span>
+                            <span>{item.title}</span>
+                          </span>
+                          <span className={`font-code text-[10.5px] shrink-0 tabular-nums ${mutedText}`}>
+                            {item.chapters.length}章
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Prev / Next Story Steppers */}
+            <div className="hidden sm:inline-flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                disabled={!prevStory}
+                onClick={() => prevStory && onSelectStoryChapter(prevStory.id, prevStory.chapters[0].id)}
+                aria-label="上一篇"
+                title={prevStory ? `上一篇：${prevStory.orderLabel}` : '已是第一篇'}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-[2px] border cursor-pointer disabled:opacity-35 disabled:cursor-default hover:bg-current/5 ${borderColor}`}
+              >
+                <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                disabled={!nextStory}
+                onClick={() => nextStory && onSelectStoryChapter(nextStory.id, nextStory.chapters[0].id)}
+                aria-label="下一篇"
+                title={nextStory ? `下一篇：${nextStory.orderLabel}` : '已是末篇'}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-[2px] border cursor-pointer disabled:opacity-35 disabled:cursor-default hover:bg-current/5 ${borderColor}`}
+              >
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
             </div>
           </div>
 
           {/* Minimal Reading Controls */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {!isAi && (
               <button
                 type="button"
                 onClick={onOpenCharacters}
-                className={`inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
+                className={`inline-flex items-center gap-1 rounded-[2px] border px-2 sm:px-2.5 py-1 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
               >
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>成员录</span>
+                <span className="hidden sm:inline">成员录</span>
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={onToggleNightTheme}
-              aria-label={dark ? '切换至日间模式' : '切换至夜间模式'}
-              className={`inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1 text-xs cursor-pointer transition-colors whitespace-nowrap ${borderColor} hover:bg-current/5`}
-            >
-              {dark ? (
-                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{dark ? '日间' : '夜间'}</span>
-            </button>
 
             <div
               aria-label="字号调节"
@@ -322,7 +407,7 @@ export function CollectionReader({
         </aside>
 
         {/* Reading Prose Column */}
-        <article className="mx-auto w-full max-w-[65ch] pb-20">
+        <article className="mx-auto w-full min-w-0 max-w-[65ch] pb-20">
           <header className={`border-b pb-7 ${borderColor}`}>
             <div className={`flex flex-wrap items-center gap-2 font-code text-[11px] tabular-nums ${mutedText}`}>
               <span>{story.orderLabel}</span>
@@ -369,7 +454,7 @@ export function CollectionReader({
                     <p className={`font-code text-[11px] font-medium uppercase tracking-wider ${accentText}`}>
                       {block.label}
                     </p>
-                    <p className="mt-2 text-sm leading-[1.8]">{block.text}</p>
+                    <p className="mt-2 text-sm leading-[1.8] break-words">{block.text}</p>
                   </aside>
                 );
               }
@@ -393,7 +478,7 @@ export function CollectionReader({
                           <span className={`font-code text-[11px] pt-1 tabular-nums ${mutedText}`}>
                             {line.time}
                           </span>
-                          <div>
+                          <div className="min-w-0 break-words">
                             <span className={`font-medium mr-2 ${accentText}`}>{line.sender}</span>
                             <span>{line.text}</span>
                             {line.action && (
@@ -417,11 +502,11 @@ export function CollectionReader({
                     className={`my-8 rounded-[2px] border p-4 sm:p-5 font-ui ${insertSurface}`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-xs font-medium">
+                      <div className="flex items-center gap-2 text-xs font-medium min-w-0">
                         {block.isSinging ? (
-                          <Music className={`h-3.5 w-3.5 ${accentText}`} aria-hidden="true" />
+                          <Music className={`h-3.5 w-3.5 shrink-0 ${accentText}`} aria-hidden="true" />
                         ) : (
-                          <Mic className={`h-3.5 w-3.5 ${accentText}`} aria-hidden="true" />
+                          <Mic className={`h-3.5 w-3.5 shrink-0 ${accentText}`} aria-hidden="true" />
                         )}
                         <span className={accentText}>{block.sender}</span>
                         <span className={mutedText}>
@@ -443,11 +528,11 @@ export function CollectionReader({
                       ))}
                     </div>
 
-                    <p className="mt-3 font-editorial text-sm leading-[1.85]">
+                    <p className="mt-3 font-editorial text-sm leading-[1.85] break-words">
                       “{block.transcript}”
                     </p>
                     {block.ambience && (
-                      <p className={`mt-2 text-xs italic ${mutedText}`}>
+                      <p className={`mt-2 text-xs italic break-words ${mutedText}`}>
                         背景音：{block.ambience}
                       </p>
                     )}
@@ -469,11 +554,11 @@ export function CollectionReader({
                     <div className="mt-4 space-y-3.5 font-editorial text-sm leading-[1.85]">
                       {block.lines.map((dLine, dIdx) => (
                         <div key={dIdx} className="space-y-1.5">
-                          <p className={dLine.deleted ? `line-through opacity-55 ${mutedText}` : ''}>
+                          <p className={`break-words ${dLine.deleted ? `line-through opacity-55 ${mutedText}` : ''}`}>
                             {dLine.text}
                           </p>
                           {dLine.comment && (
-                            <p className={`text-xs font-ui leading-relaxed pl-2 ${mutedText}`}>
+                            <p className={`text-xs font-ui leading-relaxed pl-2 break-words ${mutedText}`}>
                               <span className={`font-medium mr-1.5 ${accentText}`}>[批注]</span>
                               {dLine.comment}
                             </p>
@@ -493,7 +578,7 @@ export function CollectionReader({
                     aria-label={block.title}
                     className={`my-8 rounded-[2px] border p-5 font-ui ${insertSurface}`}
                   >
-                    <div className={`text-xs font-medium ${accentText}`}>
+                    <div className={`text-xs font-medium break-words ${accentText}`}>
                       群投票 · {block.title}
                     </div>
                     {block.subtitle && (
@@ -505,7 +590,7 @@ export function CollectionReader({
                         return (
                           <div key={oIdx} className="space-y-1">
                             <div className="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
-                              <span className="font-medium">{opt.label}</span>
+                              <span className="font-medium break-words">{opt.label}</span>
                               <span className={`font-code text-xs tabular-nums shrink-0 ${mutedText}`}>
                                 {opt.votes} 票
                               </span>
@@ -514,7 +599,7 @@ export function CollectionReader({
                               <div className={`h-full ${progressFill}`} style={{ width: `${pct}%` }} />
                             </div>
                             {opt.votersNote && (
-                              <p className={`text-[11px] ${mutedText}`}>{opt.votersNote}</p>
+                              <p className={`text-[11px] break-words ${mutedText}`}>{opt.votersNote}</p>
                             )}
                           </div>
                         );
@@ -544,7 +629,7 @@ export function CollectionReader({
                           className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[124px_1fr] sm:gap-3"
                         >
                           <dt className={`font-code text-xs pt-0.5 ${accentText}`}>{entry.label}</dt>
-                          <dd className="leading-relaxed opacity-90">{entry.content}</dd>
+                          <dd className="leading-relaxed opacity-90 break-words">{entry.content}</dd>
                         </div>
                       ))}
                     </dl>
@@ -553,7 +638,7 @@ export function CollectionReader({
               }
 
               return (
-                <p key={idx} className="text-justify">
+                <p key={idx} className="text-justify break-words">
                   {block.text}
                 </p>
               );

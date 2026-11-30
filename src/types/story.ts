@@ -78,11 +78,14 @@ export interface Story {
   chapters: Chapter[];
 }
 
+export type TemperamentTag = '阳角' | '阴角' | '阳光阴角' | '阴暗阳角';
+
 export interface CharacterProfile {
   id: string;
   name: string;
   role: string;
   gradeOrStage: string;
+  temperamentTag: TemperamentTag;
   traits: string;
   details: string;
 }

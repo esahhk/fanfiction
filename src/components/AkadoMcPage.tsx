@@ -56,7 +56,7 @@ const SECT_BUILDINGS: SectBuilding[] = [
     summary:
       '整座山门地势高高低低全靠这条弧度舒展的木桥连着。因为祈平时玩 3D 游戏稍微转久一点就晕方向，赤毒特地把桥面加宽成七格，桥头还摆了一排面向灵河的静坐木椅。',
     anecdote:
-      '桥底下挂了一块告示牌，上面是院长用书与笔写下的：“本宗严禁御剑超速，违者罚抄写表弟检讨书十遍。”',
+      '桥底下挂了一块告示牌，上面是平时被大家喊作“院长”的群主血魔用书与笔写下的：“本宗严禁御剑超速，违者罚替群主代写数学作业十遍。”',
   },
   {
     id: 'swordcourt',
@@ -73,19 +73,18 @@ const SECT_BUILDINGS: SectBuilding[] = [
 
 const MEMBER_CULTIVATION: MemberCultivationCard[] = [
   { name: 'akado赤毒', realm: '化神期 · 护山大建筑师', spiritRoot: '木土双灵根（只建不杀）', specialty: '和平模式修仙，飞在半空摆琉璃瓦一摆就是三小时' },
-  { name: '血魔', realm: '练气八层 · 拖更藏经阁阁主', spiritRoot: '火灵根（一写作业就熄火）', specialty: '发誓闭关七日写出万字玉简，出关只写了六十七个字' },
-  { name: '猫猫', realm: '筑基后期 · 音修客卿', spiritRoot: '风雷变异根（嗓门很亮）', specialty: '御剑边飞边开麦清唱，炼丹炉里只煮无酒精白桃茶' },
-  { name: '烬缄', realm: '金丹初期 · 执剑纠察', spiritRoot: '金水冷灵根', specialty: '帮师妹调屋檐配色，顺便蹲在丹房门口没收可疑果酿' },
-  { name: '亭林', realm: '金丹中期 · 留影玉简撰稿人', spiritRoot: '暗冰单灵根', specialty: '双开法身同时写两条虐心支线，夜半敲键盘飞升' },
-  { name: '院长', realm: '筑基圆满 · 九点半御剑失踪者', spiritRoot: '隐匿光灵根', specialty: '每晚九点半准时化虹离宗“给表弟买仙丹”，至今未归' },
-  { name: '噗噗噗', realm: '代掌门 · 宿舍大食堂执事', spiritRoot: '杂灵根（最扛造）', specialty: '宗主去赶作业时临时托管护山大阵，并改换搞笑公告' },
+  { name: '血魔（外号院长）', realm: '练气八层 · 拖更藏经阁阁主', spiritRoot: '隐匿火灵根（一写作业就熄火）', specialty: '发誓闭关七日写出万字玉简，实则九点半准时化虹下线“替表弟拿快递”悄悄谈恋爱' },
+  { name: '猫猫', realm: '筑基后期 · 音修客卿（持备用机）', spiritRoot: '风雷变异根（嗓门很亮）', specialty: '御剑边飞边拿备用机清唱，炼丹炉后总悄悄藏着几罐冰镇果酒' },
+  { name: '烬缄', realm: '金丹初期 · 执剑纠察', spiritRoot: '金水冷灵根', specialty: '夜深闷住不讲话时帮赤毒调屋檐配色，转头蹲在丹房门口死盯并没收猫猫的可疑果酿' },
+  { name: '亭林', realm: '金丹中期 · 留影玉简撰稿人', spiritRoot: '暗冰单灵根（偏爱傲娇）', specialty: '无备用机只凭双 QQ 号切换，深夜亢奋爆发连夜与烬缄挂麦飙写数千字虐心刀子' },
+  { name: '噗噗噗', realm: '代掌门 · 宿舍大食堂执事', spiritRoot: '杂灵根（最扛造）', specialty: '宗主去赶作业或偷偷约会时临时托管护山大阵，并改换搞笑公告' },
   { name: '大粪缠绕', realm: '炼气二层 · 灵兽园幼崽', spiritRoot: '水萌灵根', specialty: '只养了一屋子白毛杯子灵犬，九点半准时打坐下线睡觉' },
-  { name: 'winx/故事书', realm: '散修 · 随时遁入虚空', spiritRoot: '风系摸鱼根', specialty: '消失十天半月突然御剑掠过广场丢一句神吐槽又消失' },
+  { name: 'winx/故事书', realm: '散修 · 随时遁入虚空', spiritRoot: '风系摸鱼根', specialty: '消失十天半月突然御剑掠过广场丢一句神吐槽拆穿血魔恋爱行踪又消失' },
   { name: '祈', realm: '筑基中期 · 静夜琴修', spiritRoot: '水月清灵根', specialty: '不喜斗法只爱坐在花房露台听雨声，顺手替大家回血' },
   { name: 'yukki的bass', realm: '金丹初期 · 低音法器师', spiritRoot: '雷木共鸣根', specialty: '扛一把四弦灵贝斯压阵，顺便监督小师弟别乱点红名秘境' },
   { name: '当一次福瑞控吧', realm: '练气六层 · 秘境狂徒', spiritRoot: '冲锋火灵根', specialty: '热衷单挑超标副本然后十秒钟原地化白光回城读条' },
   { name: 'bdcs', realm: '筑基一层 · 悲叹观察员', spiritRoot: '雾灵根', specialty: '无论谁炼丹炸炉或抽法宝沉船，只平平吐一句“悲哀啊。”' },
-  { name: '氧气', realm: '多化身散仙 · 备忘录掌门', spiritRoot: '混沌多态根', specialty: '同时五个马甲进宗门问“灵鹤飞累了会不会掉羽毛”' },
+  { name: '氧气', realm: '多化身散仙（主力+备用机）', spiritRoot: '混沌多态根', specialty: '两台手机挂五六个马甲进宗门问“灵鹤飞累了会不会掉羽毛”' },
   { name: '遐想', realm: '海外云游长老（跨八个时区）', spiritRoot: '粉霞幻灵根', specialty: '常年在极远海外洞府写刀子玉简，隔几天御剑回来丢一篇' },
 ];
 
@@ -112,8 +111,8 @@ const RANDOM_EVENTS: { title: string; log: string; outcome: string }[] = [
   },
   {
     title: '和平修仙日常 #05 · 九点半御剑化虹',
-    log: '晚上 21:30 整，院长角色头顶刚弹出“有要事下线接我表弟御剑进山”的字样，人物就地在青石路中间化作白烟退出服务器。',
-    outcome: 'winx/故事书 顺手在原地竖了块木牌：“表弟专座，请勿占用”',
+    log: '晚上 21:30 整，人称“院长”的血魔角色头顶刚弹出“去给表弟拿热牛奶先下了”的字样，人物就地在青石路中间化作白烟退出服务器跟对象语音去了。',
+    outcome: 'winx/故事书 顺手在原地竖了块木牌：“血魔院长恋爱专座，表弟免进”',
   },
   {
     title: '和平修仙日常 #06 · 跨海飞剑送来一箱刀片',
@@ -329,10 +328,10 @@ export function AkadoMcPage({
         </section>
 
         {/* Bottom Member Cultivation Roster */}
-        <section aria-label="子供宗十五人修行录" className="mt-12">
+        <section aria-label="子供宗十四人修行录" className="mt-12">
           <div className={`border-b pb-3 flex items-baseline justify-between gap-2 ${borderCol}`}>
-            <h2 className="font-editorial text-xl font-semibold">《子供宗》十五位群友修仙花名册</h2>
-            <span className={`font-code text-xs ${muted}`}>MOD VER 1.20.1 · 休闲共建档</span>
+            <h2 className="font-editorial text-xl font-semibold">《子供宗》十四位群友修仙花名册</h2>
+            <span className={`font-code text-xs ${muted}`}>和平创造为主 · 休闲共建档</span>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">

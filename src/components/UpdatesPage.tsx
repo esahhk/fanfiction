@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { AI_STORIES } from '../data/aiStories';
 import { KODOMOSHU_STORIES } from '../data/kodomoshuStories';
 import type { CollectionId, Story } from '../types/story';
@@ -17,6 +17,8 @@ interface SystemUpdateNote {
   reflection: string;
   actionLabel?: string;
   onAction?: () => void;
+  actionHref?: string;
+  actionHrefLabel?: string;
 }
 
 export function UpdatesPage({
@@ -30,28 +32,36 @@ export function UpdatesPage({
 
   const systemUpdates: SystemUpdateNote[] = [
     {
-      time: '2026-11-29 19:45',
-      title: '全十三篇五千字长篇扩写、三座专属馆页上线与“67”梗实装',
+      time: '2026-11-30 05:40',
+      title: '增补《长篇拾柒》《长篇拾捌》、角色性格归类与封面/阅读器排版精简',
       reflection:
-        '把《子供集》原有的长篇壹至玖全部扩写充实到五千字以上，并续写新增《长篇拾·vivo便签、瓢虫雷迪PA与“温馨小剧情”》《长篇拾壹·早上六点的两段语音条与“67”》《长篇拾贰·akado赤毒的MC修仙模组宗门实录》以及《长篇拾叁·半岁之后的冬夜长桌与未完草稿》，一共十三部长篇顺着六月至腊月的真实学期进度流畅衔接。同步单独建起了“猫猫歌房”（带 LV35 头号猫猫 6:00 的 7 秒与 36 秒原图及可点击试唱旋律）、“MC修仙”（和平建筑宗门《子供宗》施工图与趣事抽签）、和“备忘录写文馆”（完整收录血魔 vivo 便签、亭林《小孩瓢虫雷迪pa》与遐想《温馨小剧情 🫰》原图与本地草稿试验箱）。',
+        '继续往后推进了一月寒潮与模拟周的时间线，写出更贴合《子供集》三人真实性格底色与深夜情绪拉扯的《长篇拾柒·失真信号、旧疤痕与熄灯后的防波堤》与《长篇拾捌·一月寒潮、模拟考榜尾与六点零一分的晴》，并重新充实了《烬缄 × 猫猫》独立番外单页；同步在成员录里给十四位成员标好了性格象限标签（不作多余解释），收拢了封面首屏图版比例与阅读栏冗余按钮，避免桌面首屏按钮与音乐栏撞在一起。',
+      actionHref: '/?page=jinjian-maomao',
+      actionHrefLabel: '打开《烬缄 × 猫猫》独立番外单页（独立页面，不可返回主站）',
+    },
+    {
+      time: '2026-11-29 21:00',
+      title: '十六部长篇收齐、十四人设定校准、独立番外单页与跨仓库歌单接入',
+      reflection:
+        '完成全站长篇连载的统一校准：合并「血魔」与外号「院长」为同一位初三女生群主（保留恋爱波浪号细节与拖更本色），确认只有「猫猫」和「氧气」持有备用机、「亭林」仅靠唯一老化主力手机与旧笔记本写文；补写了《长篇拾肆》《长篇拾伍》《长篇拾陆》，并接入 GitHub 仓库 esahhk/newwebsite/music 的远程歌单与内置 Lo-fi 双模式播放器。',
+    },
+    {
+      time: '2026-11-29 19:45',
+      title: '全辑五千字扩写、三座专属馆页上线与“67”梗实装',
+      reflection:
+        '把《子供集》原有的长篇壹至玖全部扩写充实到五千字以上，并续写《长篇拾·vivo便签、瓢虫雷迪PA与“温馨小剧情”》《长篇拾壹·早上六点的两段语音条与“67”》《长篇拾贰·akado赤毒的MC修仙模组宗门实录》以及《长篇拾叁·半岁之后的冬夜长桌与未完草稿》。同步单独建起了“猫猫歌房”、“MC修仙”与“备忘录写文馆”。',
     },
     {
       time: '2026-11-29 14:20',
       title: '半年时间线梳理与刊物排版重整',
       reflection:
-        '梳理了《子供集》从今年六月末盛夏建群到入冬初霜的时间轴，校准了 winx/故事书 跳脱好玩的聊天语气与整本的日常质感；页面本身也去掉了成套的圆角卡片与装饰图标，换回更像纸本小刊和笔记本的分栏与细分割线。',
+        '梳理了《子供集》从今年六月末盛夏建群到入冬跨年的时间轴，校准了 winx/故事书 跳脱好玩的聊天语气与整本的日常质感；页面本身去掉了成套的圆角卡片与装饰图标，换回更像纸本小刊和笔记本的分栏与细分割线。',
     },
     {
       time: '2026-11-29 06:00',
       title: '角色小传完善与多形式正文排版',
       reflection:
-        '在正文中交替穿插了语音清唱条、红字校样批注、群投票条与备忘录清点表，把“院长悄悄谈恋爱”、“猫猫喜欢唱歌”与“akado赤毒 专玩 MC 和平创造模式造建筑”融进日常聊天与截图细节里，同时让时差在外的遐想保持更自然低调的存在感。',
-    },
-    {
-      time: '2026-11-29 04:48',
-      title: 'Lo-fi 轻音乐与机械声浪输出重写',
-      reflection:
-        '提高了 Web Audio 合成链路的动态响应和低音二倍泛音比例，让笔记本小扬声器也能清晰听见 Lo-fi 吉他和弦与电钢旋律，点击播放按钮即刻发声，V8 展室同步加入了多缸点火波形与气流噪声。',
+        '在正文中交替穿插了语音清唱条、红字校样批注、群投票条与备忘录清点表，把“血魔（外号院长）悄悄谈恋爱”、“猫猫喜欢唱歌与偷藏果酒”与“akado赤毒 专玩 MC 和平创造模式造建筑”融进日常聊天与截图细节里，同时让时差在外的遐想保持更自然低调的存在感。',
     },
     {
       time: '2026-11-29 01:18',
@@ -70,7 +80,7 @@ export function UpdatesPage({
   const coolAccent = isNightTheme ? 'text-[#8AAAE0]' : 'text-[#2B4C7E]';
 
   return (
-    <main className={`min-h-[calc(100vh-3.5rem)] transition-colors duration-200 ${pageBg}`}>
+    <main className={`min-h-[calc(100vh-3.5rem)] overflow-x-hidden transition-colors duration-200 ${pageBg}`}>
       <div className="mx-auto max-w-6xl px-4 py-10 pb-24 sm:px-6 lg:px-8 lg:py-14">
         {/* Colophon Header */}
         <header className={`border-b-2 pb-8 ${borderCol}`}>
@@ -112,12 +122,29 @@ export function UpdatesPage({
             <div className={`space-y-2 font-code text-xs ${muted}`}>
               <p>第一辑 · 五个 AI（{AI_STORIES.length} 篇）</p>
               <p>第二辑 · 子供集（{KODOMOSHU_STORIES.length} 篇）</p>
-              <p>时间线 · 2026 夏末至初冬（半年）</p>
+              <p>群体规模 · 14 位成员</p>
+              <p>时间线 · 2026 夏至跨年（半年）</p>
+            </div>
+
+            <div className={`border-t pt-4 ${borderCol}`}>
+              <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
+                STANDALONE CHAPTER
+              </p>
+              <a
+                href="/?page=jinjian-maomao"
+                className={`mt-2 inline-flex items-center gap-1.5 border-b border-current/40 pb-0.5 text-xs font-medium hover:border-current ${warmAccent}`}
+              >
+                <span>烬缄 × 猫猫 独立番外页</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <p className={`mt-1.5 text-[11px] leading-relaxed ${muted}`}>
+                独立单页，进入后页面内无返回主站链接。
+              </p>
             </div>
           </aside>
 
           {/* Right Main Changelog & Story Notes */}
-          <div className="space-y-14">
+          <div className="min-w-0 space-y-14">
             {/* Revision History */}
             <section aria-label="版式与内容修订记录">
               <h2 className={`border-b pb-3 font-editorial text-xl font-semibold ${borderCol}`}>
@@ -135,7 +162,9 @@ export function UpdatesPage({
                         {item.time}
                       </span>
                     </div>
-                    <p className={`mt-2.5 text-sm leading-[1.85] ${muted}`}>{item.reflection}</p>
+                    <p className={`mt-2.5 text-sm leading-[1.85] break-words ${muted}`}>
+                      {item.reflection}
+                    </p>
                     {item.actionLabel && item.onAction && (
                       <button
                         type="button"
@@ -145,6 +174,15 @@ export function UpdatesPage({
                         <span>{item.actionLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
+                    )}
+                    {item.actionHref && item.actionHrefLabel && (
+                      <a
+                        href={item.actionHref}
+                        className={`mt-3 inline-flex items-center gap-1.5 border-b border-current/40 pb-0.5 text-xs font-medium hover:border-current ${warmAccent}`}
+                      >
+                        <span>{item.actionHrefLabel}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
                     )}
                   </article>
                 ))}
@@ -187,7 +225,7 @@ export function UpdatesPage({
                       </div>
 
                       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-4">
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="font-editorial text-xl font-semibold sm:text-2xl">
                             《{story.title}》
                           </h3>
@@ -197,18 +235,18 @@ export function UpdatesPage({
                         <button
                           type="button"
                           onClick={() => onOpenStory(story.collection, story.id)}
-                          className={`inline-flex items-center gap-1 border-b border-current/40 pb-0.5 text-xs font-medium cursor-pointer transition-colors hover:border-current ${accent}`}
+                          className={`inline-flex items-center gap-1 border-b border-current/40 pb-0.5 text-xs font-medium cursor-pointer transition-colors hover:border-current shrink-0 ${accent}`}
                         >
                           <span>翻到这一篇</span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </div>
 
-                      <p className={`mt-3 text-sm leading-relaxed ${muted}`}>{story.summary}</p>
+                      <p className={`mt-3 text-sm leading-relaxed break-words ${muted}`}>{story.summary}</p>
 
                       {/* Quiet Open Editorial Margin Note (No Nested Box Card) */}
                       <div className={`mt-4 border-t border-dashed pt-3 ${borderCol}`}>
-                        <p className="font-editorial text-sm leading-[1.85] opacity-90">
+                        <p className="font-editorial text-sm leading-[1.85] opacity-90 break-words">
                           <span className={`font-ui text-xs font-medium not-italic mr-2 ${accent}`}>
                             执笔手记：
                           </span>

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { lofiEngine } from './audio/lofiEngine';
-import type { LofiTrackId } from './audio/musicTheory';
+import { unifiedPlayer, type UnifiedPlayerSnapshot } from './audio/unifiedPlayer';
 import { AkadoMcPage } from './components/AkadoMcPage';
 import { AudioPanel } from './components/AudioPanel';
 import { CharacterRosterView } from './components/CharacterRosterView';
 import { CollectionReader } from './components/CollectionReader';
+import { JinjianMaomaoPage } from './components/JinjianMaomaoPage';
 import { MaomaoSingingPage } from './components/MaomaoSingingPage';
 import { MemosArchivePage } from './components/MemosArchivePage';
 import { PortalView } from './components/PortalView';
@@ -39,6 +39,7 @@ export default function App() {
       if (pageParam === 'akado-mc') return 'akado-mc';
       if (pageParam === 'memos') return 'memos';
       if (pageParam === 'characters') return 'characters';
+      if (pageParam === 'jinjian-maomao') return 'jinjian-maomao';
     }
     return initialRoute.view === 'reader' ? initialRoute.collection : 'portal';
   });
@@ -60,12 +61,9 @@ export default function App() {
     return window.localStorage.getItem(NIGHT_MODE_KEY) === '1';
   });
 
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [trackId, setTrackId] = useState<LofiTrackId>(
-    initialRoute.collection === 'kodomoshu' ? 'midnight_room' : 'rainy_desk'
+  const [playerSnap, setPlayerSnap] = useState<UnifiedPlayerSnapshot>(() =>
+    unifiedPlayer.getSnapshot()
   );
-  const [volume, setVolume] = useState(0.68);
-  const [hasUserPausedMusic, setHasUserPausedMusic] = useState(false);
 
   // Sync global Tailwind `.dark` class on <html>
   useEffect(() => {
@@ -77,10 +75,10 @@ export default function App() {
     }
   }, [isNightTheme]);
 
-  // Reset scroll offset when navigating between top-level views
+  // Reset scroll offset cleanly when switching pages
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, [activePage]);
 
@@ -107,9 +105,13 @@ export default function App() {
     }
   }, []);
 
+  // Subscribe to UnifiedMusicPlayer and fetch remote GitHub config.js (zero autoplay)
   useEffect(() => {
+    const unsubscribe = unifiedPlayer.subscribe(setPlayerSnap);
+    void unifiedPlayer.loadRemoteConfig();
     return () => {
-      lofiEngine.destroy();
+      unsubscribe();
+      unifiedPlayer.destroy();
     };
   }, []);
 
@@ -122,46 +124,6 @@ export default function App() {
     } catch {
       // ignore storage quota errors
     }
-  }, []);
-
-  const maybeAutoStartMusic = useCallback(
-    async (recommendedTrack: LofiTrackId) => {
-      setTrackId(recommendedTrack);
-      lofiEngine.setTrack(recommendedTrack);
-      if (!hasUserPausedMusic) {
-        try {
-          await lofiEngine.play(recommendedTrack);
-          setIsMusicPlaying(true);
-        } catch {
-          // autoplay might be blocked without gesture
-        }
-      }
-    },
-    [hasUserPausedMusic]
-  );
-
-  const handleToggleMusic = useCallback(async () => {
-    const nowPlaying = await lofiEngine.toggle(trackId);
-    setIsMusicPlaying(nowPlaying);
-    setHasUserPausedMusic(!nowPlaying);
-  }, [trackId]);
-
-  const handleSelectTrack = useCallback(
-    async (nextTrack: LofiTrackId) => {
-      setTrackId(nextTrack);
-      lofiEngine.setTrack(nextTrack);
-      if (!isMusicPlaying) {
-        await lofiEngine.play(nextTrack);
-        setIsMusicPlaying(true);
-        setHasUserPausedMusic(false);
-      }
-    },
-    [isMusicPlaying]
-  );
-
-  const handleChangeVolume = useCallback((nextVol: number) => {
-    setVolume(nextVol);
-    lofiEngine.setVolume(nextVol);
   }, []);
 
   const handleEnterCollection = useCallback(
@@ -181,7 +143,7 @@ export default function App() {
               : targetStory.chapters[0].id;
         setAiPosition({ storyId: targetStory.id, chapterId: targetChapterId });
         persistPosition('ai', targetStory.id, targetChapterId);
-        void maybeAutoStartMusic('rainy_desk');
+        unifiedPlayer.setDefaultLofiTrackIfIdle('rainy_desk');
       } else {
         const targetStory = storyId
           ? KODOMOSHU_STORIES.find((s) => s.id === storyId) ?? KODOMOSHU_STORIES[0]
@@ -194,10 +156,10 @@ export default function App() {
               : targetStory.chapters[0].id;
         setKodoPosition({ storyId: targetStory.id, chapterId: targetChapterId });
         persistPosition('kodomoshu', targetStory.id, targetChapterId);
-        void maybeAutoStartMusic('midnight_room');
+        unifiedPlayer.setDefaultLofiTrackIfIdle('midnight_room');
       }
     },
-    [aiPosition, kodoPosition, maybeAutoStartMusic, persistPosition]
+    [aiPosition, kodoPosition, persistPosition]
   );
 
   const handleNavigate = useCallback(
@@ -208,7 +170,8 @@ export default function App() {
         page === 'updates' ||
         page === 'maomao-singing' ||
         page === 'akado-mc' ||
-        page === 'memos'
+        page === 'memos' ||
+        page === 'jinjian-maomao'
       ) {
         setActivePage(page);
         return;
@@ -240,16 +203,43 @@ export default function App() {
     setIsNightTheme((prev) => !prev);
   }, []);
 
+  const activeTrack =
+    playerSnap.tracks.find((t) => t.key === playerSnap.activeKey) ?? playerSnap.tracks[0];
+
+  // Standalone locked couple chapter route: no TopBar and no path back to main website
+  if (activePage === 'jinjian-maomao') {
+    return (
+      <>
+        <JinjianMaomaoPage
+          isNightTheme={isNightTheme}
+          onToggleNightTheme={handleToggleNightTheme}
+        />
+        <AudioPanel
+          player={playerSnap}
+          isDarkTheme={isNightTheme}
+          onTogglePlay={() => void unifiedPlayer.toggle()}
+          onSelectTrack={(key) => unifiedPlayer.selectTrack(key, true)}
+          onPrev={() => unifiedPlayer.prev()}
+          onNext={() => unifiedPlayer.next()}
+          onSeek={(sec) => unifiedPlayer.seekTo(sec)}
+          onChangeVolume={(vol) => unifiedPlayer.setVolume(vol)}
+          onRetryConfig={() => void unifiedPlayer.loadRemoteConfig(true)}
+        />
+      </>
+    );
+  }
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
       <TopBar
         activePage={activePage}
         activeCollection={activeCollection}
         isNightTheme={isNightTheme}
-        isMusicPlaying={isMusicPlaying}
+        isMusicPlaying={playerSnap.isPlaying}
+        activeTrackTitle={activeTrack?.title}
         onNavigate={handleNavigate}
         onToggleNightTheme={handleToggleNightTheme}
-        onToggleMusic={() => void handleToggleMusic()}
+        onToggleMusic={() => void unifiedPlayer.toggle()}
       />
 
       {activePage === 'portal' && (
@@ -340,13 +330,15 @@ export default function App() {
 
       {activePage !== 'v8' && (
         <AudioPanel
-          isPlaying={isMusicPlaying}
-          trackId={trackId}
-          volume={volume}
+          player={playerSnap}
           isDarkTheme={isNightTheme}
-          onTogglePlay={() => void handleToggleMusic()}
-          onSelectTrack={(id) => void handleSelectTrack(id)}
-          onChangeVolume={handleChangeVolume}
+          onTogglePlay={() => void unifiedPlayer.toggle()}
+          onSelectTrack={(key) => unifiedPlayer.selectTrack(key, true)}
+          onPrev={() => unifiedPlayer.prev()}
+          onNext={() => unifiedPlayer.next()}
+          onSeek={(sec) => unifiedPlayer.seekTo(sec)}
+          onChangeVolume={(vol) => unifiedPlayer.setVolume(vol)}
+          onRetryConfig={() => void unifiedPlayer.loadRemoteConfig(true)}
         />
       )}
     </div>
