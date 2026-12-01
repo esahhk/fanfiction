@@ -85,7 +85,7 @@ export function PortalView({
   const featuredKodoStories = [
     KODOMOSHU_STORIES[0],
     KODOMOSHU_STORIES[9],
-    KODOMOSHU_STORIES[13],
+    KODOMOSHU_STORIES[16],
     KODOMOSHU_STORIES[KODOMOSHU_STORIES.length - 1],
   ].filter(Boolean);
 
@@ -291,15 +291,15 @@ export function PortalView({
           </article>
         </section>
 
-        {/* Full-Width 18-Story Broadsheet Ledger */}
+        {/* Full-Width 20-Story Broadsheet Ledger */}
         <section
-          aria-label="子供集全部十八篇长篇目录"
+          aria-label="子供集全部二十篇长篇目录"
           className={`mt-14 border-t-2 pt-8 ${ruleColor}`}
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
               <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
-                COMPLETE INDEX · 长篇壹 — 长篇拾捌
+                COMPLETE INDEX · 长篇壹 — 长篇贰拾
               </p>
               <h2 className="mt-1 font-editorial text-xl font-semibold sm:text-2xl">
                 子供集全辑篇目总览
