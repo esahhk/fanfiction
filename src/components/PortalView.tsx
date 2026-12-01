@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, KeyRound } from 'lucide-react';
 import { useState } from 'react';
 import { AI_STORIES } from '../data/aiStories';
 import { KODOMOSHU_STORIES } from '../data/kodomoshuStories';
@@ -14,6 +14,7 @@ interface PortalViewProps {
   onOpenMemos: () => void;
   onOpenUpdates: () => void;
   onOpenV8: () => void;
+  onOpenVault: () => void;
 }
 
 function PrintPlate({
@@ -78,6 +79,7 @@ export function PortalView({
   onOpenMemos,
   onOpenUpdates,
   onOpenV8,
+  onOpenVault,
 }: PortalViewProps) {
   const aiTotalChars = AI_STORIES.reduce((sum, s) => sum + countStoryCharacters(s), 0);
   const kodoTotalChars = KODOMOSHU_STORIES.reduce((sum, s) => sum + countStoryCharacters(s), 0);
@@ -98,11 +100,13 @@ export function PortalView({
   return (
     <main className={`min-h-[calc(100vh-3.5rem)] overflow-x-hidden transition-colors duration-200 ${pageBg}`}>
       <div className="mx-auto max-w-6xl px-4 pt-7 pb-28 sm:px-6 lg:px-8 lg:pt-10">
-        {/* Print Newspaper / Zine Masthead */}
+        {/* Print Broadsheet Masthead */}
         <header className={`border-b-2 pb-5 ${ruleColor}`}>
-          <div className={`flex flex-wrap items-center justify-between gap-2 font-code text-[11px] tracking-widest uppercase ${muted}`}>
-            <span>夜航文库 · 2026 夏至冬合刊</span>
-            <span>双辑同人小说阅读室 · 共享歌单与 Lo-fi</span>
+          <div className={`flex flex-wrap items-center justify-between gap-2 text-xs ${muted}`}>
+            <span>2026 夏末至寒冬 · 半年合刊</span>
+            <span className="font-code tabular-nums">
+              全 {AI_STORIES.length + KODOMOSHU_STORIES.length} 篇 · 约 {((aiTotalChars + kodoTotalChars) / 1000).toFixed(1)}k 字
+            </span>
           </div>
 
           <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -114,11 +118,19 @@ export function PortalView({
                 今晚翻开哪一辑
               </h1>
               <p className={`mt-2.5 text-[14px] leading-relaxed ${muted}`}>
-                左栏是城西夜班文稿复核室里五个语言模型的冷调故事；右栏是「子供集」十四个朋友从今年盛夏建群到一月寒潮的长篇日常。
+                左边是城西夜间文稿复核室五个模型的日常短记；右边是「子供集」十四个朋友从盛夏建群到冬夜跨年的二十篇长篇。
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenVault}
+                className={`inline-flex items-center gap-1.5 border-b border-current/40 pb-1 text-xs font-medium cursor-pointer transition-colors hover:border-current ${muted}`}
+              >
+                <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>项目资料与 Skill 库</span>
+              </button>
               <a
                 href="/?page=jinjian-maomao"
                 className={`inline-flex items-center gap-1 border-b border-current/40 pb-1 text-xs font-medium transition-colors hover:border-current ${muted}`}
@@ -148,7 +160,7 @@ export function PortalView({
           <article className={`group flex flex-col justify-between lg:border-r lg:pr-10 ${ruleColor}`}>
             <div>
               <div className={`flex items-center justify-between gap-2 text-xs ${muted}`}>
-                <span className={`font-medium tracking-wider ${coolAccent}`}>第一辑 · 档案室冷调版式</span>
+                <span className={`font-medium ${coolAccent}`}>第一辑 · 档案室夜班笔记</span>
                 <span className="font-code tabular-nums">
                   {AI_STORIES.length} 篇中篇 · {(aiTotalChars / 1000).toFixed(1)}k 字
                 </span>
@@ -162,7 +174,7 @@ export function PortalView({
                 <PrintPlate
                   src="/src/assets/images/cover_ai_monograph_1795929472400.jpg"
                   alt="冷调石桌上的陶瓷咖啡杯与牛皮纸稿件"
-                  caption={`图版 01 / 第七市政夜间文稿复核室桌面（约 ${estimateReadingMinutes(aiTotalChars)} 分钟通读）`}
+                  caption={`图版一 / 第七市政夜间文稿复核室桌面（约 ${estimateReadingMinutes(aiTotalChars)} 分钟通读）`}
                   fallbackLabel="硅基与余温"
                   tone="cool"
                   isNightTheme={isNightTheme}
@@ -215,7 +227,7 @@ export function PortalView({
           <article className="group flex flex-col justify-between lg:pl-10">
             <div>
               <div className={`flex items-center justify-between gap-2 text-xs ${muted}`}>
-                <span className={`font-medium tracking-wider ${warmAccent}`}>第二辑 · 深夜纸本手记</span>
+                <span className={`font-medium ${warmAccent}`}>第二辑 · 深夜群聊手记</span>
                 <span className="font-code tabular-nums">
                   {KODOMOSHU_STORIES.length} 篇长篇 · {(kodoTotalChars / 1000).toFixed(1)}k 字
                 </span>
@@ -229,7 +241,7 @@ export function PortalView({
                 <PrintPlate
                   src="/src/assets/images/cover_kodomoshu_notebook_1795929472830.jpg"
                   alt="深夜雨窗前的台灯、摊开的笔记本、热茶与有线耳机"
-                  caption={`图版 02 / 书桌台灯、草稿本与有线耳机（全辑约 ${estimateReadingMinutes(kodoTotalChars)} 分钟）`}
+                  caption={`图版二 / 书桌台灯、草稿本与有线耳机（全辑约 ${estimateReadingMinutes(kodoTotalChars)} 分钟）`}
                   fallbackLabel="二十五时未读"
                   tone="warm"
                   isNightTheme={isNightTheme}
@@ -298,8 +310,8 @@ export function PortalView({
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
-                COMPLETE INDEX · 长篇壹 — 长篇贰拾
+              <p className={`text-xs ${muted}`}>
+                长篇壹 — 长篇贰拾
               </p>
               <h2 className="mt-1 font-editorial text-xl font-semibold sm:text-2xl">
                 子供集全辑篇目总览
@@ -342,14 +354,14 @@ export function PortalView({
         >
           <article className={`md:border-r md:pr-6 flex flex-col justify-between ${ruleColor}`}>
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
-                SPECIAL 01 · VOICE LOG
+              <p className={`font-code text-[11px] ${muted}`}>
+                别册 01 · 语音实录
               </p>
               <h2 className="mt-1.5 font-editorial text-lg font-semibold">
                 猫猫歌房与 6:00 语音条
               </h2>
               <p className={`mt-2 text-xs leading-[1.8] ${muted}`}>
-                附 LV35 头号猫猫清晨六点发进群的 7″ 与 36″ 原始 QQ 语音条截图，可试听清唱旋律与备用机夜间吐槽记录。
+                附头号猫猫清晨六点发进群的 7″ 与 36″ 原始 QQ 语音条截图，可试听清唱旋律与备用机夜间吐槽记录。
               </p>
             </div>
             <button
@@ -364,8 +376,8 @@ export function PortalView({
 
           <article className={`md:border-r md:pr-6 flex flex-col justify-between ${ruleColor}`}>
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
-                SPECIAL 02 · XIUXIAN MOD
+              <p className={`font-code text-[11px] ${muted}`}>
+                别册 02 · 方块山门
               </p>
               <h2 className="mt-1.5 font-editorial text-lg font-semibold">
                 akado赤毒 的 MC 修仙宗门
@@ -386,8 +398,8 @@ export function PortalView({
 
           <article className="flex flex-col justify-between">
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
-                SPECIAL 03 · MEMO ARCHIVE
+              <p className={`font-code text-[11px] ${muted}`}>
+                别册 03 · 手机便签
               </p>
               <h2 className="mt-1.5 font-editorial text-lg font-semibold">
                 血魔 / 亭林 / 遐想 备忘录原稿
@@ -407,35 +419,64 @@ export function PortalView({
           </article>
         </section>
 
-        {/* Quiet Colophon Annex Strip */}
+        {/* Bottom Balanced Two-Column Archive & Appendix Strip */}
         <footer
-          aria-label="机械附录展室"
-          className={`mt-12 border-t pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${ruleColor}`}
+          aria-label="项目资料入口与机械附录"
+          className={`mt-12 border-t pt-7 grid grid-cols-1 gap-8 md:grid-cols-2 ${ruleColor}`}
         >
-          <div className="space-y-1">
-            <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
-              附录展室 · APPENDIX 01
-            </p>
-            <h2 className="font-editorial text-lg font-semibold">
-              90° 十字曲轴 V8 发动机三维运行爆炸图
-            </h2>
-            <p className={`text-xs ${muted}`}>
-              实时滑块曲柄运动 · 透视缸体观察 1-8-4-3-6-5-7-2 四冲程点火 · 运转中动态爆炸拆解与声浪合成
-            </p>
+          <div className={`md:border-r md:pr-8 flex flex-col justify-between gap-4 ${ruleColor}`}>
+            <div className="space-y-1.5">
+              <p className={`font-code text-[11px] ${muted}`}>
+                底层档案 · 需口令进入
+              </p>
+              <h2 className="font-editorial text-lg font-semibold">
+                项目资料、创作 Skill 与 README 文档库
+              </h2>
+              <p className={`text-xs leading-[1.8] ${muted}`}>
+                包含 <code className="font-code">ThreefriendsREADME.md</code>、三人聊天语料研究笔记、<code className="font-code">SKILL.md</code> 创作规则及长篇修订对照稿（入口已设明文口令验证）。
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenVault}
+              className={`inline-flex items-center gap-2 self-start rounded-[2px] border px-4 py-2 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
+                isNightTheme
+                  ? 'border-[#3A352E] text-[#E4DFD5] hover:bg-white/5'
+                  : 'border-[#B8B0A0] text-[#1D1B18] hover:bg-black/5'
+              }`}
+            >
+              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>输入口令进入资料库</span>
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenV8}
-            className={`inline-flex items-center gap-2 rounded-[2px] border px-4 py-2 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto ${
-              isNightTheme
-                ? 'border-[#3A3E4A] text-[#E4E7EE] hover:bg-white/5'
-                : 'border-[#B8B0A0] text-[#1D1B18] hover:bg-black/5'
-            }`}
-          >
-            <span>前往 V8 发动机页面</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          <div className="flex flex-col justify-between gap-4">
+            <div className="space-y-1.5">
+              <p className={`font-code text-[11px] ${muted}`}>
+                机械附录 · 三维模型
+              </p>
+              <h2 className="font-editorial text-lg font-semibold">
+                90° 十字曲轴 V8 发动机三维运行爆炸图
+              </h2>
+              <p className={`text-xs leading-[1.8] ${muted}`}>
+                实时滑块曲柄运动 · 透视缸体观察 1-8-4-3-6-5-7-2 四冲程点火 · 运转中动态爆炸拆解与声浪合成。
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenV8}
+              className={`inline-flex items-center gap-2 self-start rounded-[2px] border px-4 py-2 text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
+                isNightTheme
+                  ? 'border-[#3A3E4A] text-[#E4E7EE] hover:bg-white/5'
+                  : 'border-[#B8B0A0] text-[#1D1B18] hover:bg-black/5'
+              }`}
+            >
+              <span>前往 V8 发动机页面</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </footer>
       </div>
     </main>

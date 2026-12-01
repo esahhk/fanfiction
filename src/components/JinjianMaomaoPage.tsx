@@ -87,8 +87,8 @@ export function JinjianMaomaoPage({
       <header className={`sticky top-0 z-20 border-b backdrop-blur-xs ${barBg}`}>
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="min-w-0">
-            <p className={`truncate font-code text-[10.5px] uppercase tracking-widest ${muted}`}>
-              STANDALONE COUPLE CHAPTER · 烬缄 × 猫猫
+            <p className={`truncate text-[11px] ${muted}`}>
+              独立番外单页 · 烬缄 × 猫猫
             </p>
             <p className="truncate font-editorial text-sm font-semibold sm:text-base">
               {JINJIAN_MAOMAO_CHAPTER.title}

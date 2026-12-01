@@ -22,8 +22,8 @@ export function CharacterRosterView({
       <div className="mx-auto max-w-6xl px-4 py-10 pb-24 sm:px-6 lg:px-8 lg:py-14">
         <header className={`flex flex-wrap items-end justify-between gap-6 border-b-2 pb-8 ${borderCol}`}>
           <div className="max-w-2xl">
-            <p className={`font-code text-[11px] uppercase tracking-widest ${mutedText}`}>
-              ROSTER · 十四位群成员档案
+            <p className={`font-code text-xs ${mutedText}`}>
+              群成员档案 · 十四人
             </p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
               子供集成员录

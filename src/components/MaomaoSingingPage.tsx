@@ -169,8 +169,8 @@ export function MaomaoSingingPage({
 
           <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
-                AUDIO EXHIBIT · LV35 头号猫猫 · 06:00 VOICE LOGS
+              <p className={`font-code text-xs ${muted}`}>
+                头号猫猫 · 清晨六点语音存盘
               </p>
               <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
                 猫猫歌房与六点整语音条存档

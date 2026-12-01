@@ -83,9 +83,14 @@ class CatSingingSynth {
   private stopTimer: number | null = null;
   private noteTimers: number[] = [];
   private onStateChange?: (clipId: string | null) => void;
+  private onBeforePlay?: () => void;
 
   setStateListener(cb?: (clipId: string | null) => void) {
     this.onStateChange = cb;
+  }
+
+  setOnBeforePlay(cb?: () => void) {
+    this.onBeforePlay = cb;
   }
 
   private ensureContext() {
@@ -174,6 +179,7 @@ class CatSingingSynth {
     const spec = CAT_CLIPS.find((c) => c.id === clipId);
     if (!spec) return null;
 
+    this.onBeforePlay?.();
     this.ensureContext();
     if (!this.ctx) return null;
 

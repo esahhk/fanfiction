@@ -32,6 +32,12 @@ export function UpdatesPage({
 
   const systemUpdates: SystemUpdateNote[] = [
     {
+      time: '2026-12-01 10:15',
+      title: '播放器交互升级、项目资料口令库上线，全站文笔与版面复查',
+      reflection:
+        '补全了播放器的列表/单曲/随机三种循环模式、拖拽进度条防抖与断点重试逻辑；在封面下方开通了「项目资料与 Skill 库」入口（口令 pjsk，明文说明已同步写进 ThreefriendsREADME.md 并收进库中）；同时把全站页面里偏生硬的英文装饰标签换成顺口的中文标注，也把早期几篇《子供集》里偏长的百字对话框和套话重新揉顺了一遍。',
+    },
+    {
       time: '2026-12-01 09:45',
       title: '基于真实聊天语料校准《长篇拾玖》《长篇贰拾》与《长篇壹》早期片段',
       reflection:
@@ -107,11 +113,11 @@ export function UpdatesPage({
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
-                COLOPHON · 更新记录与执笔手记
+              <p className={`text-xs ${muted}`}>
+                编后记与每篇手记
               </p>
               <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
-                编后记与每篇更新录
+                更新记录与执笔手记
               </h1>
             </div>
             <div className={`font-code text-xs tabular-nums ${muted}`}>
@@ -139,8 +145,8 @@ export function UpdatesPage({
             </div>
 
             <div className={`border-t pt-4 ${borderCol}`}>
-              <p className={`font-code text-[11px] uppercase tracking-wider ${muted}`}>
-                STANDALONE CHAPTER
+              <p className={`text-xs ${muted}`}>
+                独立单章番外
               </p>
               <a
                 href="/?page=jinjian-maomao"

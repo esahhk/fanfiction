@@ -353,8 +353,8 @@ export function CollectionReader({
         <aside className={`${mobileTocOpen ? 'block' : 'hidden'} lg:block`}>
           <div className="lg:sticky lg:top-20 space-y-5">
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-wider ${mutedText}`}>
-                {isAi ? 'VOL.01 / 档案室冷调' : 'VOL.02 / 深夜纸本手记'}
+              <p className={`font-code text-[11px] tracking-wide ${mutedText}`}>
+                {isAi ? '第一辑 · 档案室冷调' : '第二辑 · 深夜纸本手记'}
               </p>
               <h2 className="mt-1.5 font-editorial text-lg font-semibold leading-snug">
                 {story.title}

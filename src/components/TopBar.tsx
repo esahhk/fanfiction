@@ -11,6 +11,7 @@ export type ActivePage =
   | 'akado-mc'
   | 'memos'
   | 'updates'
+  | 'vault'
   | 'v8'
   | 'jinjian-maomao';
 
@@ -30,6 +31,7 @@ const ANNEX_PAGES: { id: ActivePage; label: string; desc: string }[] = [
   { id: 'maomao-singing', label: '猫猫歌房', desc: '6:00 语音条与试唱' },
   { id: 'akado-mc', label: 'MC修仙', desc: '和平建筑宗门施工图' },
   { id: 'memos', label: '备忘录', desc: '三人手机原稿档案' },
+  { id: 'vault', label: '资料库', desc: 'Skill 与全套文稿（口令）' },
   { id: 'v8', label: 'V8展室', desc: '十字曲轴三维爆炸图' },
 ];
 
@@ -125,8 +127,8 @@ export function TopBar({
           className="flex items-baseline gap-2.5 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <span className="font-editorial text-lg font-semibold tracking-tight">夜航文库</span>
-          <span className={`hidden sm:inline font-code text-[11px] tracking-wider ${mutedText}`}>
-            VOL.02
+          <span className={`hidden sm:inline text-xs ${mutedText}`}>
+            同人阅读室
           </span>
         </button>
 

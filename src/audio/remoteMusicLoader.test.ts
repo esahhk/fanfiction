@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   parseMusicConfigScript,
   REMOTE_MUSIC_BASE_URL,
+  REMOTE_MUSIC_CDN_BASE_URL,
   resolveRemoteTrackUrl,
 } from './remoteMusicLoader';
 
@@ -26,7 +27,7 @@ test('resolveRemoteTrackUrl preserves full absolute HTTP(S) URLs untouched', () 
   assert.equal(resolveRemoteTrackUrl(full), full);
 });
 
-test('parseMusicConfigScript parses window.MUSIC_TRACKS cleanly with resolved remote URLs', () => {
+test('parseMusicConfigScript parses window.MUSIC_TRACKS cleanly with resolved remote & fallback URLs', () => {
   const sampleConfig = `window.MUSIC_TRACKS = [
     { id: 'bug', title: 'bug', artist: '25時、ナイトコードで', src: '/music/bug.m4a' },
     { id: 'decor', title: '装饰', artist: '25時、ナイトコードで', src: '/music/decor.m4a' }
@@ -38,6 +39,11 @@ test('parseMusicConfigScript parses window.MUSIC_TRACKS cleanly with resolved re
   assert.equal(tracks[0].title, 'bug');
   assert.equal(tracks[0].artist, '25時、ナイトコードで');
   assert.equal(tracks[0].resolvedUrl, `${REMOTE_MUSIC_BASE_URL}bug.m4a`);
+  assert.equal(tracks[0].fallbackUrl, `${REMOTE_MUSIC_CDN_BASE_URL}bug.m4a`);
   assert.equal(tracks[1].title, '装饰');
   assert.equal(tracks[1].resolvedUrl, `${REMOTE_MUSIC_BASE_URL}decor.m4a`);
+
+  const cdnTracks = parseMusicConfigScript(sampleConfig, REMOTE_MUSIC_CDN_BASE_URL);
+  assert.equal(cdnTracks[0].resolvedUrl, `${REMOTE_MUSIC_CDN_BASE_URL}bug.m4a`);
+  assert.equal(cdnTracks[0].fallbackUrl, `${REMOTE_MUSIC_BASE_URL}bug.m4a`);
 });

@@ -4,6 +4,7 @@ export interface RemoteMusicTrack {
   artist: string;
   src: string;
   resolvedUrl: string;
+  fallbackUrl?: string;
 }
 
 export const REMOTE_MUSIC_CONFIG_RAW_URL =
@@ -20,7 +21,7 @@ export const REMOTE_MUSIC_CDN_BASE_URL =
 
 /**
  * Resolves a track `src` entry from esahhk/newwebsite/music/config.js
- * into an absolute raw URL pointing at the external GitHub music repository,
+ * into an absolute raw/CDN URL pointing at the external GitHub music repository,
  * without ever resolving `/music/...` against the current app origin.
  */
 export function resolveRemoteTrackUrl(
@@ -39,6 +40,37 @@ export function resolveRemoteTrackUrl(
     rel = rel.slice('music/'.length);
   }
   return `${normalizedBase}${rel}`;
+}
+
+function normalizeTrackList(
+  rawList: unknown[],
+  primaryBaseUrl: string,
+  alternateBaseUrl: string
+): RemoteMusicTrack[] {
+  return rawList
+    .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
+    .map((item, idx) => {
+      const src = typeof item.src === 'string' ? item.src : '';
+      const id =
+        typeof item.id === 'string' && item.id.trim()
+          ? item.id.trim()
+          : `remote-track-${idx}`;
+      const title =
+        typeof item.title === 'string' && item.title.trim() ? item.title.trim() : id;
+      const artist =
+        typeof item.artist === 'string' && item.artist.trim() ? item.artist.trim() : '未知艺术家';
+      const resolvedUrl = resolveRemoteTrackUrl(src, primaryBaseUrl);
+      const alternate = resolveRemoteTrackUrl(src, alternateBaseUrl);
+      return {
+        id,
+        title,
+        artist,
+        src,
+        resolvedUrl,
+        fallbackUrl: alternate && alternate !== resolvedUrl ? alternate : undefined,
+      };
+    })
+    .filter((track) => Boolean(track.resolvedUrl));
 }
 
 /**
@@ -63,27 +95,9 @@ export function parseMusicConfigScript(
       throw new Error('config.js 未导出有效的 window.MUSIC_TRACKS 数组');
     }
 
-    return rawList
-      .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
-      .map((item, idx) => {
-        const src = typeof item.src === 'string' ? item.src : '';
-        const id =
-          typeof item.id === 'string' && item.id.trim()
-            ? item.id.trim()
-            : `remote-track-${idx}`;
-        const title =
-          typeof item.title === 'string' && item.title.trim() ? item.title.trim() : id;
-        const artist =
-          typeof item.artist === 'string' && item.artist.trim() ? item.artist.trim() : '未知艺术家';
-        return {
-          id,
-          title,
-          artist,
-          src,
-          resolvedUrl: resolveRemoteTrackUrl(src, baseUrl),
-        };
-      })
-      .filter((track) => Boolean(track.resolvedUrl));
+    const alternateBase =
+      baseUrl === REMOTE_MUSIC_CDN_BASE_URL ? REMOTE_MUSIC_BASE_URL : REMOTE_MUSIC_CDN_BASE_URL;
+    return normalizeTrackList(rawList, baseUrl, alternateBase);
   } catch (err) {
     throw new Error(
       `解析远程 music/config.js 失败：${err instanceof Error ? err.message : String(err)}`
@@ -91,12 +105,20 @@ export function parseMusicConfigScript(
   }
 }
 
-function loadConfigViaScriptTag(url: string): Promise<RemoteMusicTrack[]> {
+function loadConfigViaScriptTag(
+  url: string,
+  primaryBaseUrl: string,
+  alternateBaseUrl: string
+): Promise<RemoteMusicTrack[]> {
   return new Promise((resolve, reject) => {
     if (typeof document === 'undefined') {
       reject(new Error('当前环境不支持 script 标签加载'));
       return;
     }
+
+    const win = window as unknown as { MUSIC_TRACKS?: unknown };
+    const previousTracks = win.MUSIC_TRACKS;
+    win.MUSIC_TRACKS = undefined;
 
     const script = document.createElement('script');
     script.src = url;
@@ -106,40 +128,21 @@ function loadConfigViaScriptTag(url: string): Promise<RemoteMusicTrack[]> {
       script.onload = null;
       script.onerror = null;
       script.remove();
+      if (previousTracks === undefined) {
+        delete win.MUSIC_TRACKS;
+      } else {
+        win.MUSIC_TRACKS = previousTracks;
+      }
     };
 
     script.onload = () => {
       try {
-        const win = window as unknown as { MUSIC_TRACKS?: unknown[] };
         if (!Array.isArray(win.MUSIC_TRACKS)) {
           cleanup();
           reject(new Error('CDN config.js 加载完成但缺少 window.MUSIC_TRACKS'));
           return;
         }
-        const tracks = win.MUSIC_TRACKS.filter(
-          (item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object'
-        )
-          .map((item, idx) => {
-            const src = typeof item.src === 'string' ? item.src : '';
-            const id =
-              typeof item.id === 'string' && item.id.trim()
-                ? item.id.trim()
-                : `remote-track-${idx}`;
-            const title =
-              typeof item.title === 'string' && item.title.trim() ? item.title.trim() : id;
-            const artist =
-              typeof item.artist === 'string' && item.artist.trim()
-                ? item.artist.trim()
-                : '未知艺术家';
-            return {
-              id,
-              title,
-              artist,
-              src,
-              resolvedUrl: resolveRemoteTrackUrl(src, REMOTE_MUSIC_BASE_URL),
-            };
-          })
-          .filter((t) => Boolean(t.resolvedUrl));
+        const tracks = normalizeTrackList(win.MUSIC_TRACKS, primaryBaseUrl, alternateBaseUrl);
         cleanup();
         resolve(tracks);
       } catch (err) {
@@ -161,9 +164,6 @@ export async function fetchRemoteMusicConfig(): Promise<{
   tracks: RemoteMusicTrack[];
   configUrl: string;
 }> {
-  // Primary: direct CORS fetch of raw.githubusercontent.com/esahhk/newwebsite/main/music/config.js
-  // (raw.githubusercontent.com serves text/plain + nosniff, so fetch + sandbox parse works cleanly
-  // without triggering browser strict MIME script blocking).
   try {
     const res = await fetch(REMOTE_MUSIC_CONFIG_RAW_URL, { cache: 'no-cache' });
     if (!res.ok) {
@@ -173,9 +173,23 @@ export async function fetchRemoteMusicConfig(): Promise<{
     const tracks = parseMusicConfigScript(text, REMOTE_MUSIC_BASE_URL);
     return { tracks, configUrl: REMOTE_MUSIC_CONFIG_RAW_URL };
   } catch (rawErr) {
-    // Fallback: jsDelivr serves application/javascript for script or fetch loading
     try {
-      const tracks = await loadConfigViaScriptTag(REMOTE_MUSIC_CONFIG_CDN_URL);
+      const cdnRes = await fetch(REMOTE_MUSIC_CONFIG_CDN_URL, { cache: 'no-cache' });
+      if (cdnRes.ok) {
+        const text = await cdnRes.text();
+        const tracks = parseMusicConfigScript(text, REMOTE_MUSIC_CDN_BASE_URL);
+        return { tracks, configUrl: REMOTE_MUSIC_CONFIG_CDN_URL };
+      }
+    } catch {
+      // fall through to script tag fallback
+    }
+
+    try {
+      const tracks = await loadConfigViaScriptTag(
+        REMOTE_MUSIC_CONFIG_CDN_URL,
+        REMOTE_MUSIC_CDN_BASE_URL,
+        REMOTE_MUSIC_BASE_URL
+      );
       return { tracks, configUrl: REMOTE_MUSIC_CONFIG_CDN_URL };
     } catch {
       throw rawErr;

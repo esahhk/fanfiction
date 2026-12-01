@@ -4,6 +4,7 @@ import { AkadoMcPage } from './components/AkadoMcPage';
 import { AudioPanel } from './components/AudioPanel';
 import { CharacterRosterView } from './components/CharacterRosterView';
 import { CollectionReader } from './components/CollectionReader';
+import { DocsVaultPage } from './components/DocsVaultPage';
 import { JinjianMaomaoPage } from './components/JinjianMaomaoPage';
 import { MaomaoSingingPage } from './components/MaomaoSingingPage';
 import { MemosArchivePage } from './components/MemosArchivePage';
@@ -39,6 +40,7 @@ export default function App() {
       if (pageParam === 'akado-mc') return 'akado-mc';
       if (pageParam === 'memos') return 'memos';
       if (pageParam === 'characters') return 'characters';
+      if (pageParam === 'vault') return 'vault';
       if (pageParam === 'jinjian-maomao') return 'jinjian-maomao';
     }
     return initialRoute.view === 'reader' ? initialRoute.collection : 'portal';
@@ -111,7 +113,7 @@ export default function App() {
     void unifiedPlayer.loadRemoteConfig();
     return () => {
       unsubscribe();
-      unifiedPlayer.destroy();
+      unifiedPlayer.pause();
     };
   }, []);
 
@@ -171,6 +173,7 @@ export default function App() {
         page === 'maomao-singing' ||
         page === 'akado-mc' ||
         page === 'memos' ||
+        page === 'vault' ||
         page === 'jinjian-maomao'
       ) {
         setActivePage(page);
@@ -221,9 +224,11 @@ export default function App() {
           onSelectTrack={(key) => unifiedPlayer.selectTrack(key, true)}
           onPrev={() => unifiedPlayer.prev()}
           onNext={() => unifiedPlayer.next()}
+          onCyclePlayMode={() => unifiedPlayer.cyclePlayMode()}
           onSeek={(sec) => unifiedPlayer.seekTo(sec)}
           onChangeVolume={(vol) => unifiedPlayer.setVolume(vol)}
           onRetryConfig={() => void unifiedPlayer.loadRemoteConfig(true)}
+          onRetryCurrent={() => unifiedPlayer.retryCurrent()}
         />
       </>
     );
@@ -252,6 +257,7 @@ export default function App() {
           onOpenMemos={() => handleNavigate('memos')}
           onOpenUpdates={() => handleNavigate('updates')}
           onOpenV8={() => handleNavigate('v8')}
+          onOpenVault={() => handleNavigate('vault')}
         />
       )}
 
@@ -326,6 +332,13 @@ export default function App() {
         />
       )}
 
+      {activePage === 'vault' && (
+        <DocsVaultPage
+          isNightTheme={isNightTheme}
+          onBackToPortal={() => setActivePage('portal')}
+        />
+      )}
+
       {activePage === 'v8' && <V8EnginePage isNightTheme={isNightTheme} />}
 
       {activePage !== 'v8' && (
@@ -336,9 +349,11 @@ export default function App() {
           onSelectTrack={(key) => unifiedPlayer.selectTrack(key, true)}
           onPrev={() => unifiedPlayer.prev()}
           onNext={() => unifiedPlayer.next()}
+          onCyclePlayMode={() => unifiedPlayer.cyclePlayMode()}
           onSeek={(sec) => unifiedPlayer.seekTo(sec)}
           onChangeVolume={(vol) => unifiedPlayer.setVolume(vol)}
           onRetryConfig={() => void unifiedPlayer.loadRemoteConfig(true)}
+          onRetryCurrent={() => unifiedPlayer.retryCurrent()}
         />
       )}
     </div>

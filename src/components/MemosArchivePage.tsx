@@ -202,8 +202,8 @@ export function MemosArchivePage({
 
           <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
-                MEMO MANUSCRIPTS · 血魔 / 亭林 / 遐想 三人手机备忘录原件
+              <p className={`font-code text-xs ${muted}`}>
+                手机便签原件 · 血魔 / 亭林 / 遐想
               </p>
               <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
                 深夜备忘录写文馆
@@ -333,8 +333,8 @@ export function MemosArchivePage({
           className={`mt-10 border-t-2 pt-10 grid grid-cols-1 gap-8 lg:grid-cols-[5fr_7fr] ${borderCol}`}
         >
           <div>
-            <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
-              LOCAL SCRATCHPAD · 备忘录试验栏
+            <p className={`font-code text-xs ${muted}`}>
+              随手草稿 · 存于本地浏览器
             </p>
             <h2 className="mt-2 font-editorial text-2xl font-semibold">也写一段手机便签存着</h2>
             <p className={`mt-2 text-xs leading-relaxed ${muted}`}>

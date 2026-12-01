@@ -195,8 +195,8 @@ export function AkadoMcPage({
 
           <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className={`font-code text-[11px] uppercase tracking-widest ${muted}`}>
-                MINECRAFT XIUXIAN MOD · 和平建造宗门《子供宗》
+              <p className={`font-code text-xs ${muted}`}>
+                方块修仙存档 · 和平建造宗门《子供宗》
               </p>
               <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
                 akado赤毒 的 MC 修仙模组工坊

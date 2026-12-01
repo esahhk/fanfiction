@@ -35,6 +35,12 @@
 3. 写双人戏或三人同场戏前，务必对照 [`relationships/interactions.md`](relationships/interactions.md) 与 [`references/character-contrast.md`](references/character-contrast.md) 核验谁起头、谁接茬、谁打断、谁沉默。
 4. 若要核对《长篇拾玖》《长篇贰拾》（以及附带复查的《长篇壹》早期OOC片段）具体修改逻辑，可直接阅读 [`analysis/revision-report.md`](analysis/revision-report.md)。
 
+## 站内阅读入口与访问口令
+
+- 网页主页面（封面）下方已设置 **「项目资料与 Skill 库」** 入口（访问路径：`/?page=vault`）。
+- 进入资料库需要输入明文口令：**`pjsk`**（仅用于区分阅读室与底层写作档案，不做额外加密限制）。
+- 本文件 `ThreefriendsREADME.md` 以及 `SKILL.md`、人物档案、关系文档、语言参考、修订报告和完整扩写文稿，均已全部收录于该入口内供在线查阅。
+
 ## 同步说明
 
 `novels/novel-1-expanded.md`（《长篇拾玖》）与 `novels/novel-2-expanded.md`（《长篇贰拾》）的修订扩写成果已同步回填至前端阅读器数据模块 `src/data/kodomoshu/stories19to20.ts`，并对 `src/data/kodomoshu/stories1to4.ts` 中被真实聊天气泡直接点出过 OOC 的经典片段一并完成了口吻修正。
