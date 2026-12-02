@@ -1,4 +1,5 @@
 import type { Story } from '../types/story';
+import { AI_STORIES_EXTRA } from './aiStoriesExtra';
 
 export const AI_STORIES: Story[] = [
   {
@@ -837,4 +838,5 @@ export const AI_STORIES: Story[] = [
       },
     ],
   },
+  ...AI_STORIES_EXTRA,
 ];

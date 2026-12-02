@@ -1,19 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { unifiedPlayer, type UnifiedPlayerSnapshot } from './audio/unifiedPlayer';
-import { AkadoMcPage } from './components/AkadoMcPage';
 import { AudioPanel } from './components/AudioPanel';
-import { CharacterRosterView } from './components/CharacterRosterView';
 import { CollectionReader } from './components/CollectionReader';
-import { DocsVaultPage } from './components/DocsVaultPage';
-import { JinjianMaomaoPage } from './components/JinjianMaomaoPage';
-import { MaomaoSingingPage } from './components/MaomaoSingingPage';
-import { MemosArchivePage } from './components/MemosArchivePage';
 import { PortalView } from './components/PortalView';
+import { SearchModal } from './components/SearchModal';
 import { TopBar, type ActivePage } from './components/TopBar';
-import { UpdatesPage } from './components/UpdatesPage';
-import { V8EnginePage } from './components/V8EnginePage';
 import { AI_STORIES } from './data/aiStories';
-import { KODOMOSHU_STORIES } from './data/kodomoshuStories';
+import { KODOMOSHU_CHARACTERS, KODOMOSHU_STORIES } from './data/kodomoshuStories';
 import type { CollectionId } from './types/story';
 import {
   deserializeReadingPosition,
@@ -21,8 +14,49 @@ import {
   serializeReadingPosition,
 } from './utils/readerUtils';
 
+// Route-level code splitting for heavy secondary annexes & 3D canvas
+const CharacterRosterView = lazy(() =>
+  import('./components/CharacterRosterView').then((m) => ({ default: m.CharacterRosterView }))
+);
+const MemberSpacePage = lazy(() =>
+  import('./components/MemberSpacePage').then((m) => ({ default: m.MemberSpacePage }))
+);
+const MaomaoSingingPage = lazy(() =>
+  import('./components/MaomaoSingingPage').then((m) => ({ default: m.MaomaoSingingPage }))
+);
+const AkadoMcPage = lazy(() =>
+  import('./components/AkadoMcPage').then((m) => ({ default: m.AkadoMcPage }))
+);
+const MemosArchivePage = lazy(() =>
+  import('./components/MemosArchivePage').then((m) => ({ default: m.MemosArchivePage }))
+);
+const UpdatesPage = lazy(() =>
+  import('./components/UpdatesPage').then((m) => ({ default: m.UpdatesPage }))
+);
+const DocsVaultPage = lazy(() =>
+  import('./components/DocsVaultPage').then((m) => ({ default: m.DocsVaultPage }))
+);
+const V8EnginePage = lazy(() =>
+  import('./components/V8EnginePage').then((m) => ({ default: m.V8EnginePage }))
+);
+const JinjianMaomaoPage = lazy(() =>
+  import('./components/JinjianMaomaoPage').then((m) => ({ default: m.JinjianMaomaoPage }))
+);
+
 const STORAGE_KEY = 'yehang_reading_position_v1';
 const NIGHT_MODE_KEY = 'yehang_night_mode_v1';
+
+function RouteFallback({ isNightTheme }: { isNightTheme: boolean }) {
+  return (
+    <div
+      className={`min-h-[calc(100vh-3.5rem)] flex items-center justify-center text-xs ${
+        isNightTheme ? 'bg-[#141311] text-[#969086]' : 'bg-[#F4EFE6] text-[#6B655B]'
+      }`}
+    >
+      正在翻开页面…
+    </div>
+  );
+}
 
 export default function App() {
   const initialRoute = parseInitialRoute(
@@ -40,12 +74,24 @@ export default function App() {
       if (pageParam === 'akado-mc') return 'akado-mc';
       if (pageParam === 'memos') return 'memos';
       if (pageParam === 'characters') return 'characters';
+      if (pageParam === 'member') return 'member';
       if (pageParam === 'vault') return 'vault';
       if (pageParam === 'jinjian-maomao') return 'jinjian-maomao';
     }
     return initialRoute.view === 'reader' ? initialRoute.collection : 'portal';
   });
 
+  const [activeMemberId, setActiveMemberId] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const idParam = new URLSearchParams(window.location.search).get('id');
+      if (idParam && KODOMOSHU_CHARACTERS.some((c) => c.id === idParam)) {
+        return idParam;
+      }
+    }
+    return KODOMOSHU_CHARACTERS[0].id;
+  });
+
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activeCollection, setActiveCollection] = useState<CollectionId>(initialRoute.collection);
 
   const [aiPosition, setAiPosition] = useState<{ storyId: string; chapterId: string }>({
@@ -77,12 +123,25 @@ export default function App() {
     }
   }, [isNightTheme]);
 
+  // Global keyboard shortcut Ctrl+K / Cmd+K for search
+  useEffect(() => {
+    if (activePage === 'jinjian-maomao') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activePage]);
+
   // Reset scroll offset cleanly when switching pages
   useEffect(() => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
-  }, [activePage]);
+  }, [activePage, activeMemberId]);
 
   // Restore saved reading position on first mount if no query parameter overrode it
   useEffect(() => {
@@ -129,7 +188,7 @@ export default function App() {
   }, []);
 
   const handleEnterCollection = useCallback(
-    (collection: CollectionId, storyId?: string) => {
+    (collection: CollectionId, storyId?: string, chapterId?: string) => {
       setActiveCollection(collection);
       setActivePage(collection);
 
@@ -138,11 +197,13 @@ export default function App() {
           ? AI_STORIES.find((s) => s.id === storyId) ?? AI_STORIES[0]
           : AI_STORIES.find((s) => s.id === aiPosition.storyId) ?? AI_STORIES[0];
         const targetChapterId =
-          storyId && targetStory.id === storyId
-            ? targetStory.chapters[0].id
-            : aiPosition.storyId === targetStory.id
-              ? aiPosition.chapterId
-              : targetStory.chapters[0].id;
+          chapterId && targetStory.chapters.some((c) => c.id === chapterId)
+            ? chapterId
+            : storyId && targetStory.id === storyId
+              ? targetStory.chapters[0].id
+              : aiPosition.storyId === targetStory.id
+                ? aiPosition.chapterId
+                : targetStory.chapters[0].id;
         setAiPosition({ storyId: targetStory.id, chapterId: targetChapterId });
         persistPosition('ai', targetStory.id, targetChapterId);
         unifiedPlayer.setDefaultLofiTrackIfIdle('rainy_desk');
@@ -151,11 +212,13 @@ export default function App() {
           ? KODOMOSHU_STORIES.find((s) => s.id === storyId) ?? KODOMOSHU_STORIES[0]
           : KODOMOSHU_STORIES.find((s) => s.id === kodoPosition.storyId) ?? KODOMOSHU_STORIES[0];
         const targetChapterId =
-          storyId && targetStory.id === storyId
-            ? targetStory.chapters[0].id
-            : kodoPosition.storyId === targetStory.id
-              ? kodoPosition.chapterId
-              : targetStory.chapters[0].id;
+          chapterId && targetStory.chapters.some((c) => c.id === chapterId)
+            ? chapterId
+            : storyId && targetStory.id === storyId
+              ? targetStory.chapters[0].id
+              : kodoPosition.storyId === targetStory.id
+                ? kodoPosition.chapterId
+                : targetStory.chapters[0].id;
         setKodoPosition({ storyId: targetStory.id, chapterId: targetChapterId });
         persistPosition('kodomoshu', targetStory.id, targetChapterId);
         unifiedPlayer.setDefaultLofiTrackIfIdle('midnight_room');
@@ -174,6 +237,7 @@ export default function App() {
         page === 'akado-mc' ||
         page === 'memos' ||
         page === 'vault' ||
+        page === 'member' ||
         page === 'jinjian-maomao'
       ) {
         setActivePage(page);
@@ -188,6 +252,14 @@ export default function App() {
     },
     [handleEnterCollection]
   );
+
+  const handleOpenMemberRoom = useCallback((memberId: string) => {
+    const valid = KODOMOSHU_CHARACTERS.some((c) => c.id === memberId)
+      ? memberId
+      : KODOMOSHU_CHARACTERS[0].id;
+    setActiveMemberId(valid);
+    setActivePage('member');
+  }, []);
 
   const handleSelectStoryChapter = useCallback(
     (storyId: string, chapterId: string) => {
@@ -212,7 +284,7 @@ export default function App() {
   // Standalone locked couple chapter route: no TopBar and no path back to main website
   if (activePage === 'jinjian-maomao') {
     return (
-      <>
+      <Suspense fallback={<RouteFallback isNightTheme={isNightTheme} />}>
         <JinjianMaomaoPage
           isNightTheme={isNightTheme}
           onToggleNightTheme={handleToggleNightTheme}
@@ -230,7 +302,7 @@ export default function App() {
           onRetryConfig={() => void unifiedPlayer.loadRemoteConfig(true)}
           onRetryCurrent={() => unifiedPlayer.retryCurrent()}
         />
-      </>
+      </Suspense>
     );
   }
 
@@ -245,6 +317,7 @@ export default function App() {
         onNavigate={handleNavigate}
         onToggleNightTheme={handleToggleNightTheme}
         onToggleMusic={() => void unifiedPlayer.toggle()}
+        onOpenSearch={() => setSearchOpen(true)}
       />
 
       {activePage === 'portal' && (
@@ -252,6 +325,8 @@ export default function App() {
           isNightTheme={isNightTheme}
           onSelectCollection={handleEnterCollection}
           onOpenCharacters={() => handleNavigate('characters')}
+          onOpenMemberRoom={handleOpenMemberRoom}
+          onOpenSearch={() => setSearchOpen(true)}
           onOpenMaomaoSinging={() => handleNavigate('maomao-singing')}
           onOpenAkadoMc={() => handleNavigate('akado-mc')}
           onOpenMemos={() => handleNavigate('memos')}
@@ -291,55 +366,82 @@ export default function App() {
         />
       )}
 
-      {activePage === 'characters' && (
-        <CharacterRosterView
-          isDarkTheme={isNightTheme}
-          onBackToStories={() => handleEnterCollection('kodomoshu')}
-          onBackToPortal={() => setActivePage('portal')}
-        />
-      )}
+      <Suspense fallback={<RouteFallback isNightTheme={isNightTheme} />}>
+        {activePage === 'characters' && (
+          <CharacterRosterView
+            isDarkTheme={isNightTheme}
+            onBackToStories={() => handleEnterCollection('kodomoshu')}
+            onBackToPortal={() => setActivePage('portal')}
+            onOpenMemberRoom={handleOpenMemberRoom}
+          />
+        )}
 
-      {activePage === 'maomao-singing' && (
-        <MaomaoSingingPage
-          isNightTheme={isNightTheme}
-          onBackToPortal={() => setActivePage('portal')}
-          onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-11')}
-        />
-      )}
+        {activePage === 'member' && (
+          <MemberSpacePage
+            memberId={activeMemberId}
+            isNightTheme={isNightTheme}
+            onSelectMember={handleOpenMemberRoom}
+            onBackToRoster={() => handleNavigate('characters')}
+            onBackToPortal={() => setActivePage('portal')}
+            onNavigatePage={handleNavigate}
+            onOpenStory={(storyId) => handleEnterCollection('kodomoshu', storyId)}
+            onOpenSearch={() => setSearchOpen(true)}
+          />
+        )}
 
-      {activePage === 'akado-mc' && (
-        <AkadoMcPage
-          isNightTheme={isNightTheme}
-          onBackToPortal={() => setActivePage('portal')}
-          onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-12')}
-        />
-      )}
+        {activePage === 'maomao-singing' && (
+          <MaomaoSingingPage
+            isNightTheme={isNightTheme}
+            onBackToPortal={() => setActivePage('portal')}
+            onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-11')}
+          />
+        )}
 
-      {activePage === 'memos' && (
-        <MemosArchivePage
-          isNightTheme={isNightTheme}
-          onBackToPortal={() => setActivePage('portal')}
-          onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-10')}
-        />
-      )}
+        {activePage === 'akado-mc' && (
+          <AkadoMcPage
+            isNightTheme={isNightTheme}
+            onBackToPortal={() => setActivePage('portal')}
+            onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-12')}
+          />
+        )}
 
-      {activePage === 'updates' && (
-        <UpdatesPage
-          isNightTheme={isNightTheme}
-          onOpenStory={(col, id) => handleEnterCollection(col, id)}
-          onOpenV8={() => handleNavigate('v8')}
-          onBackToPortal={() => setActivePage('portal')}
-        />
-      )}
+        {activePage === 'memos' && (
+          <MemosArchivePage
+            isNightTheme={isNightTheme}
+            onBackToPortal={() => setActivePage('portal')}
+            onOpenStory={() => handleEnterCollection('kodomoshu', 'kodo-story-10')}
+          />
+        )}
 
-      {activePage === 'vault' && (
-        <DocsVaultPage
-          isNightTheme={isNightTheme}
-          onBackToPortal={() => setActivePage('portal')}
-        />
-      )}
+        {activePage === 'updates' && (
+          <UpdatesPage
+            isNightTheme={isNightTheme}
+            onOpenStory={(col, id) => handleEnterCollection(col, id)}
+            onOpenV8={() => handleNavigate('v8')}
+            onBackToPortal={() => setActivePage('portal')}
+          />
+        )}
 
-      {activePage === 'v8' && <V8EnginePage isNightTheme={isNightTheme} />}
+        {activePage === 'vault' && (
+          <DocsVaultPage
+            isNightTheme={isNightTheme}
+            onBackToPortal={() => setActivePage('portal')}
+          />
+        )}
+
+        {activePage === 'v8' && <V8EnginePage isNightTheme={isNightTheme} />}
+      </Suspense>
+
+      <SearchModal
+        isOpen={searchOpen}
+        isNightTheme={isNightTheme}
+        onClose={() => setSearchOpen(false)}
+        onJumpToStoryChapter={(collection, storyId, chapterId) =>
+          handleEnterCollection(collection, storyId, chapterId)
+        }
+        onOpenMemberRoom={handleOpenMemberRoom}
+        onOpenAnnexPage={(page) => handleNavigate(page)}
+      />
 
       {activePage !== 'v8' && (
         <AudioPanel

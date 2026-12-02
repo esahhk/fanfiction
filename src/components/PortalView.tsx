@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, KeyRound } from 'lucide-react';
+import { ArrowRight, BookOpen, KeyRound, Search } from 'lucide-react';
 import { useState } from 'react';
 import { AI_STORIES } from '../data/aiStories';
 import { KODOMOSHU_CHARACTERS, KODOMOSHU_STORIES } from '../data/kodomoshuStories';
@@ -9,6 +9,8 @@ interface PortalViewProps {
   isNightTheme: boolean;
   onSelectCollection: (collection: CollectionId, storyId?: string) => void;
   onOpenCharacters: () => void;
+  onOpenMemberRoom: (memberId: string) => void;
+  onOpenSearch: () => void;
   onOpenMaomaoSinging: () => void;
   onOpenAkadoMc: () => void;
   onOpenMemos: () => void;
@@ -74,6 +76,8 @@ export function PortalView({
   isNightTheme,
   onSelectCollection,
   onOpenCharacters,
+  onOpenMemberRoom,
+  onOpenSearch,
   onOpenMaomaoSinging,
   onOpenAkadoMc,
   onOpenMemos,
@@ -88,6 +92,8 @@ export function PortalView({
     KODOMOSHU_STORIES[0],
     KODOMOSHU_STORIES[9],
     KODOMOSHU_STORIES[16],
+    KODOMOSHU_STORIES[22],
+    KODOMOSHU_STORIES[23],
     KODOMOSHU_STORIES[KODOMOSHU_STORIES.length - 1],
   ].filter(Boolean);
 
@@ -123,6 +129,14 @@ export function PortalView({
             </div>
 
             <div className="flex flex-wrap items-center gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors hover:bg-current/5 ${ruleColor}`}
+              >
+                <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>检索全站 · 章节 / 群友小馆</span>
+              </button>
               <button
                 type="button"
                 onClick={onOpenVault}
@@ -311,7 +325,7 @@ export function PortalView({
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
               <p className={`text-xs ${muted}`}>
-                长篇壹 — 长篇贰拾贰
+                长篇壹 — 长篇贰拾陆
               </p>
               <h2 className="mt-1 font-editorial text-xl font-semibold sm:text-2xl">
                 子供集全辑篇目总览
@@ -417,6 +431,50 @@ export function PortalView({
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </article>
+        </section>
+
+        {/* Eighteen Unique Member Interactive Spaces Strip */}
+        <section
+          aria-label="全群十八间成员专属小馆"
+          className={`mt-14 border-t-2 pt-8 ${ruleColor}`}
+        >
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+            <div>
+              <p className={`text-xs ${muted}`}>
+                一房一癖 · 全部 {KODOMOSHU_CHARACTERS.length} 组可推门互动空间
+              </p>
+              <h2 className="mt-1 font-editorial text-xl font-semibold sm:text-2xl">
+                推门进成员专属小馆
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenCharacters}
+              className={`inline-flex items-center gap-1.5 self-start text-xs font-medium underline underline-offset-4 cursor-pointer ${warmAccent}`}
+            >
+              <span>查看详版成员录</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+            {KODOMOSHU_CHARACTERS.map((member, idx) => (
+              <button
+                key={member.id}
+                type="button"
+                onClick={() => onOpenMemberRoom(member.id)}
+                className={`group rounded-[2px] border p-3 text-left cursor-pointer transition-colors hover:bg-current/[0.04] ${ruleColor}`}
+              >
+                <p className={`font-code text-[10px] tabular-nums ${muted}`}>
+                  No. {String(idx + 1).padStart(2, '0')} · {member.temperamentTag}
+                </p>
+                <p className="mt-1 font-editorial text-sm font-semibold truncate group-hover:underline underline-offset-4">
+                  {member.name}
+                </p>
+                <p className={`mt-1 text-[11px] truncate ${muted}`}>{member.traits}</p>
+              </button>
+            ))}
+          </div>
         </section>
 
         {/* Bottom Balanced Two-Column Archive & Appendix Strip */}

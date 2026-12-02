@@ -1,4 +1,4 @@
-import { ChevronDown, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Pause, Play, Search, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { CollectionId } from '../types/story';
 
@@ -7,6 +7,7 @@ export type ActivePage =
   | 'ai'
   | 'kodomoshu'
   | 'characters'
+  | 'member'
   | 'maomao-singing'
   | 'akado-mc'
   | 'memos'
@@ -24,10 +25,12 @@ interface TopBarProps {
   onNavigate: (page: ActivePage) => void;
   onToggleNightTheme: () => void;
   onToggleMusic: () => void;
+  onOpenSearch: () => void;
 }
 
 const ANNEX_PAGES: { id: ActivePage; label: string; desc: string }[] = [
-  { id: 'characters', label: '成员录', desc: '全员群友小传' },
+  { id: 'characters', label: '成员录', desc: '全群 18 组人物小传' },
+  { id: 'member', label: '十八间小馆', desc: '每人专属互动工作台' },
   { id: 'maomao-singing', label: '猫猫歌房', desc: '6:00 语音条与试唱' },
   { id: 'akado-mc', label: 'MC修仙', desc: '和平建筑宗门施工图' },
   { id: 'memos', label: '备忘录', desc: '三人手机原稿档案' },
@@ -44,6 +47,7 @@ export function TopBar({
   onNavigate,
   onToggleNightTheme,
   onToggleMusic,
+  onOpenSearch,
 }: TopBarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [annexOpen, setAnnexOpen] = useState(false);
@@ -212,6 +216,17 @@ export function TopBar({
 
         {/* Utility Controls */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="打开全站检索 (Ctrl+K)"
+            title="搜索小说、角色与小馆 (Ctrl+K)"
+            className="inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-current/20 px-2.5 text-xs cursor-pointer hover:bg-current/5 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">搜索</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleNightTheme}

@@ -8,6 +8,8 @@ import { KODOMOSHU_STORIES_14_TO_16 } from './kodomoshu/stories14to16';
 import { KODOMOSHU_STORIES_17_TO_18 } from './kodomoshu/stories17to18';
 import { KODOMOSHU_STORIES_19_TO_20 } from './kodomoshu/stories19to20';
 import { KODOMOSHU_STORIES_21_TO_22 } from './kodomoshu/stories21to22';
+import { KODOMOSHU_STORIES_23_TO_24 } from './kodomoshu/stories23to24';
+import { KODOMOSHU_STORIES_25_TO_26 } from './kodomoshu/stories25to26';
 
 export { KODOMOSHU_CHARACTERS };
 
@@ -20,4 +22,6 @@ export const KODOMOSHU_STORIES: Story[] = [
   ...KODOMOSHU_STORIES_17_TO_18,
   ...KODOMOSHU_STORIES_19_TO_20,
   ...KODOMOSHU_STORIES_21_TO_22,
+  ...KODOMOSHU_STORIES_23_TO_24,
+  ...KODOMOSHU_STORIES_25_TO_26,
 ];
