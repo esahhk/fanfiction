@@ -1,7 +1,7 @@
 import { ArrowRight, BookOpen, KeyRound } from 'lucide-react';
 import { useState } from 'react';
 import { AI_STORIES } from '../data/aiStories';
-import { KODOMOSHU_STORIES } from '../data/kodomoshuStories';
+import { KODOMOSHU_CHARACTERS, KODOMOSHU_STORIES } from '../data/kodomoshuStories';
 import type { CollectionId } from '../types/story';
 import { countStoryCharacters, estimateReadingMinutes } from '../utils/readerUtils';
 
@@ -118,7 +118,7 @@ export function PortalView({
                 今晚翻开哪一辑
               </h1>
               <p className={`mt-2.5 text-[14px] leading-relaxed ${muted}`}>
-                左边是城西夜间文稿复核室五个模型的日常短记；右边是「子供集」十四个朋友从盛夏建群到冬夜跨年的二十篇长篇。
+                左边是城西夜间文稿复核室五个模型的日常短记；右边是「子供集」{KODOMOSHU_CHARACTERS.length} 组群友与小情侣从盛夏建群到冬末跨年的 {KODOMOSHU_STORIES.length} 篇长篇。
               </p>
             </div>
 
@@ -249,7 +249,7 @@ export function PortalView({
               </div>
 
               <p className={`mt-3.5 text-sm leading-[1.75] ${muted}`}>
-                血魔（外号院长）、猫猫、烬缄、亭林、yukki的bass、akado赤毒、winx/故事书等十四个只在 QQ 群与语音频道碰面的朋友。从今年夏天建群打 25 时协力、备用机偷喝果酒与红石花房，一路写到跨年夜零点整的十四盏灯。
+                流萤（血魔/院长）、猫猫、烬缄、亭林、yukki的bass、akado赤毒、firefly、忻、臆响与小情侣们——只在 QQ 群与语音频道碰面的老熟人。从今年夏天建群打 25 时协力、备用机偷喝果酒与红石花房，一路写到冬末跨年与凌晨长夜的一排灯。
               </p>
 
               <div className={`mt-4 border-t ${ruleColor}`}>
@@ -297,21 +297,21 @@ export function PortalView({
                     : 'border-[#C6BCA9] text-[#1D1B18] hover:bg-black/5'
                 }`}
               >
-                翻看十四位成员录
+                翻看全群 {KODOMOSHU_CHARACTERS.length} 组档案
               </button>
             </div>
           </article>
         </section>
 
-        {/* Full-Width 20-Story Broadsheet Ledger */}
+        {/* Full-Width Kodomoshu Broadsheet Ledger */}
         <section
-          aria-label="子供集全部二十篇长篇目录"
+          aria-label={`子供集全部 ${KODOMOSHU_STORIES.length} 篇长篇目录`}
           className={`mt-14 border-t-2 pt-8 ${ruleColor}`}
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
               <p className={`text-xs ${muted}`}>
-                长篇壹 — 长篇贰拾
+                长篇壹 — 长篇贰拾贰
               </p>
               <h2 className="mt-1 font-editorial text-xl font-semibold sm:text-2xl">
                 子供集全辑篇目总览
@@ -383,7 +383,7 @@ export function PortalView({
                 akado赤毒 的 MC 修仙宗门
               </h2>
               <p className={`mt-2 text-xs leading-[1.8] ${muted}`}>
-                和平建筑党把修仙模组玩成十四人冬季度假村：交互式《子供宗》山门建筑施工图、67 级剑坪台阶与每日抽签机。
+                和平建筑党把修仙模组玩成大伙儿的冬季度假村：交互式《子供宗》山门建筑施工图、67 级剑坪台阶与每日抽签机。
               </p>
             </div>
             <button
@@ -433,7 +433,7 @@ export function PortalView({
                 项目资料、创作 Skill 与 README 文档库
               </h2>
               <p className={`text-xs leading-[1.8] ${muted}`}>
-                包含 <code className="font-code">ThreefriendsREADME.md</code>、三人聊天语料研究笔记、<code className="font-code">SKILL.md</code> 创作规则及长篇修订对照稿（入口已设明文口令验证）。
+                包含 <code className="font-code">ThreefriendsREADME.md</code>、全群 17 份人物 Skill 与语料分析、<code className="font-code">SKILL.md</code> 创作规则及长篇修订对照稿（入口已设明文口令验证）。
               </p>
             </div>
 

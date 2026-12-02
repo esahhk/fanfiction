@@ -23,13 +23,13 @@ export function CharacterRosterView({
         <header className={`flex flex-wrap items-end justify-between gap-6 border-b-2 pb-8 ${borderCol}`}>
           <div className="max-w-2xl">
             <p className={`font-code text-xs ${mutedText}`}>
-              群成员档案 · 十四人
+              群成员档案 · {KODOMOSHU_CHARACTERS.length} 组
             </p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
               子供集成员录
             </h1>
             <p className={`mt-3 text-sm leading-relaxed ${mutedText}`}>
-              今年夏天因为血魔写的 25 时同人慢慢聚拢到一起的 QQ 小群。十四个人散在各自的城市念书或赶课，平时在聊天栏里互催草稿、打 PJSK 协力、凑创造模式建筑，也在深夜耳机那头替彼此撑过几场不好睡的夜。
+              今年夏天因为血魔（外号流萤/院长）写的 25 时同人慢慢聚拢到一起的 QQ 小群。群里近二十位常冒泡或潜水的小伙伴与几对群内情侣散在各自城市念书或赶课，平时在聊天栏里互催草稿、打 PJSK 协力、蹲创造模式盖山门，也在线上替彼此接住几场不好睡的夜。
             </p>
           </div>
 

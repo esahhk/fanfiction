@@ -27,7 +27,7 @@ interface TopBarProps {
 }
 
 const ANNEX_PAGES: { id: ActivePage; label: string; desc: string }[] = [
-  { id: 'characters', label: '成员录', desc: '十四位群友小传' },
+  { id: 'characters', label: '成员录', desc: '全员群友小传' },
   { id: 'maomao-singing', label: '猫猫歌房', desc: '6:00 语音条与试唱' },
   { id: 'akado-mc', label: 'MC修仙', desc: '和平建筑宗门施工图' },
   { id: 'memos', label: '备忘录', desc: '三人手机原稿档案' },

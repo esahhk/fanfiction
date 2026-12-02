@@ -1,46 +1,49 @@
-# 猫猫 · 烬缄 · 亭林 人物资料库与《子供集》同人创作指南
+# 《子供集》全员人物档案库与同人创作指南
 
-本项目以两位群友导出并脱敏整理后的真实 QQ 聊天记录（`public/assets/aistudio/talk_clean_b65bcdaf.txt` 共 1,963 行、`public/assets/aistudio/talk1_clean_15c8331a.txt` 共 2,245 行，合计 4,208 行文本）为第一手语料基准，系统梳理 **猫猫、烬缄、亭林** 三人的真实表达习惯、矛盾性格与互动模式，并配套构建可供 AI 与作者直接调用的创作 Skill 及《子供集》长篇修订扩写工程。
+本项目以群内导出的完整 QQ 聊天记录（`public/assets/aistudio/selected_messages50_93925543.txt` 3,393 行 + `public/assets/aistudio/1selected_messages50_c278f2a4.txt` 2,469 行，合计 **5,862 行**完整消息，兼早期三人核心切片）为实证依据，建立覆盖**全群 17 组人物与情侣档案**的细致 Skill 体系，并完成《子供集》既有全站文稿纠偏、遗漏成员补入以及全新第 21、22 部长篇写作。
 
 ## 目录结构说明
 
 ```
 .
-├── SKILL.md                          # 核心写作与去 OOC 行为规范（AI 首读入口）
-├── ThreefriendsREADME.md             # 本项目说明与阶段成果总索引
-├── characters/                       # 单人深度档案（严格分人研究，拒绝刻板标签）
-│   ├── catcat.md                     # 猫猫档案
-│   ├── jinlian.md                    # 烬缄档案
-│   └── tinglin.md                    # 亭林档案
+├── SKILL.md                          # 全员一致性格规范、红线纠偏与七条写作铁律（首读）
+├── ThreefriendsREADME.md             # 本说明文件、全目录索引与访问口令说明
+├── characters/                       # 全员单人深度 Skill（含“做过/没做过、有/没有”纠偏表）
+│   ├── catcat.md                     # 猫猫（不会骑车/备用机+手表/右耳聋/取卡针/4.3元板面）
+│   ├── jinlian.md                    # 烬缄（09.12东北走读/不喝酒不吃辣生肉香菜/MC农夫乐事）
+│   ├── tinglin.md                    # 亭林（宜宾高三文科/英语25分/无备用机/UID 281304162）
+│   ├── xuemo.md                      # 血魔 / 流萤 / 院长（同人·初三·只打<=红25·蛋仔·快递娃娃）
+│   ├── xiaxiang.md                   # 遐想 / own（湖北学生·非海外！40元/天·代肝·红31/28）
+│   ├── firefly.md                    # firefly（与流萤不是同一人！32-33魔王曲·王者白银）
+│   ├── yangqi.md                     # 氧气（有备用机·多号·200度散光·喝油吃盐·研究猫猫.skill）
+│   ├── akado.md                      # akado赤毒（FF拼豆·Lofter明前折枯茶·15km骑行·MC建房）
+│   ├── winx.md                       # 调色盘 / 调色盘winx = 故事书（收平板·少女乐队·吐槽）
+│   ├── pupupu.md                     # 不想早起 = 噗噗噗（大一微积分66分·泥电银杏·魅魔）
+│   ├── bdcs.md                       # BDCS（11年9月·国旗护卫队·红30紫27彩28·志步厨）
+│   ├── furry.md                      # 当一次福瑞控吧（初二二老·妈妈旧手机·英语32·画小动物）
+│   ├── xiaohai.md                    # 神秘低龄小孩 = 大粪缠绕（小学生·杯子狗·72分·一歌）
+│   ├── yukki.md                      # yukki的bass（阳光阴角·高二被约谈·《过秦论》温柔安慰）
+│   ├── xin.md                        # 忻（新增·Mio推·日服MMJ·假小子XP·魔法医生·yoyo）
+│   ├── yixiang.md                    # 我是小姐姐臆响（新增·最后入群LV28·爱丽丝·痛斥刀子）
+│   └── others-couples.md             # 祈（留存管理）及依劲&满天星、菡菡&烩面、For Seies等
 ├── relationships/
-│   └── interactions.md               # 三组双人关系 + 三人“铁三角”同场动力学
-├── references/                       # 高颗粒度语言、样本、对比与可信度参考
-│   ├── language-patterns.md          # 句长统计、标点、语气词与表达习惯拆解
-│   ├── dialogue-examples.md          # 分情境真实语料切片库（带语境标注）
-│   ├── character-contrast.md         # 三人差异对照表与常见 OOC 错位清单
-│   └── uncertainty-and-fiction.md    # 事实 / 推断 / 架空设定三层边界与存疑清单
+│   └── interactions.md               # 三人核心交互、全群多线配合与情侣吃瓜生态
+├── references/                       # 语言统计、真实切片、雷区对比与虚实边界
+│   ├── language-patterns.md
+│   ├── dialogue-examples.md
+│   ├── character-contrast.md
+│   └── uncertainty-and-fiction.md
 ├── analysis/
-│   └── revision-report.md            # 第一至五阶段复查、OOC 纠正与扩写详细报告
-└── novels/                           # 目标修订与扩写完整正文
-    ├── novel-1-revised.md            # 《长篇拾玖》去 OOC 修订完整版
-    ├── novel-1-expanded.md           # 《长篇拾玖》深度扩写完整版
-    ├── novel-2-revised.md            # 《长篇贰拾》去 OOC 修订完整版
-    └── novel-2-expanded.md           # 《长篇贰拾》深度扩写完整版
+│   └── revision-report.md            # 全站基于完整群聊消息的全面纠偏与新增报告
+└── novels/                           # 《长篇拾玖》《长篇贰拾》修订与扩写正文（含纠偏后版本）
+    ├── novel-1-revised.md
+    ├── novel-1-expanded.md
+    ├── novel-2-revised.md
+    └── novel-2-expanded.md
 ```
 
-## 快速上手（给其他 AI 或作者）
+## 站内资料库入口与访问口令
 
-1. 先完整阅读 [`SKILL.md`](SKILL.md) 确立原则，特别注意**实证事实**与**既有小说世界观**的边界。
-2. 按需查阅 `characters/` 下三份单人档案，确保三人说话长度、标点、情绪转弯速度各自独立。
-3. 写双人戏或三人同场戏前，务必对照 [`relationships/interactions.md`](relationships/interactions.md) 与 [`references/character-contrast.md`](references/character-contrast.md) 核验谁起头、谁接茬、谁打断、谁沉默。
-4. 若要核对《长篇拾玖》《长篇贰拾》（以及附带复查的《长篇壹》早期OOC片段）具体修改逻辑，可直接阅读 [`analysis/revision-report.md`](analysis/revision-report.md)。
-
-## 站内阅读入口与访问口令
-
-- 网页主页面（封面）下方已设置 **「项目资料与 Skill 库」** 入口（访问路径：`/?page=vault`）。
-- 进入资料库需要输入明文口令：**`pjsk`**（仅用于区分阅读室与底层写作档案，不做额外加密限制）。
-- 本文件 `ThreefriendsREADME.md` 以及 `SKILL.md`、人物档案、关系文档、语言参考、修订报告和完整扩写文稿，均已全部收录于该入口内供在线查阅。
-
-## 同步说明
-
-`novels/novel-1-expanded.md`（《长篇拾玖》）与 `novels/novel-2-expanded.md`（《长篇贰拾》）的修订扩写成果已同步回填至前端阅读器数据模块 `src/data/kodomoshu/stories19to20.ts`，并对 `src/data/kodomoshu/stories1to4.ts` 中被真实聊天气泡直接点出过 OOC 的经典片段一并完成了口吻修正。
+- 在刊物封面页与顶部「别册 → 资料库」入口可直接进入内部文档档案室（路径：`/?page=vault`）。
+- 访问口令为：**`pjsk`**（明文直接写于本 README 与校验逻辑中，仅用于区隔读者区与底层创作资料库）。
+- 本文件 `ThreefriendsREADME.md`、`SKILL.md` 及 `characters/` 下全部 **17 份人物单人档案** 均已收进该口令入口内。
