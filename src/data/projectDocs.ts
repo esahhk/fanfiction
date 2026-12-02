@@ -10,6 +10,7 @@ import yangqiRaw from '../../characters/yangqi.md?raw';
 import akadoRaw from '../../characters/akado.md?raw';
 import winxRaw from '../../characters/winx.md?raw';
 import pupupuRaw from '../../characters/pupupu.md?raw';
+import buxiangzaoqiRaw from '../../characters/buxiangzaoqi.md?raw';
 import bdcsRaw from '../../characters/bdcs.md?raw';
 import furryRaw from '../../characters/furry.md?raw';
 import xiaohaiRaw from '../../characters/xiaohai.md?raw';
@@ -34,7 +35,7 @@ export const PROJECT_VAULT_DOCS: VaultDocMeta[] = [
     id: 'readme',
     path: 'ThreefriendsREADME.md',
     title: '项目总说明与目录索引（README）',
-    summary: '全库结构说明、17 份人物档案总目、访问口令 pjsk 记录与全站同步说明。',
+    summary: '全库结构说明、18 份人物档案总目、访问口令 pjsk 记录与全站同步说明。',
     category: 'core',
     content: readmeRaw,
   },
@@ -121,10 +122,18 @@ export const PROJECT_VAULT_DOCS: VaultDocMeta[] = [
   {
     id: 'pupupu',
     path: 'characters/pupupu.md',
-    title: '单人档案 · 不想早起（噗噗噗）',
-    summary: '大一微积分66分、1.18放寒假、泥电银杏、《劝学》千字检讨、没有自找刀吃习惯与伴侣魅魔。',
+    title: '单人档案 · 噗噗噗（仅旁白提及 · 非不想早起）',
+    summary: '澄清与不想早起并非同一人：导出聊天记录中无噗噗噗本人发言，仅存伴侣魅魔与早期待班设定。',
     category: 'characters',
     content: pupupuRaw,
+  },
+  {
+    id: 'buxiangzaoqi',
+    path: 'characters/buxiangzaoqi.md',
+    title: '单人档案 · 不想早起（67 条发言大学生）',
+    summary: '大一微积分66分、1.18放寒假、泥电银杏、《劝学》千字检讨、十一点醒与吐槽《温馨小剧情》薯条盒。',
+    category: 'characters',
+    content: buxiangzaoqiRaw,
   },
   {
     id: 'bdcs',

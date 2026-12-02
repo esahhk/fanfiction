@@ -280,6 +280,104 @@ export function AkadoRoom({ isNightTheme, onNavigatePage, onOpenStory }: RoomThe
 }
 
 export function PupupuRoom({ isNightTheme, onOpenStory }: RoomThemeProps) {
+  const [selectedCite, setSelectedCite] = useState(0);
+
+  const cites = [
+    {
+      speaker: '烬缄（完整导出原档）',
+      quote: '噗噗噗和魅魔是在群里确认关系的吗',
+      note: '实锤噗噗噗与魅魔在群里确定了关系（与“不想早起”完全无关）。',
+    },
+    {
+      speaker: '流萤 / 血魔（完整导出原档）',
+      quote: '噗噗噗！！ / 魅魔！！',
+      note: '连着刷屏喊人时把这对小情侣紧挨着点出来。',
+    },
+    {
+      speaker: '氧气（完整导出原档）',
+      quote: '哈基米想了一会儿想到了噗噗噗',
+      note: '导出记录里极少数的旁白提及之一。',
+    },
+    {
+      speaker: '猫猫（回复引用原档）',
+      quote: '[回复：@猫猫 ？求你了，你去找噗噗噗和魅魔] 不行，他说没事找依劲',
+      note: '再一次证明完整聊天记录里没有噗噗噗本人的直接发言，只有大家把她和魅魔并排提起。',
+    },
+  ];
+
+  const borderCol = isNightTheme ? 'border-[#2D2A24]' : 'border-[#D5CCB9]';
+  const cardBg = isNightTheme ? 'bg-[#1A1815]' : 'bg-[#EFE8DA]';
+  const muted = isNightTheme ? 'text-[#969086]' : 'text-[#6B655B]';
+  const accent = isNightTheme ? 'text-[#D4A79E]' : 'text-[#8F3D38]';
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <section className={`border p-5 rounded-[2px] ${borderCol} ${cardBg}`}>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-editorial text-lg font-semibold">聊天记录旁白档案盒（本人发言 0 条）</h3>
+          <span className={`font-code text-xs ${accent}`}>伴侣：魅魔</span>
+        </div>
+
+        <p className={`mt-2 text-xs leading-relaxed ${muted}`}>
+          重要纠偏：在导入的两份完整 QQ 聊天记录中，没有“噗噗噗”本人发出的消息，微积分 66 分与《劝学》千字检讨归“不想早起”所有。点击查看旁人聊天里对她的四处提及：
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {cites.map((item, idx) => (
+            <button
+              key={item.speaker}
+              type="button"
+              onClick={() => setSelectedCite(idx)}
+              className={`rounded-[2px] border px-2.5 py-1.5 text-xs cursor-pointer transition-colors ${
+                selectedCite === idx
+                  ? isNightTheme
+                    ? 'border-[#C88E83] bg-[#C88E83]/20 font-medium'
+                    : 'border-[#8F3D38] bg-[#8F3D38]/12 font-medium text-[#8F3D38]'
+                  : `${borderCol} hover:bg-current/5`
+              }`}
+            >
+              旁白提及 #{idx + 1}
+            </button>
+          ))}
+        </div>
+
+        <div className={`mt-3 border p-3.5 rounded-[2px] text-xs leading-relaxed ${borderCol}`}>
+          <p className={`font-medium ${accent}`}>{cites[selectedCite].speaker}</p>
+          <p className="mt-1 font-code">{cites[selectedCite].quote}</p>
+          <p className={`mt-1.5 ${muted}`}>{cites[selectedCite].note}</p>
+        </div>
+      </section>
+
+      <section className={`border p-5 rounded-[2px] ${borderCol} ${cardBg}`}>
+        <h3 className="font-editorial text-lg font-semibold">早期待班群主交接牌 &amp; 情侣吃瓜角</h3>
+        <p className={`mt-2 text-xs leading-[1.8] ${muted}`}>
+          在《子供集》夏末建群早期连载里，噗噗噗经常替信号卡住或者跑去陪外婆、赶初三卷子的群主血魔顶两天班。与“不想早起”是两位完全不同的群友——各自保留独立档案与房间，不再混编。
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => onOpenStory('kodo-story-1')}
+            className={`rounded-[2px] px-3 py-1.5 text-xs font-medium cursor-pointer ${
+              isNightTheme ? 'bg-[#C88E83] text-[#141311]' : 'bg-[#8F3D38] text-[#F4EFE6]'
+            }`}
+          >
+            读建群代班首篇 →
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenStory('kodo-story-21')}
+            className={`rounded-[2px] border px-3 py-1.5 text-xs cursor-pointer hover:bg-current/5 ${borderCol}`}
+          >
+            看全群点名《噗噗噗 × 魅魔》 →
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function BuxiangzaoqiRoom({ isNightTheme, onOpenStory }: RoomThemeProps) {
   const [wakeHour, setWakeHour] = useState(11);
   const [snapMsg, setSnapMsg] = useState('');
   const [friesLog, setFriesLog] = useState('尚未点击吐槽。');
@@ -292,10 +390,10 @@ export function PupupuRoom({ isNightTheme, onOpenStory }: RoomThemeProps) {
   const handleSetWake = (val: number) => {
     if (val < 11) {
       setWakeHour(11);
-      setSnapMsg('警报！网名就叫“不想早起”，11:00 之前拨的闹钟已自动弹回十一点整！');
+      setSnapMsg('警报！网名就叫“不想早起”，11:00 之前拨的闹钟已自动弹回十一点整（）');
     } else {
       setWakeHour(val);
-      setSnapMsg('舒服：大学没有寒假作业的日子一觉睡到日上三竿，下床顺便给魅魔带笼包子。');
+      setSnapMsg('舒服：1.18 放第一个没有寒假作业的寒假，睡到十一点刚醒顺便拍两张泥电银杏（）');
     }
   };
 
@@ -311,7 +409,7 @@ export function PupupuRoom({ isNightTheme, onOpenStory }: RoomThemeProps) {
         </div>
 
         <p className={`mt-2 text-xs leading-relaxed ${muted}`}>
-          泥电银杏大一新生 · 1.12 期末 1.18 零作业解放。试着把他的起床时间往 11 点以前调调看：
+          泥电银杏大一新生（67 条发言 · 与噗噗噗不是同一人）。1.12 考完 1.18 零寒假作业解放，试着把他的起床时间往 11 点以前调调看：
         </p>
 
         <div className="mt-4">
@@ -335,22 +433,24 @@ export function PupupuRoom({ isNightTheme, onOpenStory }: RoomThemeProps) {
       </section>
 
       <section className={`border p-5 rounded-[2px] ${borderCol} ${cardBg}`}>
-        <h3 className="font-editorial text-lg font-semibold">《劝学》千字检讨 &amp; 工科直男看刀片</h3>
+        <h3 className="font-editorial text-lg font-semibold">《劝学》千字检讨 &amp; 逻辑拆穿《温馨小剧情》</h3>
         <p className={`mt-2 text-xs leading-relaxed ${muted}`}>
-          曾经为错一句“蟹六跪而二螯”写了整整一千字检讨（还表示自己写检讨相当得心应手），自己完全没自找刀吃的爱好。
+          高中错一句“蟹六跪而二螯”写了整整一千字检讨（还自称写检讨得心应手），班会领过热的棒打鲜橙，明确表示自己“没有自找刀吃的习惯”。
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() =>
-              setFriesLog('噗噗噗吐槽：“我就真没想通，买个薯条为啥不直接提去墓园，还要回家看完照片拿把花再重新折腾跑一趟！”')
+              setFriesLog(
+                '不想早起：“死了的不合逻辑啊（）难不成是 ena 走之前放个空的薯条盒在茶几上然后打开电视放 mmj 视频，然后才出去？”'
+              )
             }
             className={`rounded-[2px] px-3 py-1.5 text-xs font-medium cursor-pointer ${
               isNightTheme ? 'bg-[#C88E83] text-[#141311]' : 'bg-[#8F3D38] text-[#F4EFE6]'
             }`}
           >
-            点击查看他对《温馨小剧情》评价
+            点击查看他对《温馨小剧情》吐槽
           </button>
           <button
             type="button"

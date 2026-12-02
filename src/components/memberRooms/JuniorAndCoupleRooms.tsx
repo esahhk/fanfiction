@@ -454,7 +454,7 @@ export function CouplesRoom({ isNightTheme, onOpenStory }: RoomThemeProps) {
         <ul className={`mt-3 space-y-2 text-xs ${muted}`}>
           <li>· 青梅竹马 CP：依劲 × 满天星（日常瓜子前排观战 &amp; 1134913932 被起哄组）</li>
           <li>· 群内情侣二号：菡菡 × 烩面（顺手催血魔多写两百字正文组）</li>
-          <li>· 群内情侣三号：不想早起（噗噗噗） × 魅魔（共同监督下床吃热肉包）</li>
+          <li>· 群内情侣三号：噗噗噗 × 魅魔（由烬缄八卦发问确认过的一对，与不想早起非同一人）</li>
         </ul>
 
         <div className="mt-4 flex flex-wrap gap-2">

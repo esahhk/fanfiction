@@ -12,6 +12,7 @@ import {
 import {
   AkadoRoom,
   BdcsRoom,
+  BuxiangzaoqiRoom,
   FireflyRoom,
   FurryRoom,
   PupupuRoom,
@@ -47,7 +48,8 @@ const ROOM_SUBTITLES: Record<string, string> = {
   firefly: '71809 高难房 · 33 级魔王曲连击台、糖四歪卡账与流萤辨析挑战',
   yangqi: '五只灰小号轮盘 · 凌晨喝油吃盐抽象实验笔记与吐槽提取 Skill',
   akado: '和平拼豆画桌 · 可点击涂色 FF 四小只拼豆格与通往《子供宗》山门',
-  pupupu: '绝不早于十一点闹钟 · 66 分微积分过线仪与工科物理刀片吐槽',
+  pupupu: '早期待班档案箱 · 聊天记录 0 条发言澄清、旁白提及核对与伴侣魅魔',
+  buxiangzaoqi: '绝不早于十一点闹钟 · 66 分微积分过线仪与《温馨小剧情》逻辑拆台',
   bdcs: '国旗护卫队衣箱 · “悲哀啊。”触发签与 200 抽绿色贝斯女子水井',
   furry: '妈妈旧机延迟打字台 · 三千元压岁钱存钱罐与画毛茸茸小动物像素格',
   dafen: '九点半熄灯桌 · 三丽鸥书包、72 分数学三角形与白毛杯子狗晚安开关',
@@ -104,6 +106,8 @@ export function MemberSpacePage({
         return <AkadoRoom {...props} />;
       case 'pupupu':
         return <PupupuRoom {...props} />;
+      case 'buxiangzaoqi':
+        return <BuxiangzaoqiRoom {...props} />;
       case 'bdcs':
         return <BdcsRoom {...props} />;
       case 'furry':
@@ -220,8 +224,8 @@ export function MemberSpacePage({
           {renderMemberRoom()}
         </section>
 
-        {/* Bottom 18-Member Quick Switcher Grid */}
-        <nav aria-label="十八间成员小馆索引" className={`mt-14 border-t-2 pt-7 ${borderCol}`}>
+        {/* Bottom 19-Member Quick Switcher Grid */}
+        <nav aria-label="十九间成员小馆索引" className={`mt-14 border-t-2 pt-7 ${borderCol}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-editorial text-lg font-semibold">
               逛逛其他群友的小馆（共 {KODOMOSHU_CHARACTERS.length} 间）

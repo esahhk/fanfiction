@@ -146,7 +146,7 @@ export function SearchModal({
               [
                 { id: 'all', label: '全部内容' },
                 { id: 'story', label: '长篇与章节' },
-                { id: 'member', label: '十八间成员小馆' },
+                { id: 'member', label: '十九间成员小馆' },
                 { id: 'annex', label: '专题别册' },
               ] as const
             ).map((tab) => {
@@ -173,7 +173,7 @@ export function SearchModal({
           </div>
 
           <span className={`font-code text-[11px] tabular-nums ${muted}`}>
-            {query.trim() ? `命中 ${results.length} 条` : `共索引 ${allStories.length} 篇长篇 · 18 位成员`}
+            {query.trim() ? `命中 ${results.length} 条` : `共索引 ${allStories.length} 篇长篇 · ${KODOMOSHU_CHARACTERS.length} 组档案`}
           </span>
         </div>
 

@@ -433,9 +433,9 @@ export function PortalView({
           </article>
         </section>
 
-        {/* Eighteen Unique Member Interactive Spaces Strip */}
+        {/* Nineteen Unique Member Interactive Spaces Strip */}
         <section
-          aria-label="全群十八间成员专属小馆"
+          aria-label="全群十九间成员专属小馆"
           className={`mt-14 border-t-2 pt-8 ${ruleColor}`}
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">

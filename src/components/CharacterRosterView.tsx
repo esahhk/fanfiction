@@ -25,7 +25,7 @@ export function CharacterRosterView({
         <header className={`flex flex-wrap items-end justify-between gap-6 border-b-2 pb-8 ${borderCol}`}>
           <div className="max-w-2xl">
             <p className={`font-code text-xs ${mutedText}`}>
-              群成员档案与十八间专属小馆 · {KODOMOSHU_CHARACTERS.length} 组
+              群成员档案与十九间专属小馆 · {KODOMOSHU_CHARACTERS.length} 组
             </p>
             <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
               子供集成员录

@@ -561,7 +561,7 @@ export function XiaxiangRoom({ isNightTheme, onNavigatePage, onOpenStory }: Room
           </p>
           {showTruthEnding && (
             <p className={`mt-2.5 border-t pt-2.5 font-medium ${borderCol} ${accent}`}>
-              【倒数五行】绘名擦干眼泪再次出门买完薯条和花束，走进墓园放在瑞希和沐安牌位前站了许久（噗噗噗看后当场发问：干嘛不直接提着去墓园买，省一趟路）。
+              【倒数五行】绘名擦干眼泪再次出门买完薯条和花束，走进墓园放在瑞希和沐安牌位前站了许久（不想早起看后当场发问：难不成走之前先把空薯条盒放茶几上才出去？）。
             </p>
           )}
         </div>

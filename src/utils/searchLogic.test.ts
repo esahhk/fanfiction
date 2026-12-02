@@ -20,6 +20,11 @@ test('finds members and prioritizes exact member name match', () => {
   assert.ok(hits.length >= 1);
   assert.equal(hits[0].memberId, 'jinjian');
   assert.equal(hits[0].kind, 'member');
+
+  const pupupuHits = searchArchive('噗噗噗', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'member' });
+  const buxiangHits = searchArchive('不想早起', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'member' });
+  assert.equal(pupupuHits[0]?.memberId, 'pupupu');
+  assert.equal(buxiangHits[0]?.memberId, 'buxiangzaoqi');
 });
 
 test('finds new stories like 安徽板面 / 微积分66分 / 沙糖橘 / 三分凉薄', () => {
