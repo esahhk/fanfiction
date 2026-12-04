@@ -84,6 +84,13 @@ export function CharacterRosterView({
                 <p className={`mt-1.5 text-xs font-medium ${accentText}`}>{member.traits}</p>
 
                 <p className={`mt-3 text-sm leading-[1.8] ${mutedText}`}>{member.details}</p>
+
+                {member.psychology && (
+                  <p className={`mt-2.5 border-l-2 pl-3 text-xs leading-[1.75] ${borderCol} ${mutedText}`}>
+                    <span className={`font-medium mr-1.5 ${accentText}`}>心理防线（实证）：</span>
+                    {member.psychology}
+                  </p>
+                )}
               </div>
 
               <div className="mt-4 pt-2">

@@ -213,6 +213,13 @@ export function MemberSpacePage({
           <p className={`mt-3 max-w-3xl text-sm leading-[1.85] ${muted}`}>
             {member.details}
           </p>
+
+          {member.psychology && (
+            <div className={`mt-4 max-w-3xl border-l-2 pl-3.5 text-xs leading-[1.8] ${borderCol} ${muted}`}>
+              <span className={`font-medium mr-1.5 ${accent}`}>心理侧写与实证边界：</span>
+              {member.psychology}
+            </div>
+          )}
         </header>
 
         {/* Member's Bespoke Interactive Room */}

@@ -393,7 +393,7 @@ export function TinglinRoom({ isNightTheme, onNavigatePage, onOpenStory }: RoomT
       {/* Only One Main Phone Dual-Account Switcher */}
       <section className={`border p-5 rounded-[2px] ${borderCol} ${cardBg}`}>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-editorial text-lg font-semibold">宜宾高三桌面 · 唯一主机双号切换</h3>
+          <h3 className="font-editorial text-lg font-semibold">宜宾高三桌面 · 唯一自赚主力机双号切换</h3>
           <button
             type="button"
             onClick={() => setAccount((a) => (a === 'main' ? 'alt' : 'main'))}
@@ -404,7 +404,7 @@ export function TinglinRoom({ isNightTheme, onNavigatePage, onOpenStory }: RoomT
         </div>
 
         <p className={`mt-2 text-xs leading-relaxed ${muted}`}>
-          全群明确只有猫猫和氧气有备用机；亭林只有一台微卡的老主力机和旧电脑（风扇咯吱响），全凭双账号来回切换。
+          全群明确只有猫猫和氧气有备用机；亭林没有电脑也没有备用机，全凭自己一点点攒钱换来的唯一一台老化安卓主力机来回切双号。
         </p>
 
         <dl className={`mt-3 space-y-1.5 border-t pt-3 text-xs ${borderCol}`}>

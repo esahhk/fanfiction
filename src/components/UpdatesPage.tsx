@@ -32,6 +32,22 @@ export function UpdatesPage({
 
   const systemUpdates: SystemUpdateNote[] = [
     {
+      time: '2026-12-04 00:50',
+      title: '全员 18 份 Skill 扩写至两倍以上、全员实证心理侧写、长篇贰拾玖/叁拾与多人共现 Tag 检索上线',
+      reflection:
+        '完成全群 18 份人物 Skill 文档两倍以上深度扩写，补充真实群聊原话与互动细则，再次核清「亭林绝对没有电脑也没有备用机」「全群仅猫猫与氧气有备用机」「噗噗噗 ≠ 不想早起」等硬边界并清除全站 AI 套话；新增《全员心理机制与防线剖析（零乱编实证版）》（同步收录进成员录与资料库），严分原话证实、防御机制推演与材料留白，不乱编未提及过往亦不贴临床诊断标签；继写聚焦亭林、烬缄、猫猫与氧气四人的《长篇贰拾玖》《长篇叁拾》；给全部 36 篇标好 CP 与任务 Tag，取消此前检索上限截断 36 条导致每人命中数相同的问题，上线多人同章共现筛选（AND）与 Tag 过滤。',
+      actionLabel: '翻开《长篇贰拾玖》',
+      onAction: () => onOpenStory('kodomoshu', 'kodo-story-29'),
+    },
+    {
+      time: '2026-12-02 20:25',
+      title: '续写《长篇贰拾柒》《长篇贰拾捌》并全辑加重亭林、烬缄、猫猫与氧气戏份',
+      reflection:
+        '围绕群内发言最密集的亭林、烬缄、猫猫与氧气四位常驻核心，新完成《长篇贰拾柒·空间考古“啤酒烧烤”、复制简介与冷花洒》与《长篇贰拾捌·未接陌生来电、法律证据链与四个不睡的人》两部五千字长篇，还原“第五到术力口再到啤酒烧烤”黑历史、复制烬缄个人简介刷屏、冷花洒配地铁耳鸣、东北“扎脖”方言、围绕《民法典》讨论未经事先告知录音的证据效力，以及凌晨两点生喝食用油配生盐的离谱实验；同步回头在《长篇贰》至《长篇贰拾陆》中偏少涉及四人的章节里逐处增补了符合各自说话节奏的互动片段，同时严守《长篇贰拾肆》单章不超过四人的设定边界。',
+      actionLabel: '翻开《长篇贰拾柒》',
+      onAction: () => onOpenStory('kodomoshu', 'kodo-story-27'),
+    },
+    {
       time: '2026-12-02 18:55',
       title: '人物边界修订：彻底分拆「噗噗噗」与「不想早起」为两位独立成员',
       reflection:
@@ -79,7 +95,7 @@ export function UpdatesPage({
       time: '2026-11-29 21:00',
       title: '连载校准、备用机归属核对、独立番外单页与跨仓库歌单接入',
       reflection:
-        '完成站内连载设定的统一校准：合并「血魔」与外号「院长」为同一位初三女生群主（保留恋爱波浪号细节与拖更本色），确认只有「猫猫」和「氧气」持有备用机、「亭林」仅靠唯一老化主力手机与旧笔记本写文；补写了《长篇拾肆》《长篇拾伍》《长篇拾陆》，并接入 GitHub 仓库 esahhk/newwebsite/music 的远程歌单与内置 Lo-fi 双模式播放器。',
+        '完成站内连载设定的统一校准：合并「血魔」与外号「院长」为同一位初三女生群主（保留恋爱波浪号细节与拖更本色），确认只有「猫猫」和「氧气」持有备用机、「亭林」没有电脑且仅靠自己攒钱换来的唯一老化主力手机切双号写文；补写了《长篇拾肆》《长篇拾伍》《长篇拾陆》，并接入 GitHub 仓库 esahhk/newwebsite/music 的远程歌单与内置 Lo-fi 双模式播放器。',
     },
     {
       time: '2026-11-29 19:45',
@@ -279,6 +295,19 @@ export function UpdatesPage({
                       </div>
 
                       <p className={`mt-3 text-sm leading-relaxed break-words ${muted}`}>{story.summary}</p>
+
+                      {story.tags && story.tags.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {story.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className={`rounded-[2px] border px-2 py-0.5 text-[11px] ${borderCol} ${muted}`}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       {/* Quiet Open Editorial Margin Note (No Nested Box Card) */}
                       <div className={`mt-4 border-t border-dashed pt-3 ${borderCol}`}>

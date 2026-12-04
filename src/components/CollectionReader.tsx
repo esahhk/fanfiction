@@ -366,6 +366,18 @@ export function CollectionReader({
               <p className={`mt-0.5 font-code text-[11px] tabular-nums ${mutedText}`}>
                 更新 {story.updatedAt}
               </p>
+              {story.tags && story.tags.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5" aria-label="本篇人物与任务标签">
+                  {story.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={`rounded-[2px] border px-1.5 py-0.5 text-[10.5px] leading-tight ${borderColor} ${mutedText}`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             <nav aria-label="章节目录" className={`border-t pt-4 space-y-0.5 ${borderColor}`}>
@@ -431,6 +443,19 @@ export function CollectionReader({
               <p className={`mt-4 font-editorial text-sm italic ${mutedText}`}>
                 “{story.epigraph}”
               </p>
+            )}
+
+            {story.tags && story.tags.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {story.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className={`rounded-[2px] border px-2 py-0.5 text-[11px] ${borderColor} ${mutedText}`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             )}
           </header>
 

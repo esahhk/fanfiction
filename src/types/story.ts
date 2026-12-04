@@ -75,6 +75,7 @@ export interface Story {
   authorThought: string;
   summary: string;
   epigraph?: string;
+  tags?: string[];
   chapters: Chapter[];
 }
 
@@ -87,6 +88,7 @@ export interface CharacterProfile {
   gradeOrStage: string;
   temperamentTag: TemperamentTag;
   traits: string;
+  psychology?: string;
   details: string;
 }
 

@@ -23,6 +23,7 @@ import languagePatternsRaw from '../../references/language-patterns.md?raw';
 import dialogueExamplesRaw from '../../references/dialogue-examples.md?raw';
 import characterContrastRaw from '../../references/character-contrast.md?raw';
 import uncertaintyRaw from '../../references/uncertainty-and-fiction.md?raw';
+import characterPsychologyRaw from '../../references/character-psychology.md?raw';
 import revisionReportRaw from '../../analysis/revision-report.md?raw';
 import novel1RevisedRaw from '../../novels/novel-1-revised.md?raw';
 import novel1ExpandedRaw from '../../novels/novel-1-expanded.md?raw';
@@ -67,7 +68,7 @@ export const PROJECT_VAULT_DOCS: VaultDocMeta[] = [
     id: 'tinglin',
     path: 'characters/tinglin.md',
     title: '单人档案 · 亭林',
-    summary: '四川宜宾高三文科生、英语25分、无备用机、UID 281304162、空格拆句与人机卡壳反差。',
+    summary: '四川宜宾高三文科生、英语25分、无备用机无电脑（仅唯一自赚主力机）、UID 281304162、空格拆句与原话精析。',
     category: 'characters',
     content: tinglinRaw,
   },
@@ -230,6 +231,14 @@ export const PROJECT_VAULT_DOCS: VaultDocMeta[] = [
     summary: '推翻旧误区清单、新增成员确认与《子供集》既定半年线上规则。',
     category: 'references',
     content: uncertaintyRaw,
+  },
+  {
+    id: 'character-psychology',
+    path: 'references/character-psychology.md',
+    title: '全员心理机制与防线剖析（零乱编实证版）',
+    summary: '分“原话证实 / 合理防御推演 / 语料留白边界”三层逐一解析全 19 组群友心理状态，不贴临床诊断，不妄编。',
+    category: 'references',
+    content: characterPsychologyRaw,
   },
   {
     id: 'revision-report',

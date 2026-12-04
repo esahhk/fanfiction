@@ -4,15 +4,49 @@ import { KODOMOSHU_CHARACTERS, KODOMOSHU_STORIES } from '../data/kodomoshuStorie
 import { AI_STORIES } from '../data/aiStories';
 import {
   buildExcerptAroundMatch,
+  extractAllTags,
   searchArchive,
   splitHighlightSegments,
 } from './searchLogic';
 
 const ALL_STORIES = [...AI_STORIES, ...KODOMOSHU_STORIES];
 
-test('empty or whitespace query returns zero results', () => {
+test('empty query with no person or tag filter returns zero results', () => {
   assert.deepEqual(searchArchive('', ALL_STORIES, KODOMOSHU_CHARACTERS), []);
   assert.deepEqual(searchArchive('   ', ALL_STORIES, KODOMOSHU_CHARACTERS), []);
+});
+
+test('different people return genuine differing uncapped hit counts (not stuck at 36)', () => {
+  const tinglinHits = searchArchive('亭林', ALL_STORIES, KODOMOSHU_CHARACTERS);
+  const yangqiHits = searchArchive('氧气', ALL_STORIES, KODOMOSHU_CHARACTERS);
+  const xinHits = searchArchive('忻', ALL_STORIES, KODOMOSHU_CHARACTERS);
+
+  assert.ok(tinglinHits.length > 36, `亭林 hits expected > 36, got ${tinglinHits.length}`);
+  assert.ok(yangqiHits.length > 36, `氧气 hits expected > 36, got ${yangqiHits.length}`);
+  assert.notEqual(tinglinHits.length, yangqiHits.length);
+  assert.notEqual(yangqiHits.length, xinHits.length);
+});
+
+test('supports multi-person AND co-occurrence search across chapters', () => {
+  const quartetHits = searchArchive('', ALL_STORIES, KODOMOSHU_CHARACTERS, {
+    filter: 'story',
+    selectedPeople: ['亭林', '烬缄', '猫猫', '氧气'],
+  });
+  assert.ok(quartetHits.length >= 5, 'Should find chapters where all 4 core friends co-occur');
+  assert.ok(quartetHits.some((h) => h.storyId === 'kodo-story-29'));
+  assert.ok(quartetHits.some((h) => h.storyId === 'kodo-story-30'));
+});
+
+test('supports CP and event tag extraction and filtering', () => {
+  const tags = extractAllTags(ALL_STORIES);
+  assert.ok(tags.some((t) => t.tag === 'CP：依劲×满天星'));
+
+  const cpHits = searchArchive('', ALL_STORIES, KODOMOSHU_CHARACTERS, {
+    filter: 'story',
+    selectedTags: ['CP：依劲×满天星'],
+  });
+  assert.ok(cpHits.some((h) => h.storyId === 'kodo-story-29'));
+  assert.ok(cpHits.some((h) => h.storyId === 'kodo-story-30'));
 });
 
 test('finds members and prioritizes exact member name match', () => {
@@ -27,7 +61,7 @@ test('finds members and prioritizes exact member name match', () => {
   assert.equal(buxiangHits[0]?.memberId, 'buxiangzaoqi');
 });
 
-test('finds new stories like 安徽板面 / 微积分66分 / 沙糖橘 / 三分凉薄', () => {
+test('finds stories 24..30 and AI stories 5..6', () => {
   const kodoHits = searchArchive('微积分', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'story' });
   assert.ok(kodoHits.some((h) => h.storyId === 'kodo-story-24' || h.storyId === 'kodo-story-25'));
 
@@ -36,11 +70,20 @@ test('finds new stories like 安徽板面 / 微积分66分 / 沙糖橘 / 三分�
 
   const aiSlopHits = searchArchive('三分凉薄', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'story' });
   assert.ok(aiSlopHits.some((h) => h.storyId === 'ai-story-6'));
+
+  const kodo29Hits = searchArchive('过错推定', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'story' });
+  assert.ok(kodo29Hits.some((h) => h.storyId === 'kodo-story-29'));
+
+  const kodo30Hits = searchArchive('1134913932', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'story' });
+  assert.ok(kodo30Hits.some((h) => h.storyId === 'kodo-story-30'));
 });
 
-test('finds standalone annexes for 歌房, MC修仙, and 口令库', () => {
+test('finds standalone annexes for 歌房, MC修仙, and 心理侧写', () => {
   const annexHits = searchArchive('修仙', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'annex' });
   assert.ok(annexHits.some((h) => h.page === 'akado-mc'));
+
+  const psychAnnex = searchArchive('心理', ALL_STORIES, KODOMOSHU_CHARACTERS, { filter: 'annex' });
+  assert.ok(psychAnnex.some((h) => h.page === 'vault'));
 });
 
 test('splitHighlightSegments preserves original casing and splits safely', () => {

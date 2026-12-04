@@ -11,7 +11,7 @@
 ├── characters/                       # 全员单人深度 Skill（含“做过/没做过、有/没有”纠偏表）
 │   ├── catcat.md                     # 猫猫（不会骑车/备用机+手表/右耳聋/取卡针/4.3元板面）
 │   ├── jinlian.md                    # 烬缄（09.12东北走读/不喝酒不吃辣生肉香菜/MC农夫乐事）
-│   ├── tinglin.md                    # 亭林（宜宾高三文科/英语25分/无备用机/UID 281304162）
+│   ├── tinglin.md                    # 亭林（宜宾高三文科/英语25分/无备用机无电脑/唯一自赚旧手机/UID 281304162）
 │   ├── xuemo.md                      # 血魔 / 流萤 / 院长（同人·初三·只打<=红25·蛋仔·快递娃娃）
 │   ├── xiaxiang.md                   # 遐想 / own（湖北学生·非海外！40元/天·代肝·红31/28）
 │   ├── firefly.md                    # firefly（与流萤不是同一人！32-33魔王曲·王者白银）
@@ -29,10 +29,11 @@
 │   └── others-couples.md             # 祈（留存管理）及依劲&满天星、菡菡&烩面、For Seies等
 ├── relationships/
 │   └── interactions.md               # 三人核心交互、全群多线配合与情侣吃瓜生态
-├── references/                       # 语言统计、真实切片、雷区对比与虚实边界
+├── references/                       # 语言统计、真实切片、心理侧写与虚实边界
 │   ├── language-patterns.md
 │   ├── dialogue-examples.md
 │   ├── character-contrast.md
+│   ├── character-psychology.md       # 全员19人/组实证心理分析（原话/推演/留白三层边界）
 │   └── uncertainty-and-fiction.md
 ├── analysis/
 │   └── revision-report.md            # 全站基于完整群聊消息的全面纠偏与新增报告

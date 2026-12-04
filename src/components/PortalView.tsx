@@ -91,9 +91,9 @@ export function PortalView({
   const featuredKodoStories = [
     KODOMOSHU_STORIES[0],
     KODOMOSHU_STORIES[9],
-    KODOMOSHU_STORIES[16],
     KODOMOSHU_STORIES[22],
     KODOMOSHU_STORIES[23],
+    KODOMOSHU_STORIES[KODOMOSHU_STORIES.length - 2],
     KODOMOSHU_STORIES[KODOMOSHU_STORIES.length - 1],
   ].filter(Boolean);
 
@@ -325,7 +325,7 @@ export function PortalView({
           <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
               <p className={`text-xs ${muted}`}>
-                长篇壹 — 长篇贰拾陆
+                长篇壹 — 长篇叁拾
               </p>
               <h2 className="mt-1 font-editorial text-xl font-semibold sm:text-2xl">
                 子供集全辑篇目总览
@@ -491,7 +491,7 @@ export function PortalView({
                 项目资料、创作 Skill 与 README 文档库
               </h2>
               <p className={`text-xs leading-[1.8] ${muted}`}>
-                包含 <code className="font-code">ThreefriendsREADME.md</code>、全群 17 份人物 Skill 与语料分析、<code className="font-code">SKILL.md</code> 创作规则及长篇修订对照稿（入口已设明文口令验证）。
+                包含 <code className="font-code">ThreefriendsREADME.md</code>、全群 18 份人物 Skill 与语料分析、<code className="font-code">SKILL.md</code> 创作规则及长篇修订对照稿（入口已设明文口令验证）。
               </p>
             </div>
 
